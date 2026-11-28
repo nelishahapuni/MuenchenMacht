@@ -86,13 +86,3 @@ export const LANGUAGES = [
   ['uk', 'Ukrainian'], ['ar', 'Arabic'], ['fr', 'French']
 ];
 
-/* The placeholder artwork shipped in /assets/img. An organizer who has no
-   image yet picks one of these and the card still looks finished. */
-export const PLACEHOLDERS = [
-  ['/assets/img/placeholder1.svg', 'Placeholder 1 — matcha'],
-  ['/assets/img/placeholder2.svg', 'Placeholder 2 — rose'],
-  ['/assets/img/placeholder3.svg', 'Placeholder 3 — sage'],
-  ['/assets/img/placeholder4.svg', 'Placeholder 4 — blossom'],
-  ['/assets/img/placeholder5.svg', 'Placeholder 5 — deep matcha'],
-  ['/assets/img/placeholder6.svg', 'Placeholder 6 — berry']
-];

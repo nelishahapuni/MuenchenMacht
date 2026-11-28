@@ -23,7 +23,7 @@ export function eventCard(ev, clubName = '') {
   return `
   <article class="card">
     <img class="thumb" src="${ev.image}" alt="" loading="lazy"
-         onerror="this.src='/assets/img/placeholder1.svg'">
+         onerror="this.src='/assets/img/event-photo.svg'">
     <div class="body">
       <div class="tags">
         <span class="badge badge-accent">${escapeHtml(ev.category)}</span>

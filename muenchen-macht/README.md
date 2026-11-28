@@ -74,7 +74,7 @@ public/
   assets/
     css/main.css
     fonts/       Gaegu (titles) · Poppins (body) · Aston Script (banner)
-    img/         placeholder1-6.svg are the stand-ins offered by the forms
+    img/         upload-symbol.svg is the symbol shown on the forms' upload tile
     js/
       config.js          mock/api switch
       api.js             the only module that fetches; reads, writes, fallback
@@ -96,28 +96,24 @@ Gaegu for titles, Poppins for everything else. Both are self-hosted in
 
 ## Images
 
-New events and clubs require **at least one uploaded image**. The image section
-shows a grid of placeholder tiles (`assets/img/placeholder1.svg` …
-`placeholder6.svg`); clicking a tile opens the device file picker and the chosen
-image replaces that placeholder. There is no paste-a-URL option — images come
-from the organizer's device only. The submit button stays greyed out until the
-form is valid and one image is present.
+New events and clubs require **one uploaded image**. The image section shows a
+single tile — a light pink panel with the upload symbol (`assets/img/upload-symbol.svg`)
+and "Select image for upload" on it; clicking the tile opens the device file
+picker and the chosen image replaces the panel. There is no paste-a-URL option —
+the image comes from the organizer's device only. The submit button stays greyed
+out until the form is valid and the image is present.
 
-On submit, the images are numbered by how many were uploaded and, with the
-server running, written to disk under:
+On submit, with the server running, the image is written to disk under:
 
 ```
-public/assets/img/<event-or-club-id>/image-1
-public/assets/img/<event-or-club-id>/image-2
-...
+public/assets/img/<event-or-club-id>/image
 ```
 
-The record stores `image` (the first, so the existing cards keep working) and an
-`images` array of `{ name: "image-<n>", src: "/assets/img/<id>/image-<n>" }`.
-The files are written without an extension to match that path; the dev server
-sniffs each one's bytes when serving so it still renders with the right type.
+The record stores `image` (`/assets/img/<id>/image`), which is what the cards
+read. The file is written without an extension to match that path; the dev
+server sniffs its bytes when serving so it still renders with the right type.
 These runtime folders are git-ignored.
 
-Without the server running (static host), uploaded images are kept in the
+Without the server running (static host), the uploaded image is kept in the
 browser as data URLs and embedded directly in the record, so the flow still
 completes — see "Without the server" above.

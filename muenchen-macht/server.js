@@ -128,40 +128,31 @@ function nextId(items, key, prefix, pad) {
   return `${prefix}${String(n).padStart(pad, '0')}`;
 }
 
-/* ---------------------------------------------------------------- images -- */
+/* ----------------------------------------------------------------- image -- */
 
-const MAX_IMAGE_BYTES = 4 * 1024 * 1024;   // 4 MB per image
-const MAX_IMAGES = 8;
+const MAX_IMAGE_BYTES = 4 * 1024 * 1024;   // 4 MB for the image
 
-/* Decodes the data URLs the form sends into raw image buffers, rejecting
+/* Decodes the data URL the form sends into a raw image buffer, rejecting
    anything that is not a reasonably sized image. */
-function parseImages(input) {
-  const arr = Array.isArray(input) ? input : [];
-  const out = [];
-  for (const entry of arr.slice(0, MAX_IMAGES)) {
-    const m = /^data:(image\/[a-zA-Z0-9.+-]+);base64,(.+)$/s.exec(String(entry || ''));
-    if (!m) throw new Error('Each image must be an uploaded image file.');
-    const buffer = Buffer.from(m[2], 'base64');
-    if (!buffer.length) throw new Error('One of the images was empty.');
-    if (buffer.length > MAX_IMAGE_BYTES) throw new Error('An image is larger than 4 MB.');
-    out.push(buffer);
-  }
-  return out;
+function parseImage(input) {
+  const m = /^data:(image\/[a-zA-Z0-9.+-]+);base64,(.+)$/s.exec(String(input || ''));
+  if (!m) throw new Error('The image must be an uploaded image file.');
+  const buffer = Buffer.from(m[2], 'base64');
+  if (!buffer.length) throw new Error('The image was empty.');
+  if (buffer.length > MAX_IMAGE_BYTES) throw new Error('The image is larger than 4 MB.');
+  return buffer;
 }
 
-/* Writes the images for one record to public/assets/img/<id>/image-<n>, named
-   by position (image-1, image-2, …), and returns the references for the JSON.
-   The files are intentionally extensionless to match that path; the static
-   handler sniffs their type on the way out so they still render. */
-function saveImages(id, buffers) {
+/* Writes the image for one record to public/assets/img/<id>/image and returns
+   the reference for the JSON. The file is intentionally extensionless to match
+   that path; the static handler sniffs its type on the way out so it still
+   renders. */
+function saveImage(id, buffer) {
   const safeId = String(id).replace(/[^a-zA-Z0-9_-]/g, '');
   const dir = path.join(ROOT, 'assets', 'img', safeId);
   fs.mkdirSync(dir, { recursive: true });
-  return buffers.map((buf, i) => {
-    const name = `image-${i + 1}`;
-    fs.writeFileSync(path.join(dir, name), buf);
-    return { name, src: `/assets/img/${safeId}/${name}` };
-  });
+  fs.writeFileSync(path.join(dir, 'image'), buffer);
+  return `/assets/img/${safeId}/image`;
 }
 
 /* Content type of an extensionless image file, from its first bytes. */
@@ -292,10 +283,10 @@ function createEvent(body) {
   if (!Number.isFinite(price) || price < 0) return { code: 400, payload: { error: 'Price must be 0 or more.' } };
   if (!Number.isFinite(seatsLeft) || seatsLeft < 0) return { code: 400, payload: { error: 'Seats must be 0 or more.' } };
 
-  let imageBuffers;
-  try { imageBuffers = parseImages(body.images); }
+  if (!body.image) return { code: 400, payload: { error: 'Select an image to upload.' } };
+  let imageBuffer;
+  try { imageBuffer = parseImage(body.image); }
   catch (err) { return { code: 400, payload: { error: err.message } }; }
-  if (!imageBuffers.length) return { code: 400, payload: { error: 'Upload at least one image.' } };
 
   const events = readJson(path.join(DATA, 'events.json'), []);
   const event = {
@@ -313,11 +304,9 @@ function createEvent(body) {
     tags: asList(body.tags, 8).map(t => clamp(t, 30))
   };
 
-  // Store under assets/img/<event-id>/image-<n>; keep `image` as the first so
-  // the existing event card renders, and `images` for the full set.
-  const saved = saveImages(event.id, imageBuffers);
-  event.image = saved[0].src;
-  event.images = saved;
+  // Store under assets/img/<event-id>/image, and keep `image` on the record so
+  // the existing event card renders.
+  event.image = saveImage(event.id, imageBuffer);
 
   events.push(event);
   writeJson(path.join(DATA, 'events.json'), events);
@@ -334,10 +323,10 @@ function createClub(body) {
   if (!shortDescription) return { code: 400, payload: { error: 'Add a one-line description.' } };
   if (!fullDescription) return { code: 400, payload: { error: 'Add a longer description.' } };
 
-  let imageBuffers;
-  try { imageBuffers = parseImages(body.images); }
+  if (!body.image) return { code: 400, payload: { error: 'Select an image to upload.' } };
+  let imageBuffer;
+  try { imageBuffer = parseImage(body.image); }
   catch (err) { return { code: 400, payload: { error: err.message } }; }
-  if (!imageBuffers.length) return { code: 400, payload: { error: 'Upload at least one image.' } };
 
   const clubs = readJson(path.join(DATA, 'clubs.json'), []);
   const clubId = nextId(clubs, 'clubId', 'club-', 3);
@@ -409,11 +398,9 @@ function createClub(body) {
     websiteUrl: clamp(body.websiteUrl, 300)
   };
 
-  // Store under assets/img/<club-id>/image-<n>; keep `image` as the first so a
-  // card renderer has a single source, and `images` for the full set.
-  const saved = saveImages(clubId, imageBuffers);
-  club.image = saved[0].src;
-  club.images = saved;
+  // Store under assets/img/<club-id>/image, so a card renderer has a single
+  // source on `image`.
+  club.image = saveImage(clubId, imageBuffer);
 
   clubs.push(club);
   writeJson(path.join(DATA, 'clubs.json'), clubs);
@@ -464,10 +451,11 @@ http.createServer(async (req, res) => {
       res.writeHead(405, { Allow: 'POST' }); res.end('Method Not Allowed'); return;
     }
     try {
-      // Event and club submissions carry uploaded images as data URLs, so they
-      // need a far larger ceiling than the other JSON endpoints.
+      // Event and club submissions carry the uploaded image as a data URL, so
+      // they need a larger ceiling than the other JSON endpoints: 4 MB of
+      // image is about 5.5 MB once base64-encoded.
       const limit = (pathname === '/api/events' || pathname === '/api/clubs')
-        ? 24 * 1024 * 1024 : 512 * 1024;
+        ? 8 * 1024 * 1024 : 512 * 1024;
       const body = await readBody(req, limit);
       const { code, payload } = await serialise(() => handler(body));
       send(res, code, payload);

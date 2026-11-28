@@ -440,25 +440,25 @@ textarea.short { min-height: 78px; }
 }
 .pill input:focus-visible + span { outline: 2px solid var(--brand); outline-offset: 2px; }
 
-/* ===== Device image upload tiles ===== */
-.image-upload { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+/* ===== Device image upload tile ===== */
+/* One tile per form; keep it card-sized rather than stretching it, and
+   centred in the section. */
+.image-upload { display: grid; max-width: 600px; margin-inline: auto; }
 .image-tile {
   position: relative; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden;
   border: 2px solid var(--border); background: var(--surface-2);
 }
 
-/* Empty tile: placeholder art behind a dashed "upload" affordance. */
-.image-tile.is-empty { border-style: dashed; }
-.image-tile__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .5; }
+/* Empty tile: a light pink panel behind a dashed "upload" affordance. */
+.image-tile.is-empty { border-style: dashed; background: var(--accent-soft); }
 .image-tile__drop {
   position: absolute; inset: 0; z-index: 1; cursor: pointer;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
   color: #b24a72; text-align: center;
 }
-.image-tile__plus { font-size: 1.7rem; line-height: 1; font-weight: 400; }
+.image-tile__symbol { width: 44px; height: 44px; display: block; }
 .image-tile__text { font-size: .8rem; font-weight: 600; }
 .image-tile.is-empty:hover { border-color: var(--accent-line); }
-.image-tile.is-empty:hover .image-tile__bg { opacity: .7; }
 .image-tile__drop:focus-within { outline: 2px solid var(--brand); outline-offset: 2px; }
 .image-tile__err {
   position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; margin: 0;

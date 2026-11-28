@@ -147,9 +147,9 @@ export const api = {
       refresh('events');
       return res;
     }
-    // Offline: images stay in the browser as data URLs, carried separately
-    // from the plain form fields that buildEvent() knows about.
-    return offlineStore.createEvent(buildEvent(form), form.images, await request('events'));
+    // Offline: the image stays in the browser as a data URL, carried
+    // separately from the plain form fields that buildEvent() knows about.
+    return offlineStore.createEvent(buildEvent(form), form.image, await request('events'));
   },
 
   /** Appends a new club to data/clubs.json. Takes flat form values. */
@@ -159,6 +159,6 @@ export const api = {
       refresh('clubs');
       return res;
     }
-    return offlineStore.createClub(buildClub(form), form.images, await request('clubs'));
+    return offlineStore.createClub(buildClub(form), form.image, await request('clubs'));
   }
 };
