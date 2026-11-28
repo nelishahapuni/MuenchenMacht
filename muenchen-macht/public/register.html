@@ -5,7 +5,7 @@
   <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Register · Muenchen Macht</title>
-  <meta name="description" content="Create MM account.">
+  <meta name="description" content="Create an organizer account to publish events and clubs.">
   <link rel="stylesheet" href="/assets/css/main.css">
   <script type="module" src="/assets/js/layout.js"></script>
   <script type="module" src="/assets/js/auth.js"></script>
@@ -19,8 +19,9 @@
         <a href="/register.html" aria-current="page">Register</a>
       </nav>
       <div class="panel">
+        <p class="step-label">Step 1 of 3</p>
         <h1>Create an account</h1>
-        <p class="muted">Mock mode: nothing is stored on a server, only in this browser tab.</p>
+        <p class="muted">For organizers and volunteers who run something in Munich.</p>
         <div id="form-status"></div>
         <form class="form form-wide" id="register-form" novalidate>
           <div class="field">
@@ -36,12 +37,23 @@
           <div class="field">
             <label for="password">Password</label>
             <input id="password" name="password" type="password" autocomplete="new-password" required>
+            <span class="hint">At least 6 characters.</span>
             <span class="error" data-error-for="password"></span>
           </div>
           <div class="field">
             <label for="confirm">Confirm password</label>
             <input id="confirm" name="confirm" type="password" autocomplete="new-password" required>
             <span class="error" data-error-for="confirm"></span>
+          </div>
+          <div class="field">
+            <label for="role">Your role</label>
+            <select id="role" name="role"></select>
+            <span class="error" data-error-for="role"></span>
+          </div>
+          <div class="field">
+            <label for="phone">Phone <span class="hint">(optional)</span></label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+49 151 00000000">
+            <span class="error" data-error-for="phone"></span>
           </div>
           <div class="checkbox">
             <input id="terms" name="terms" type="checkbox" required>
@@ -50,6 +62,9 @@
           <span class="error" data-error-for="terms"></span>
           <button class="btn" type="submit">Create account</button>
         </form>
+        <p class="muted" style="margin-top:16px">
+          <small>Already registered? <a href="/login.html">Log in</a>.</small>
+        </p>
       </div>
     </div>
   </main>

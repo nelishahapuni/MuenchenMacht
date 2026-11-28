@@ -1,12 +1,196 @@
 [
-  { "id": "evt_01", "title": "Luchse Open Ice Session",           "clubId": "club-001", "category": "Sports",       "startsAt": "2026-12-03T19:30:00", "endsAt": "2026-12-03T21:30:00", "venue": "Eissportzentrum West", "price": 0, "currency": "EUR", "seatsLeft": 24, "image": "/assets/img/event-ice-skating.jpg", "summary": "Try an open-ice skating slot run by the Luchse coaches.", "tags": ["beginner", "intro"] },
-  { "id": "evt_02", "title": "Tierheim Winterspaziergang",        "clubId": "club-002", "category": "Volunteering", "startsAt": "2026-12-07T10:00:00", "endsAt": "2026-12-07T12:30:00", "venue": "Tierheim München",   "price": 0, "currency": "EUR", "seatsLeft": 12, "image": "/assets/img/event-animal-shelter.jpg", "summary": "Dog-walking morning with the shelter's volunteer team.", "tags": ["drop-in", "volunteering"] },
-  { "id": "evt_03", "title": "Tag der Feuerwehr Sendling",        "clubId": "club-003", "category": "Civic",        "startsAt": "2026-12-10T14:00:00", "endsAt": "2026-12-10T18:00:00", "venue": "Feuerwache Sendling","price": 0, "currency": "EUR", "seatsLeft": 80, "image": "/assets/img/event-firefighters.jpg","summary": "Public open day: engine tours, demos and recruitment talks.", "tags": ["open-day", "family"] },
-  { "id": "evt_04", "title": "TSV Giesing Hallenturnier",         "clubId": "club-004", "category": "Sports",       "startsAt": "2026-12-14T18:00:00", "endsAt": "2026-12-14T22:00:00", "venue": "Agilolfingerstraße", "price": 5, "currency": "EUR", "seatsLeft": 40, "image": "/assets/img/event-indoor-football.jpg","summary": "Indoor five-a-side, mixed teams welcome.", "tags": ["tournament"] },
-  { "id": "evt_05", "title": "Repair-Café Schwabing",             "clubId": "club-005", "category": "Community",    "startsAt": "2026-12-20T14:00:00", "endsAt": "2026-12-20T17:00:00", "venue": "Ackermannbogen",     "price": 0, "currency": "EUR", "seatsLeft": 25, "image": "/assets/img/event-repair-cafe.jpg", "summary": "Bring a broken lamp, bike or laptop and fix it with volunteers.", "tags": ["sustainability", "drop-in"] },
-  { "id": "evt_06", "title": "Isarstimmen Weihnachtskonzert",     "clubId": "club-006", "category": "Arts",         "startsAt": "2026-12-19T19:30:00", "endsAt": "2026-12-19T21:00:00", "venue": "Einstein 28",        "price": 8, "currency": "EUR", "seatsLeft": 60, "image": "/assets/img/event-concert.jpg", "summary": "Winter concert from the Haidhausen neighbourhood choir.", "tags": ["concert", "music"] },
-  { "id": "evt_07", "title": "TSV Trudering Handball-Mini-Cup",   "clubId": "club-007", "category": "Sports",       "startsAt": "2027-01-10T10:00:00", "endsAt": "2027-01-10T15:00:00", "venue": "Sporthalle Feldbergstraße","price": 0, "currency": "EUR","seatsLeft": 50, "image": "/assets/img/event-handball.jpg","summary": "Mini tournament for the U10 handball cohort.", "tags": ["kids", "tournament"] },
-  { "id": "evt_08", "title": "Saatgut-Tauschbörse Neuhausen",     "clubId": "club-008", "category": "Community",    "startsAt": "2027-01-18T14:00:00", "endsAt": "2027-01-18T16:30:00", "venue": "Hirschgarten",       "price": 0, "currency": "EUR", "seatsLeft": 35, "image": "/assets/img/event-seed-exchange.jpg", "summary": "Swap seeds and planning tips for the coming garden season.", "tags": ["gardening", "swap"] },
-  { "id": "evt_09", "title": "FC Wacker Sichtungstraining",       "clubId": "club-009", "category": "Sports",       "startsAt": "2027-01-24T11:00:00", "endsAt": "2027-01-24T13:00:00", "venue": "Demleitnerstraße",   "price": 0, "currency": "EUR", "seatsLeft": 20, "image": "/assets/img/event-tryouts.jpg","summary": "Open scouting session for the U17 squad.", "tags": ["football", "youth"] },
-  { "id": "evt_10", "title": "Familien-Bastelnachmittag Westend", "clubId": "club-010", "category": "Community",    "startsAt": "2027-02-07T14:00:00", "endsAt": "2027-02-07T17:00:00", "venue": "Jugendzentrum Westend","price": 3,"currency": "EUR","seatsLeft": 18, "image": "/assets/img/event-repair-cafe.jpg","summary": "Family tinkering afternoon, materials and tools provided.", "tags": ["family", "workshop"] }
+  {
+    "id": "evt_01",
+    "title": "Luchse Open Ice Session",
+    "clubId": "club-001",
+    "category": "Sports",
+    "startsAt": "2026-12-03T19:30:00",
+    "endsAt": "2026-12-03T21:30:00",
+    "venue": "Eissportzentrum West",
+    "price": 0,
+    "currency": "EUR",
+    "seatsLeft": 24,
+    "image": "/assets/img/event-ice-skating.jpg",
+    "summary": "Try an open-ice skating slot run by the Luchse coaches.",
+    "tags": [
+      "beginner",
+      "intro"
+    ]
+  },
+  {
+    "id": "evt_02",
+    "title": "Tierheim Winterspaziergang",
+    "clubId": "club-002",
+    "category": "Volunteering",
+    "startsAt": "2026-12-07T10:00:00",
+    "endsAt": "2026-12-07T12:30:00",
+    "venue": "Tierheim München",
+    "price": 0,
+    "currency": "EUR",
+    "seatsLeft": 12,
+    "image": "/assets/img/event-animal-shelter.jpg",
+    "summary": "Dog-walking morning with the shelter's volunteer team.",
+    "tags": [
+      "drop-in",
+      "volunteering"
+    ]
+  },
+  {
+    "id": "evt_03",
+    "title": "Tag der Feuerwehr Sendling",
+    "clubId": "club-003",
+    "category": "Civic",
+    "startsAt": "2026-12-10T14:00:00",
+    "endsAt": "2026-12-10T18:00:00",
+    "venue": "Feuerwache Sendling",
+    "price": 0,
+    "currency": "EUR",
+    "seatsLeft": 80,
+    "image": "/assets/img/event-firefighters.jpg",
+    "summary": "Public open day: engine tours, demos and recruitment talks.",
+    "tags": [
+      "open-day",
+      "family"
+    ]
+  },
+  {
+    "id": "evt_04",
+    "title": "TSV Giesing Hallenturnier",
+    "clubId": "club-004",
+    "category": "Sports",
+    "startsAt": "2026-12-14T18:00:00",
+    "endsAt": "2026-12-14T22:00:00",
+    "venue": "Agilolfingerstraße",
+    "price": 5,
+    "currency": "EUR",
+    "seatsLeft": 40,
+    "image": "/assets/img/event-indoor-football.jpg",
+    "summary": "Indoor five-a-side, mixed teams welcome.",
+    "tags": [
+      "tournament"
+    ]
+  },
+  {
+    "id": "evt_05",
+    "title": "Repair-Café Schwabing",
+    "clubId": "club-005",
+    "category": "Community",
+    "startsAt": "2026-12-20T14:00:00",
+    "endsAt": "2026-12-20T17:00:00",
+    "venue": "Ackermannbogen",
+    "price": 0,
+    "currency": "EUR",
+    "seatsLeft": 25,
+    "image": "/assets/img/event-repair-cafe.jpg",
+    "summary": "Bring a broken lamp, bike or laptop and fix it with volunteers.",
+    "tags": [
+      "sustainability",
+      "drop-in"
+    ]
+  },
+  {
+    "id": "evt_06",
+    "title": "Isarstimmen Weihnachtskonzert",
+    "clubId": "club-006",
+    "category": "Arts",
+    "startsAt": "2026-12-19T19:30:00",
+    "endsAt": "2026-12-19T21:00:00",
+    "venue": "Einstein 28",
+    "price": 8,
+    "currency": "EUR",
+    "seatsLeft": 60,
+    "image": "/assets/img/event-concert.jpg",
+    "summary": "Winter concert from the Haidhausen neighbourhood choir.",
+    "tags": [
+      "concert",
+      "music"
+    ]
+  },
+  {
+    "id": "evt_07",
+    "title": "TSV Trudering Handball-Mini-Cup",
+    "clubId": "club-007",
+    "category": "Sports",
+    "startsAt": "2027-01-10T10:00:00",
+    "endsAt": "2027-01-10T15:00:00",
+    "venue": "Sporthalle Feldbergstraße",
+    "price": 0,
+    "currency": "EUR",
+    "seatsLeft": 50,
+    "image": "/assets/img/event-handball.jpg",
+    "summary": "Mini tournament for the U10 handball cohort.",
+    "tags": [
+      "kids",
+      "tournament"
+    ]
+  },
+  {
+    "id": "evt_08",
+    "title": "Saatgut-Tauschbörse Neuhausen",
+    "clubId": "club-008",
+    "category": "Community",
+    "startsAt": "2027-01-18T14:00:00",
+    "endsAt": "2027-01-18T16:30:00",
+    "venue": "Hirschgarten",
+    "price": 0,
+    "currency": "EUR",
+    "seatsLeft": 35,
+    "image": "/assets/img/event-seed-exchange.jpg",
+    "summary": "Swap seeds and planning tips for the coming garden season.",
+    "tags": [
+      "gardening",
+      "swap"
+    ]
+  },
+  {
+    "id": "evt_09",
+    "title": "FC Wacker Sichtungstraining",
+    "clubId": "club-009",
+    "category": "Sports",
+    "startsAt": "2027-01-24T11:00:00",
+    "endsAt": "2027-01-24T13:00:00",
+    "venue": "Demleitnerstraße",
+    "price": 0,
+    "currency": "EUR",
+    "seatsLeft": 20,
+    "image": "/assets/img/event-tryouts.jpg",
+    "summary": "Open scouting session for the U17 squad.",
+    "tags": [
+      "football",
+      "youth"
+    ]
+  },
+  {
+    "id": "evt_10",
+    "title": "Familien-Bastelnachmittag Westend",
+    "clubId": "club-010",
+    "category": "Community",
+    "startsAt": "2027-02-07T14:00:00",
+    "endsAt": "2027-02-07T17:00:00",
+    "venue": "Jugendzentrum Westend",
+    "price": 3,
+    "currency": "EUR",
+    "seatsLeft": 18,
+    "image": "/assets/img/event-repair-cafe.jpg",
+    "summary": "Family tinkering afternoon, materials and tools provided.",
+    "tags": [
+      "family",
+      "workshop"
+    ]
+  },
+  {
+    "id": "evt_11",
+    "title": "Blablablabla",
+    "clubId": "club-001",
+    "category": "Volunteering",
+    "startsAt": "2026-12-05T18:00",
+    "endsAt": "2026-12-05T20:00",
+    "venue": "Garching",
+    "price": 0,
+    "currency": "EUR",
+    "seatsLeft": 20,
+    "image": "/assets/img/placeholder1.svg",
+    "summary": "Summaryyy her eis summary here is Mary. sydyfhsdjfhsdkjf",
+    "tags": []
+  }
 ]

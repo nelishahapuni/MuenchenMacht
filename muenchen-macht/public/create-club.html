@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>New club · Muenchen Macht</title>
+  <meta name="description" content="Add a club or regular group to Muenchen Macht.">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <script type="module" src="/assets/js/layout.js"></script>
+  <script type="module" src="/assets/js/create-club.js"></script>
+</head>
+<body>
+  <div data-layout="header"></div>
+  <main>
+    <div class="container form-wrap">
+      <a class="back-link" href="/create.html">← Back to the choice</a>
+      <p class="step-label">Step 3 of 3 · Club</p>
+      <h1>Add a new club</h1>
+      <p class="lead">A group that meets regularly. It appears on the Clubs page
+        as soon as you submit.</p>
+      <div id="form-status"></div>
+
+      <div class="panel">
+        <form class="form form-wide" id="club-form" novalidate>
+
+          <fieldset class="form-section">
+            <legend>The club</legend>
+            <p class="form-section__hint">How the club introduces itself.</p>
+            <div class="form-grid">
+              <div class="field span-2">
+                <label for="name">Club name</label>
+                <input id="name" name="name" type="text" required
+                       placeholder="e.g. Gartenfreunde Neuhausen">
+                <span class="error" data-error-for="name"></span>
+              </div>
+              <div class="field span-2">
+                <label for="shortDescription">One-line description</label>
+                <input id="shortDescription" name="shortDescription" type="text" required
+                       placeholder="The single line that appears on the club card.">
+                <span class="error" data-error-for="shortDescription"></span>
+              </div>
+              <div class="field span-2">
+                <label for="fullDescription">Longer description</label>
+                <textarea id="fullDescription" name="fullDescription" required
+                          placeholder="A paragraph about who you are, what you do and who is welcome."></textarea>
+                <span class="error" data-error-for="fullDescription"></span>
+              </div>
+              <div class="field">
+                <label for="category">Category</label>
+                <select id="category" name="category"></select>
+                <span class="error" data-error-for="category"></span>
+              </div>
+              <div class="field">
+                <label for="discipline">Discipline</label>
+                <input id="discipline" name="discipline" type="text" required
+                       placeholder="ice-hockey, urban-gardening">
+                <span class="hint">Comma separated. Lower case with hyphens, as in the filters.</span>
+                <span class="error" data-error-for="discipline"></span>
+              </div>
+              <div class="field span-2">
+                <label id="languages-label">Languages spoken</label>
+                <div class="pills" id="languages" role="group" aria-labelledby="languages-label"></div>
+                <span class="error" data-error-for="languages"></span>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-section">
+            <legend>Who it is for</legend>
+            <p class="form-section__hint">These drive the filters on the Clubs page. Pick any that apply.</p>
+            <div class="field">
+              <label id="level-label">Experience level</label>
+              <div class="pills" id="level" role="group" aria-labelledby="level-label"></div>
+            </div>
+            <div class="field" style="margin-top:16px">
+              <label id="audience-label">Audience</label>
+              <div class="pills" id="audience" role="group" aria-labelledby="audience-label"></div>
+            </div>
+            <div class="field" style="margin-top:16px">
+              <label id="vibe-label">Vibe</label>
+              <div class="pills" id="vibe" role="group" aria-labelledby="vibe-label"></div>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-section">
+            <legend>Sessions</legend>
+            <p class="form-section__hint">When and where you meet. Add one block per
+              regular group — the Clubs page lists them all and filters by district.</p>
+            <div id="schedules"></div>
+            <button class="btn btn-ghost btn-sm" type="button" id="add-schedule">+ Add another session</button>
+            <span class="error" data-error-for="schedules"></span>
+          </fieldset>
+
+          <fieldset class="form-section">
+            <legend>Trying it out</legend>
+            <p class="form-section__hint">What someone should do to come along for the first time.</p>
+            <div class="checkbox">
+              <input id="freeTrial" name="freeTrial" type="checkbox" checked>
+              <label for="freeTrial">A first session is free</label>
+            </div>
+            <div class="form-grid" style="margin-top:16px">
+              <div class="field span-2">
+                <label for="trialDetails">Trial details <span class="hint">(optional)</span></label>
+                <textarea id="trialDetails" name="trialDetails" class="short"
+                          placeholder="e.g. Free taster session after signing up by email."></textarea>
+                <span class="error" data-error-for="trialDetails"></span>
+              </div>
+              <div class="field span-2">
+                <label for="howToJoin">How to join</label>
+                <textarea id="howToJoin" name="howToJoin" class="short" required
+                          placeholder="1. Email us. 2. Agree a date. 3. Turn up with trainers."></textarea>
+                <span class="error" data-error-for="howToJoin"></span>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-section">
+            <legend>Who to contact</legend>
+            <p class="form-section__hint">Shown on the club card as the person to ask about joining.</p>
+            <div class="form-grid">
+              <div class="field">
+                <label for="contactName">Name</label>
+                <input id="contactName" name="contactName" type="text" required>
+                <span class="error" data-error-for="contactName"></span>
+              </div>
+              <div class="field">
+                <label for="contactRole">Role</label>
+                <input id="contactRole" name="contactRole" type="text" required
+                       placeholder="e.g. Volunteer coordinator">
+                <span class="error" data-error-for="contactRole"></span>
+              </div>
+              <div class="field">
+                <label for="contactEmail">Email</label>
+                <input id="contactEmail" name="contactEmail" type="email" required>
+                <span class="error" data-error-for="contactEmail"></span>
+              </div>
+              <div class="field">
+                <label for="contactPhone">Phone <span class="hint">(optional)</span></label>
+                <input id="contactPhone" name="contactPhone" type="tel" placeholder="+49 151 00000000">
+                <span class="error" data-error-for="contactPhone"></span>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-section">
+            <legend>Membership</legend>
+            <div class="form-grid">
+              <div class="field">
+                <label for="feeMonthly">Monthly fee</label>
+                <input id="feeMonthly" name="feeMonthly" type="text" required
+                       placeholder="e.g. 25.00 € or Free (volunteering)">
+                <span class="error" data-error-for="feeMonthly"></span>
+              </div>
+              <div class="field">
+                <label for="registrationUrl">Registration page <span class="hint">(optional)</span></label>
+                <input id="registrationUrl" name="registrationUrl" type="url" placeholder="https://…">
+                <span class="error" data-error-for="registrationUrl"></span>
+              </div>
+              <div class="field span-2">
+                <label for="equipmentProvided">Equipment provided <span class="hint">(optional)</span></label>
+                <textarea id="equipmentProvided" name="equipmentProvided" class="short"
+                          placeholder="What newcomers can borrow instead of buying."></textarea>
+                <span class="error" data-error-for="equipmentProvided"></span>
+              </div>
+              <div class="field span-2">
+                <label for="websiteUrl">Website <span class="hint">(optional)</span></label>
+                <input id="websiteUrl" name="websiteUrl" type="url" placeholder="https://…">
+                <span class="error" data-error-for="websiteUrl"></span>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-section">
+            <legend>Image</legend>
+            <p class="form-section__hint">Pick a placeholder for now, or paste the
+              address of your own image.</p>
+            <div class="image-picker" id="image-picker"></div>
+            <div class="field" style="margin-top:18px">
+              <label for="imageCustom">Or an image address <span class="hint">(optional)</span></label>
+              <input id="imageCustom" name="imageCustom" type="url"
+                     placeholder="https://…  or  /assets/img/my-club.jpg">
+              <span class="hint">Leave empty to use the placeholder selected above.</span>
+              <span class="error" data-error-for="imageCustom"></span>
+            </div>
+          </fieldset>
+
+          <div class="form-actions">
+            <button class="btn" type="submit">Submit club</button>
+            <a class="btn btn-ghost" href="/create.html">Cancel</a>
+            <span class="muted spacer"><small id="storage-note"></small></span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <!-- One repeating session block. create-club.js clones this per session. -->
+  <template id="schedule-template">
+    <div class="repeat-item" data-schedule>
+      <div class="repeat-item__head">
+        <h3 data-schedule-title>Session</h3>
+        <button class="btn-link" type="button" data-remove hidden>Remove</button>
+      </div>
+      <div class="form-grid">
+        <div class="field span-2">
+          <label>Group name</label>
+          <input type="text" data-field="groupName" placeholder="e.g. Adult beginners">
+        </div>
+        <div class="field">
+          <label>Day</label>
+          <select data-field="dayOfWeek" data-options="days"></select>
+        </div>
+        <div class="field">
+          <label>Season</label>
+          <select data-field="seasonType" data-options="seasons"></select>
+        </div>
+        <div class="field">
+          <label>Start time</label>
+          <input type="time" data-field="startTime" value="18:00">
+        </div>
+        <div class="field">
+          <label>End time</label>
+          <input type="time" data-field="endTime" value="20:00">
+        </div>
+        <div class="field">
+          <label>Age group</label>
+          <select data-field="ageGroup" data-options="ages"></select>
+        </div>
+        <div class="field">
+          <label>Open to</label>
+          <select data-field="gender" data-options="genders"></select>
+        </div>
+        <div class="field">
+          <label>Skill level</label>
+          <select data-field="skillLevel" data-options="skills"></select>
+        </div>
+        <div class="field">
+          <label>What to bring</label>
+          <input type="text" data-field="whatToBring" placeholder="Trainers, water bottle">
+        </div>
+        <div class="field span-2">
+          <label>Venue name</label>
+          <input type="text" data-field="locationName" placeholder="e.g. Sportpark Ost">
+        </div>
+        <div class="field span-2">
+          <label>Street address</label>
+          <input type="text" data-field="address" placeholder="Straße 1, 80331 München">
+        </div>
+        <div class="field">
+          <label>District</label>
+          <input type="text" data-field="district" placeholder="e.g. Schwabing">
+        </div>
+        <div class="field">
+          <label>Nearest stop</label>
+          <input type="text" data-field="transitStop" placeholder="e.g. Hohenzollernplatz">
+        </div>
+        <div class="field">
+          <label>Line</label>
+          <input type="text" data-field="transitLine" placeholder="e.g. U2">
+        </div>
+        <div class="field">
+          <label>Walk from stop (minutes)</label>
+          <input type="number" min="0" step="1" data-field="walkMinutes" value="5">
+        </div>
+        <div class="field span-2">
+          <label>Session description</label>
+          <textarea class="short" data-field="description"
+                    placeholder="What happens in this session."></textarea>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <div data-layout="footer"></div>
+</body>
+</html>

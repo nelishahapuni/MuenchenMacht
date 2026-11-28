@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>New event · Muenchen Macht</title>
+  <meta name="description" content="Add a one-off event to Muenchen Macht.">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <script type="module" src="/assets/js/layout.js"></script>
+  <script type="module" src="/assets/js/create-event.js"></script>
+</head>
+<body>
+  <div data-layout="header"></div>
+  <main>
+    <div class="container form-wrap">
+      <a class="back-link" href="/create.html">← Back to the choice</a>
+      <p class="step-label">Step 3 of 3 · Event</p>
+      <h1>Add a new event</h1>
+      <p class="lead">One-off happening with a date and a place. It appears on the
+        Events page as soon as you submit.</p>
+      <div id="form-status"></div>
+
+      <div class="panel">
+        <form class="form form-wide" id="event-form" novalidate>
+
+          <fieldset class="form-section">
+            <legend>The basics</legend>
+            <p class="form-section__hint">What is happening, and who is running it.</p>
+            <div class="form-grid">
+              <div class="field span-2">
+                <label for="title">Event title</label>
+                <input id="title" name="title" type="text" required
+                       placeholder="e.g. Winterspaziergang im Tierheim">
+                <span class="error" data-error-for="title"></span>
+              </div>
+              <div class="field span-2">
+                <label for="summary">Short summary</label>
+                <textarea id="summary" name="summary" class="short" required
+                          placeholder="One or two sentences for the event card."></textarea>
+                <span class="hint">Shown on the card in the events list. Keep it under 400 characters.</span>
+                <span class="error" data-error-for="summary"></span>
+              </div>
+              <div class="field">
+                <label for="category">Category</label>
+                <select id="category" name="category"></select>
+                <span class="error" data-error-for="category"></span>
+              </div>
+              <div class="field">
+                <label for="clubId">Hosting club</label>
+                <select id="clubId" name="clubId">
+                  <option value="">Independent — no club</option>
+                </select>
+                <span class="hint">Leave as independent if this is not run by a listed club.</span>
+                <span class="error" data-error-for="clubId"></span>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-section">
+            <legend>When and where</legend>
+            <p class="form-section__hint">Local Munich time.</p>
+            <div class="form-grid">
+              <div class="field">
+                <label for="startsAt">Starts</label>
+                <input id="startsAt" name="startsAt" type="datetime-local" required>
+                <span class="error" data-error-for="startsAt"></span>
+              </div>
+              <div class="field">
+                <label for="endsAt">Ends</label>
+                <input id="endsAt" name="endsAt" type="datetime-local" required>
+                <span class="error" data-error-for="endsAt"></span>
+              </div>
+              <div class="field span-2">
+                <label for="venue">Venue</label>
+                <input id="venue" name="venue" type="text" required
+                       placeholder="e.g. Eissportzentrum West">
+                <span class="error" data-error-for="venue"></span>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-section">
+            <legend>Places and price</legend>
+            <p class="form-section__hint">Enter 0 for a free event.</p>
+            <div class="form-grid">
+              <div class="field">
+                <label for="price">Price</label>
+                <input id="price" name="price" type="number" min="0" step="0.5" value="0" required>
+                <span class="error" data-error-for="price"></span>
+              </div>
+              <div class="field">
+                <label for="currency">Currency</label>
+                <select id="currency" name="currency">
+                  <option value="EUR" selected>EUR</option>
+                  <option value="CHF">CHF</option>
+                  <option value="USD">USD</option>
+                </select>
+                <span class="error" data-error-for="currency"></span>
+              </div>
+              <div class="field">
+                <label for="seatsLeft">Places available</label>
+                <input id="seatsLeft" name="seatsLeft" type="number" min="0" step="1" value="20" required>
+                <span class="error" data-error-for="seatsLeft"></span>
+              </div>
+              <div class="field">
+                <label for="tags">Tags <span class="hint">(optional)</span></label>
+                <input id="tags" name="tags" type="text" placeholder="beginner, drop-in">
+                <span class="hint">Comma separated. Used by the search on the events page.</span>
+                <span class="error" data-error-for="tags"></span>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-section">
+            <legend>Image</legend>
+            <p class="form-section__hint">Pick a placeholder for now, or paste the
+              address of your own image.</p>
+            <div class="image-picker" id="image-picker"></div>
+            <div class="field" style="margin-top:18px">
+              <label for="imageCustom">Or an image address <span class="hint">(optional)</span></label>
+              <input id="imageCustom" name="imageCustom" type="url"
+                     placeholder="https://…  or  /assets/img/my-event.jpg">
+              <span class="hint">Leave empty to use the placeholder selected above.</span>
+              <span class="error" data-error-for="imageCustom"></span>
+            </div>
+          </fieldset>
+
+          <div class="form-actions">
+            <button class="btn" type="submit">Submit event</button>
+            <a class="btn btn-ghost" href="/create.html">Cancel</a>
+            <span class="muted spacer"><small id="storage-note"></small></span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+  <div data-layout="footer"></div>
+</body>
+</html>

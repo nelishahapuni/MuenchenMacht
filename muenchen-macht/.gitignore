@@ -4,3 +4,6 @@ dist/
 *.log
 .env
 .env.local
+
+# Local organizer credentials (hashed) — never commit
+data-private/

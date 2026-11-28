@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create · Muenchen Macht</title>
+  <meta name="description" content="Add a new event or a new club to Muenchen Macht.">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <script type="module" src="/assets/js/layout.js"></script>
+  <script type="module" src="/assets/js/create.js"></script>
+</head>
+<body>
+  <div data-layout="header"></div>
+  <main>
+    <div class="container form-wrap">
+      <p class="step-label">Step 2 of 3</p>
+      <h1 id="greeting">What would you like to add?</h1>
+      <p class="lead">Pick one. You can come back and add the other afterwards.</p>
+      <div id="form-status"></div>
+
+      <div class="choices">
+        <a class="choice" href="/create-event.html">
+          <span class="choice__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="12" cy="15" r="1.6" fill="#b24a72" stroke="none"/></svg>
+          </span>
+          <h2>A new event</h2>
+          <p>A one-off happening with a date, a venue and a number of places — a
+             tournament, an open session, a clean-up morning, a concert.</p>
+          <span class="choice__go">Fill in the event form →</span>
+        </a>
+
+        <a class="choice" href="/create-club.html">
+          <span class="choice__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M3 10 12 4l9 6"/><path d="M5 10v9M19 10v9M9.5 10v9M14.5 10v9"/><path d="M3 20h18"/></svg>
+          </span>
+          <h2>A new club</h2>
+          <p>A group that meets regularly, with weekly sessions, a membership
+             fee and someone to contact about joining.</p>
+          <span class="choice__go">Fill in the club form →</span>
+        </a>
+      </div>
+
+      <p class="muted" style="margin-top:28px"><small id="storage-note"></small></p>
+    </div>
+  </main>
+  <div data-layout="footer"></div>
+</body>
+</html>

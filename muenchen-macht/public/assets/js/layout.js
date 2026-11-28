@@ -1,6 +1,7 @@
 // Renders the shared header and footer on every page, so navigation
 // lives in one file instead of being copy-pasted into six documents.
 import { CONFIG } from './config.js';
+import { currentUser, signOut } from './session.js';
 
 const NAV = [
   { href: '/index.html',    label: 'Home' },
@@ -21,10 +22,34 @@ function navLinks(path) {
   ).join('');
 }
 
+const AUTH_PATHS = [
+  '/login.html', '/register.html', '/create.html',
+  '/create-event.html', '/create-club.html', '/submitted.html'
+];
+
+const escape = (s) => String(s ?? '').replace(/[&<>"']/g,
+  c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+function authSlot(path) {
+  const user = currentUser();
+  const active = AUTH_PATHS.includes(path);
+  if (!user) {
+    return `<a class="btn btn-sm nav-auth" href="/login.html"${active ? ' aria-current="page"' : ''}>Log in</a>`;
+  }
+  const first = (user.name || user.email || '?').trim().charAt(0).toUpperCase();
+  return `
+    <div class="nav-account">
+      <a class="nav-account__name" href="/create.html" title="${escape(user.email || '')}">
+        <span class="nav-account__initial" aria-hidden="true">${escape(first)}</span>
+        <span>${escape((user.name || user.email || '').split(' ')[0])}</span>
+      </a>
+      <button class="nav-account__out" type="button" data-signout>Log out</button>
+    </div>`;
+}
+
 function renderHeader(path) {
   const el = document.querySelector('[data-layout="header"]');
   if (!el) return;
-  const authActive = ['/login.html', '/register.html'].includes(path);
   el.outerHTML = `
   <header class="site-header">
     <div class="container inner">
@@ -33,7 +58,7 @@ function renderHeader(path) {
       <nav class="nav" id="primary-nav" aria-label="Primary">
         ${navLinks(path)}
       </nav>
-      <a class="btn btn-sm nav-auth" href="/login.html"${authActive ? ' aria-current="page"' : ''}>Log in</a>
+      ${authSlot(path)}
     </div>
   </header>`;
 }
@@ -59,8 +84,10 @@ function renderFooter() {
       <div>
         <h4>Account</h4>
         <ul>
-          <li><a href="/login.html">Log in</a></li>
-          <li><a href="/register.html">Register</a></li>
+          ${currentUser()
+            ? `<li><a href="/create.html">Create an event or club</a></li>`
+            : `<li><a href="/login.html">Log in</a></li>
+          <li><a href="/register.html">Register</a></li>`}
           <li><a href="/contact.html">Contact</a></li>
         </ul>
       </div>
@@ -89,11 +116,23 @@ function wireMobileNav() {
   apply();
 }
 
+function wireSignOut() {
+  document.querySelector('[data-signout]')?.addEventListener('click', () => {
+    signOut();
+    /* Organizer-only pages would bounce straight back to the login screen, so
+       sign-out from one of those lands on the home page instead. */
+    const onPrivate = ['/create.html', '/create-event.html', '/create-club.html', '/submitted.html']
+      .includes(currentPath());
+    location.href = onPrivate ? '/index.html' : currentPath();
+  });
+}
+
 export function mountLayout() {
   const path = currentPath();
   renderHeader(path);
   renderFooter();
   wireMobileNav();
+  wireSignOut();
 }
 
 mountLayout();

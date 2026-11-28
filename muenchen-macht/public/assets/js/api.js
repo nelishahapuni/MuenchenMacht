@@ -1,6 +1,14 @@
 // The ONLY module that knows where data comes from.
 // Every page calls these functions, never fetch() directly.
+//
+// Reads come from the JSON files in /data (or a real API once CONFIG.MODE is
+// flipped). Writes go to the POST endpoints in server.js, which append to
+// those same JSON files. If no write endpoint answers — the folder published
+// to a static host, say — writes fall back to offline-store.js and its records
+// are layered on top of the reads, so the organizer flow still completes.
 import { CONFIG } from './config.js';
+import { offlineStore, overlay } from './offline-store.js';
+import { buildEvent, buildClub } from './shape.js';
 
 const cache = new Map();
 
@@ -24,19 +32,61 @@ async function request(resource) {
   return p;
 }
 
-export const api = {
-  getEvents: () => request('events'),
-  getEvent:  async (id) => (await request('events')).find(e => e.id === id) || null,
+/** Shipped records plus anything this browser added while offline. */
+async function collection(resource) {
+  const shipped = await request(resource);
+  const extra = overlay()[resource] || [];
+  return extra.length ? [...shipped, ...extra] : shipped;
+}
 
-  getClubs: () => request('clubs'),
-  getClub:  async (id) => (await request('clubs')).find(c => c.clubId === id) || null,
+/* ------------------------------------------------------------- write path -- */
+
+/* Asked once per page load: is a server listening that can write files? */
+let writable;
+function canWrite() {
+  writable ??= (async () => {
+    try {
+      const res = await fetch('/api/health', { headers: { Accept: 'application/json' } });
+      return res.ok && (await res.json()).writable === true;
+    } catch {
+      return false;
+    }
+  })();
+  return writable;
+}
+
+export const storageMode = async () => (await canWrite()) ? 'server' : 'browser';
+
+async function post(path, payload) {
+  const res = await fetch(path, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || 'That could not be saved. Please try again.');
+  return data;
+}
+
+/* A record was appended to a JSON file on disk, so the copy held in `cache`
+   is now one item short. Dropping it makes the next read pick up the file. */
+const refresh = (resource) => cache.delete(resource);
+
+/* ----------------------------------------------------------------- reads -- */
+
+export const api = {
+  getEvents: () => collection('events'),
+  getEvent:  async (id) => (await collection('events')).find(e => e.id === id) || null,
+
+  getClubs: () => collection('clubs'),
+  getClub:  async (id) => (await collection('clubs')).find(c => c.clubId === id) || null,
 
   // Organizers are a real collection (data/organizers.json). Club names are
   // joined in here so pages can render "<role> · <club>" without re-fetching
   // clubs. clubId may be null for an organizer not tied to a single club.
   async getOrganizers() {
     const [organizers, clubs] = await Promise.all([
-      request('organizers'), request('clubs')
+      collection('organizers'), collection('clubs')
     ]);
     const nameById = Object.fromEntries(clubs.map(c => [c.clubId, c.name]));
     return organizers.map(o => ({
@@ -71,31 +121,42 @@ export const api = {
     return res.json();
   },
 
+  /* ---------------------------------------------------------------- auth -- */
+
   async login(payload) {
-    if (CONFIG.MODE === 'mock') {
-      await new Promise(r => setTimeout(r, 400));
-      return { ok: true, user: { name: payload.email.split('@')[0], email: payload.email } };
-    }
-    const res = await fetch(`${CONFIG.API_BASE}/auth/login`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    });
-    if (!res.ok) throw new Error('Invalid email or password');
-    return res.json();
+    if (await canWrite()) return post('/api/auth/login', payload);
+    return offlineStore.login(payload, await request('organizers'));
   },
 
+  /** Creates the organizer and appends them to data/organizers.json. */
   async register(payload) {
-    if (CONFIG.MODE === 'mock') {
-      await new Promise(r => setTimeout(r, 400));
-      return { ok: true, user: { name: payload.name, email: payload.email } };
+    if (await canWrite()) {
+      const res = await post('/api/auth/register', payload);
+      refresh('organizers');
+      return res;
     }
-    const res = await fetch(`${CONFIG.API_BASE}/auth/register`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    });
-    if (!res.ok) throw new Error('Could not create account');
-    return res.json();
+    return offlineStore.register(payload, await request('organizers'));
+  },
+
+  /* ------------------------------------------------------------ creation -- */
+
+  /** Appends a new event to data/events.json. Takes flat form values. */
+  async createEvent(form) {
+    if (await canWrite()) {
+      const res = await post('/api/events', form);
+      refresh('events');
+      return res;
+    }
+    return offlineStore.createEvent(buildEvent(form), await request('events'));
+  },
+
+  /** Appends a new club to data/clubs.json. Takes flat form values. */
+  async createClub(form) {
+    if (await canWrite()) {
+      const res = await post('/api/clubs', form);
+      refresh('clubs');
+      return res;
+    }
+    return offlineStore.createClub(buildClub(form), await request('clubs'));
   }
 };

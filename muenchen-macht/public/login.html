@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Register · Muenchen Macht</title>
-  <meta name="description" content="Create MM account.">
+  <title>Log in · Muenchen Macht</title>
+  <meta name="description" content="Log in as an organizer or volunteer to add events and clubs.">
   <link rel="stylesheet" href="/assets/css/main.css">
   <script type="module" src="/assets/js/layout.js"></script>
   <script type="module" src="/assets/js/auth.js"></script>
@@ -19,8 +19,9 @@
         <a href="/register.html">Register</a>
       </nav>
       <div class="panel">
+        <p class="step-label">Step 1 of 3</p>
         <h1>Welcome back</h1>
-        <p class="muted">Mock mode: any email and a password of 6+ characters will sign you in.</p>
+        <p class="muted">Log in to add an event or a club to Muenchen Macht.</p>
         <div id="form-status"></div>
         <form class="form form-wide" id="login-form" novalidate>
           <div class="field">
@@ -39,7 +40,10 @@
           </div>
           <button class="btn" type="submit">Log in</button>
         </form>
-        <p class="muted" style="margin-top:16px"><small>No account yet? <a href="/register.html">Register</a>.</small></p>
+        <p class="muted" style="margin-top:16px">
+          <small>No account yet? <a href="/register.html">Register as an organizer</a>.</small>
+        </p>
+        <p class="hint" id="demo-hint" hidden></p>
       </div>
     </div>
   </main>
