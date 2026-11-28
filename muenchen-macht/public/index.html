@@ -10,19 +10,20 @@
   <script type="module" src="/assets/js/layout.js"></script>
   <script type="module" src="/assets/js/home.js"></script>
 </head>
-<body>
+<body class="home">
   <div data-layout="header"></div>
   <main>
-    <div class="container">
-      <section class="hero">
+    <section class="hero-image">
+      <div class="hero-image__inner container">
         <h1>Everything happening in Munich, in one place</h1>
         <p class="lead">Browse upcoming events, discover clubs that match your interests, and get in touch with the people who run them.</p>
         <div class="actions">
           <a class="btn" href="/events.html">Browse events</a>
           <a class="btn btn-ghost" href="/clubs.html">Explore clubs</a>
         </div>
-      </section>
-
+      </div>
+    </section>
+    <div class="container">
       <section class="section">
         <div class="stats" id="stats"></div>
       </section>

@@ -32,8 +32,8 @@ function renderHeader(path) {
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
       <nav class="nav" id="primary-nav" aria-label="Primary">
         ${navLinks(path)}
-        <a class="btn btn-sm nav-auth" href="/login.html"${authActive ? ' aria-current="page"' : ''}>Log in</a>
       </nav>
+      <a class="btn btn-sm nav-auth" href="/login.html"${authActive ? ' aria-current="page"' : ''}>Log in</a>
     </div>
   </header>`;
 }
