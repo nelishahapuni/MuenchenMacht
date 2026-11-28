@@ -145,7 +145,7 @@ main { flex: 1 0 auto; padding: 40px 0 72px; }
   width: 100%;
   height: 66.6667vh;
   min-height: 420px;
-  background: url("/assets/img/landing-hero.jpg") center top / cover no-repeat;
+  background: url("/assets/img/landing-hero.png") center top / cover no-repeat;
   display: flex;
   align-items: flex-end;
   margin-bottom: 0;
