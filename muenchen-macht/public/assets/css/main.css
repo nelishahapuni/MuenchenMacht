@@ -69,6 +69,7 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  overflow-x: hidden;
 }
 img { max-width: 100%; display: block; }
 a { color: var(--brand); text-decoration: none; }
@@ -247,16 +248,17 @@ main { flex: 1 0 auto; padding: 40px 0 72px; }
   width: 100vw;
   left: 50%; right: 50%;
   margin-left: -50vw; margin-right: -50vw;
+  /* Hide any scrollbar that would otherwise appear (e.g. reduced-motion mode) */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
+.carousel::-webkit-scrollbar { display: none; }
 .carousel__track {
   display: flex; gap: 20px; width: max-content;
   will-change: transform;
 }
 .carousel__track > .card,
-.carousel__track > .skeleton { flex: 0 0 400px; }
-@media (prefers-reduced-motion: reduce) {
-  .carousel { overflow-x: auto; }
-}
+.carousel__track > .skeleton { flex: 0 0 280px; width: 280px; }
 
 .stats { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
 .stat { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }

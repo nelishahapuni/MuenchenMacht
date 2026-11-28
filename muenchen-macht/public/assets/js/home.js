@@ -8,20 +8,32 @@ import { el, eventCard, clubCard, showError } from './utils.js';
  */
 function initInfiniteCarousel(track, pxPerSecond = 45) {
   if (!track || !track.children.length) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const originals = [...track.children];
+  const originalCount = originals.length;
 
   // Duplicate the set so there is always content filling the gap on the right.
-  [...track.children].forEach(node => {
+  // Eager-load the clones' images: they start offscreen, so `loading="lazy"`
+  // would leave them unloaded and skew our width measurements.
+  originals.forEach(node => {
     const copy = node.cloneNode(true);
     copy.setAttribute('aria-hidden', 'true');
+    copy.querySelectorAll('img[loading="lazy"]').forEach(img => img.loading = 'eager');
     track.appendChild(copy);
   });
 
   let setWidth = 0;
-  const measure = () => { setWidth = track.scrollWidth / 2; };
+  // One "set" is N cards + N gaps (the gap between the last original and the
+  // first clone counts — otherwise wrap-around leaves a visible seam).
+  // scrollWidth measures 2N cards + (2N-1) gaps, so one set = (scrollWidth + gap) / 2.
+  const measure = () => {
+    const cs = getComputedStyle(track);
+    const gap = parseFloat(cs.columnGap || cs.gap) || 0;
+    setWidth = (track.scrollWidth + gap) / 2;
+  };
   measure();
   window.addEventListener('resize', measure);
-  // Images change the track width once they load.
+  // Images can shift the track width once they load; also re-measure on load.
   track.querySelectorAll('img').forEach(img => {
     if (!img.complete) img.addEventListener('load', measure, { once: true });
   });
