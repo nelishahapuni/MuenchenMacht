@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clubs · Campus Hub</title>
+  <meta name="description" content="Student clubs and societies on campus.">
+  <link rel="icon" href="/assets/img/logo.svg">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <script type="module" src="/assets/js/layout.js"></script>
+  <script type="module" src="/assets/js/clubs.js"></script>
+</head>
+<body>
+  <div data-layout="header"></div>
+  <main>
+    <div class="container">
+      <h1>Clubs</h1>
+      <p class="lead">Six active societies, each with its own organizer and event calendar.</p>
+
+      <div class="toolbar">
+        <label class="visually-hidden" for="q">Search clubs</label>
+        <input type="search" id="q" placeholder="Search clubs…">
+        <label class="visually-hidden" for="category">Category</label>
+        <select id="category"><option value="">All categories</option></select>
+      </div>
+
+      <p class="muted" id="count" aria-live="polite"></p>
+      <div class="grid" id="club-list"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
+    </div>
+  </main>
+  <div data-layout="footer"></div>
+</body>
+</html>

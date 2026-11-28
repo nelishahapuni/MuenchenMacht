@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Events · Campus Hub</title>
+  <meta name="description" content="Upcoming events across all campus clubs.">
+  <link rel="icon" href="/assets/img/logo.svg">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <script type="module" src="/assets/js/layout.js"></script>
+  <script type="module" src="/assets/js/events.js"></script>
+</head>
+<body>
+  <div data-layout="header"></div>
+  <main>
+    <div class="container">
+      <h1>Events</h1>
+      <p class="lead">Filter by category or club, or search by title and venue.</p>
+
+      <div class="toolbar">
+        <label class="visually-hidden" for="q">Search events</label>
+        <input type="search" id="q" placeholder="Search events…">
+        <label class="visually-hidden" for="category">Category</label>
+        <select id="category"><option value="">All categories</option></select>
+        <label class="visually-hidden" for="club">Club</label>
+        <select id="club"><option value="">All clubs</option></select>
+        <label class="visually-hidden" for="sort">Sort</label>
+        <select id="sort">
+          <option value="date">Soonest first</option>
+          <option value="price">Cheapest first</option>
+          <option value="title">A–Z</option>
+        </select>
+        <button class="btn btn-ghost btn-sm" id="reset" type="button">Reset</button>
+      </div>
+
+      <p class="muted" id="count" aria-live="polite"></p>
+      <div class="grid" id="event-list"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
+    </div>
+  </main>
+  <div data-layout="footer"></div>
+</body>
+</html>

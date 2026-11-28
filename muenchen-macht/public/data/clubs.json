@@ -1,0 +1,8 @@
+[
+  { "id": "club_robotics", "name": "Robotics Society",   "category": "Technology", "members": 142, "description": "Builds autonomous rovers and competes in the regional robotics league.", "organizerId": "org_01", "image": "/assets/img/club-robotics.svg", "foundedYear": 2014 },
+  { "id": "club_debate",   "name": "Debate Union",       "category": "Academic",   "members": 98,  "description": "Weekly parliamentary debates, public speaking coaching and open forums.", "organizerId": "org_02", "image": "/assets/img/club-debate.svg", "foundedYear": 1998 },
+  { "id": "club_photo",    "name": "Photography Club",   "category": "Arts",       "members": 76,  "description": "Darkroom sessions, photo walks and a termly print exhibition.", "organizerId": "org_03", "image": "/assets/img/club-photo.svg", "foundedYear": 2009 },
+  { "id": "club_climbing", "name": "Climbing Collective", "category": "Sports",    "members": 211, "description": "Indoor bouldering nights plus guided outdoor trips every month.", "organizerId": "org_04", "image": "/assets/img/club-climbing.svg", "foundedYear": 2017 },
+  { "id": "club_music",    "name": "Live Music Co-op",   "category": "Arts",       "members": 133, "description": "Runs open-mic nights and connects student bands with venues.", "organizerId": "org_02", "image": "/assets/img/club-music.svg", "foundedYear": 2011 },
+  { "id": "club_green",    "name": "Green Campus",       "category": "Community",  "members": 64,  "description": "Repair cafés, campus garden upkeep and sustainability workshops.", "organizerId": "org_03", "image": "/assets/img/club-green.svg", "foundedYear": 2020 }
+]

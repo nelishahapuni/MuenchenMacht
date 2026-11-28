@@ -1,0 +1,12 @@
+{
+  "name": "campus-hub",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Static multi-page site for campus events, clubs and organizers.",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "serve:python": "python3 -m http.server 3000 --directory public"
+  },
+  "engines": { "node": ">=18" }
+}

@@ -1,0 +1,11 @@
+# Deploy as-is: no build step, just publish the folder.
+[build]
+  publish = "public"
+  command = ""
+
+# Clean URLs: /events -> /events.html
+[[redirects]]
+  from = "/:page"
+  to = "/:page.html"
+  status = 200
+  force = false

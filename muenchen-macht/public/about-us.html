@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About us · Campus Hub</title>
+  <meta name="description" content="Who runs Campus Hub and why it exists.">
+  <link rel="icon" href="/assets/img/logo.svg">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <script type="module" src="/assets/js/layout.js"></script>
+  <script type="module" src="/assets/js/about.js"></script>
+</head>
+<body>
+  <div data-layout="header"></div>
+  <main>
+    <div class="container">
+      <h1>About us</h1>
+      <div class="split">
+        <div>
+          <p class="lead">Campus Hub started as a shared spreadsheet. It is now a single place where every club can publish what it is doing, and every student can find it.</p>
+          <h2>What we do</h2>
+          <p class="muted">We collect event listings from student organisations, keep them current, and make them searchable. Clubs keep full control of their own listings; we only provide the shelf.</p>
+          <h2>How it is built</h2>
+          <p class="muted">The site is a static front end with a thin data layer. Right now it reads mock JSON from <code>/data</code>; pointing it at a live API is a one-line change in <code>assets/js/config.js</code>.</p>
+          <h2>Get involved</h2>
+          <p class="muted">Clubs can request a listing through the <a href="/contact.html">contact form</a>. Students can <a href="/register.html">register</a> to save events.</p>
+        </div>
+        <aside class="panel">
+          <h3>By the numbers</h3>
+          <div class="stats" id="about-stats"></div>
+        </aside>
+      </div>
+
+      <section class="section" style="margin-top:56px">
+        <h2>The team</h2>
+        <p class="lead">Organizers come from the clubs themselves.</p>
+        <div class="grid" id="organizers"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
+      </section>
+    </div>
+  </main>
+  <div data-layout="footer"></div>
+</body>
+</html>
