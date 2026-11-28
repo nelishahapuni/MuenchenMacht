@@ -1,5 +1,5 @@
 import { api } from './api.js';
-import { el, eventCard, clubCard, showError } from './utils.js';
+import { el, eventCard, showError } from './utils.js';
 
 /**
  * Turns a flex track into a seamless, infinitely looping horizontal scroller.
@@ -63,11 +63,6 @@ async function init() {
       .map(ev => eventCard(ev, clubName(ev.clubId))).join('');
 
     initInfiniteCarousel(upcoming);
-
-    el('#popular-clubs').innerHTML = [...clubs]
-      .sort((a, b) => (b.schedules?.length || 0) - (a.schedules?.length || 0))
-      .slice(0, 3)
-      .map(clubCard).join('');
   } catch (err) {
     showError(upcoming, err);
   }
