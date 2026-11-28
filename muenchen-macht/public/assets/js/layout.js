@@ -41,7 +41,7 @@ function authSlot(path) {
     <div class="nav-account">
       <a class="nav-account__name" href="/create.html" title="${escape(user.email || '')}">
         <span class="nav-account__initial" aria-hidden="true">${escape(first)}</span>
-        <span>${escape((user.name || user.email || '').split(' ')[0])}</span>
+        <span>${escape(user.name || user.email || '')}</span>
       </a>
       <button class="nav-account__out" type="button" data-signout>Log out</button>
     </div>`;
@@ -85,7 +85,7 @@ function renderFooter() {
         <h4>Account</h4>
         <ul>
           ${currentUser()
-            ? `<li><a href="/create.html">Create an event or club</a></li>`
+            ? `<li><a href="/create.html">Create</a></li>`
             : `<li><a href="/login.html">Log in</a></li>
           <li><a href="/register.html">Register</a></li>`}
           <li><a href="/contact.html">Contact</a></li>
