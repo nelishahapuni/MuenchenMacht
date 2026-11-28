@@ -33,7 +33,6 @@ export function eventCard(ev, clubName = '') {
       <p class="muted"><small>${formatDate(ev.startsAt)} · ${formatTime(ev.startsAt)} · ${escapeHtml(ev.venue)}</small></p>
       <div class="foot">
         <span class="muted"><small>${escapeHtml(clubName)}</small></span>
-        <span class="badge">${ev.seatsLeft} seats left</span>
       </div>
     </div>
   </article>`;
