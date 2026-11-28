@@ -180,17 +180,23 @@
   },
   {
     "id": "evt_11",
-    "title": "Blablablabla",
+    "title": "my test event",
     "clubId": "club-001",
-    "category": "Volunteering",
+    "category": "Community",
     "startsAt": "2026-12-05T18:00",
     "endsAt": "2026-12-05T20:00",
-    "venue": "Garching",
+    "venue": "garching",
     "price": 0,
     "currency": "EUR",
     "seatsLeft": 20,
-    "image": "/assets/img/placeholder1.svg",
-    "summary": "Summaryyy her eis summary here is Mary. sydyfhsdjfhsdkjf",
-    "tags": []
+    "summary": "summary is sis fidsifsjdfhdsk",
+    "tags": [],
+    "image": "/assets/img/evt_11/image-1",
+    "images": [
+      {
+        "name": "image-1",
+        "src": "/assets/img/evt_11/image-1"
+      }
+    ]
   }
 ]

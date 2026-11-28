@@ -27,7 +27,7 @@ function card(club) {
 
   return `
   <article class="card" id="${club.clubId}">
-    <img class="thumb" src="${club.imageUrl}" alt="" loading="lazy"
+    <img class="thumb" src="${club.image || club.imageUrl}" alt="" loading="lazy"
          onerror="this.src='/assets/img/club-fallback.svg'">
     <div class="body">
       <div class="tags">

@@ -1,9 +1,9 @@
 // Small builders shared by the organizer creation forms: option lists, pill
-// check-groups, the placeholder image picker, and the note that tells an
-// organizer where their submission is being saved.
+// check-groups, live submit-button gating, and the note that tells an organizer
+// where their submission is being saved.
 import { escapeHtml } from './utils.js';
 import { storageMode } from './api.js';
-import { PLACEHOLDERS, label } from './labels.js';
+import { label } from './labels.js';
 
 /** [['Sports','Sports'], …] -> <option> markup. `selected` marks one. */
 export const options = (pairs, selected = '') => pairs.map(([value, text]) =>
@@ -28,24 +28,27 @@ export function pills(container, name, values, checked = []) {
   }).join('');
 }
 
-/** Radio grid of the placeholder artwork in /assets/img. */
-export function imagePicker(container, name = 'image', selected = PLACEHOLDERS[0][0]) {
-  if (!container) return;
-  container.innerHTML = PLACEHOLDERS.map(([src, text], i) => {
-    const id = `${name}-opt-${i}`;
-    return `
-      <label class="image-option" for="${id}">
-        <input type="radio" id="${id}" name="${name}" value="${escapeHtml(src)}"
-               ${src === selected ? 'checked' : ''}>
-        <img src="${escapeHtml(src)}" alt="${escapeHtml(text)}" loading="lazy">
-        <span class="image-option__label">${escapeHtml(text.split(' — ')[0])}</span>
-      </label>`;
-  }).join('');
-}
-
 /** Every checked box of one name, as an array. */
 export const checkedValues = (form, name) =>
   [...form.querySelectorAll(`input[name="${name}"]:checked`)].map(i => i.value);
+
+/**
+ * Keeps the submit button greyed out until the whole form is valid.
+ *
+ * `isValidFn` returns true when every requirement is met (fields, and anything
+ * outside FormData such as uploaded images or session blocks). The button
+ * starts disabled and re-evaluates on every input and change, including on
+ * fields added to the form later. Returns a `refresh()` the caller can invoke
+ * after a change the form's own events don't cover (e.g. an image upload).
+ */
+export function liveValidity(form, isValidFn) {
+  const btn = form.querySelector('button[type="submit"]');
+  const refresh = () => { if (btn) btn.disabled = !isValidFn(); };
+  form.addEventListener('input', refresh);
+  form.addEventListener('change', refresh);
+  refresh();
+  return refresh;
+}
 
 /** Disables the submit button and swaps its label while a request is in flight. */
 export function pending(form, busyLabel) {

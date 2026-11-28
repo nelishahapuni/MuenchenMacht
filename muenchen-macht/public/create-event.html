@@ -111,17 +111,11 @@
           </fieldset>
 
           <fieldset class="form-section">
-            <legend>Image</legend>
-            <p class="form-section__hint">Pick a placeholder for now, or paste the
-              address of your own image.</p>
-            <div class="image-picker" id="image-picker"></div>
-            <div class="field" style="margin-top:18px">
-              <label for="imageCustom">Or an image address <span class="hint">(optional)</span></label>
-              <input id="imageCustom" name="imageCustom" type="url"
-                     placeholder="https://…  or  /assets/img/my-event.jpg">
-              <span class="hint">Leave empty to use the placeholder selected above.</span>
-              <span class="error" data-error-for="imageCustom"></span>
-            </div>
+            <legend>Images</legend>
+            <p class="form-section__hint">Upload at least one image from your device.
+              Click a tile to choose a file; click Replace to swap it or Remove to clear it.</p>
+            <div class="image-upload" id="image-upload"></div>
+            <span class="error" data-error-for="images"></span>
           </fieldset>
 
           <div class="form-actions">

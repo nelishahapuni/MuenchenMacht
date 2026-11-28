@@ -113,15 +113,16 @@ export const offlineStore = {
     return { ok: true, user: publicUser(organizer) };
   },
 
-  createEvent(event, shipped = []) {
+  createEvent(event, images = [], shipped = []) {
     const store = read();
-    const item = { ...event, id: nextId([...shipped, ...store.events], 'id', 'evt_', 2) };
+    const id = nextId([...shipped, ...store.events], 'id', 'evt_', 2);
+    const item = { ...event, id, ...imageFields(images) };
     store.events.push(item);
     write(store);
     return { ok: true, item };
   },
 
-  createClub(club, shipped = []) {
+  createClub(club, images = [], shipped = []) {
     const store = read();
     const clubId = nextId([...shipped, ...store.clubs], 'clubId', 'club-', 3);
     const item = {
@@ -130,7 +131,8 @@ export const offlineStore = {
       schedules: (club.schedules || []).map((s, i) => ({
         ...s,
         id: `slot-${clubId.replace('club-', '')}${String(i + 1).padStart(2, '0')}`
-      }))
+      })),
+      ...imageFields(images)
     };
     store.clubs.push(item);
     write(store);
@@ -142,6 +144,22 @@ export const offlineStore = {
     try { localStorage.removeItem(KEY); } catch {}
   }
 };
+
+/**
+ * The image fields for a record, built from the uploaded data URLs. With no
+ * server to write files, the data URLs are the storage — they render straight
+ * from an <img src>. `image` is kept as the first one so the existing cards
+ * work unchanged; `images` carries the full set, named image-1, image-2, …
+ * to mirror what the server writes to disk.
+ */
+function imageFields(images = []) {
+  const list = (images || []).filter(Boolean);
+  if (!list.length) throw new Error('Upload at least one image.');
+  return {
+    image: list[0],
+    images: list.map((src, i) => ({ name: `image-${i + 1}`, src }))
+  };
+}
 
 const publicUser = (o) => ({
   organizerId: o.organizerId,

@@ -7,3 +7,8 @@ dist/
 
 # Local organizer credentials (hashed) — never commit
 data-private/
+
+# Images uploaded through the organizer forms (written at runtime under the
+# web root as assets/img/<event-or-club-id>/image-<n>)
+public/assets/img/evt_*/
+public/assets/img/club-0*/

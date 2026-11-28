@@ -18,6 +18,7 @@ function eventSummary(item) {
     row('Venue', item.venue),
     row('Price', item.price === 0 ? 'Free' : `${item.price} ${item.currency}`),
     row('Places', String(item.seatsLeft)),
+    row('Images', String((item.images || []).length)),
     row('Reference', item.id)
   ].join('');
 }
@@ -30,6 +31,7 @@ function clubSummary(item) {
     row('Sessions', sessions ? `${sessions} per week` : ''),
     row('Districts', [...new Set((item.schedules || []).map(s => s.location?.district).filter(Boolean))].join(', ')),
     row('Fee', item.membership?.feeMonthly),
+    row('Images', String((item.images || []).length)),
     row('Reference', item.clubId)
   ].join('');
 }

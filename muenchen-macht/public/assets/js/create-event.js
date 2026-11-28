@@ -2,15 +2,17 @@
 // data/events.json), then hands the new record to the confirmation page.
 import { api, storageMode } from './api.js';
 import { el, escapeHtml, showError } from './utils.js';
-import { validate, status } from './validate.js';
+import { validate, isValid, status, setError } from './validate.js';
 import { requireUser } from './session.js';
-import { options, imagePicker, pending, storageNote } from './form-ui.js';
+import { options, pending, storageNote, liveValidity } from './form-ui.js';
+import { createImageUploader } from './image-upload.js';
 import { EVENT_CATEGORIES } from './labels.js';
 import { remember } from './last-submission.js';
 
 const user = requireUser();
 const form = el('#event-form');
 const statusBox = el('#form-status');
+let uploader, refreshValidity;
 
 /** Rounds "now" up to the next half hour and returns it as datetime-local. */
 function localInput(date) {
@@ -21,8 +23,20 @@ function localInput(date) {
 
 async function fillFields() {
   el('#category').innerHTML = options(EVENT_CATEGORIES, 'Community');
-  imagePicker(el('#image-picker'), 'image');
   storageNote(el('#storage-note'));
+
+  // Device-upload tiles. A change here (upload or remove) re-checks the submit
+  // button and, once the organizer has interacted, surfaces the "need one
+  // image" message if they clear the last tile.
+  uploader = createImageUploader(el('#image-upload'), {
+    onChange: () => {
+      setError(form, 'images', uploader.count() ? '' : 'Upload at least one image.');
+      refreshValidity();
+    }
+  });
+
+  // Submit stays greyed out until every field is valid AND an image exists.
+  refreshValidity = liveValidity(form, () => isValid(form, RULES) && uploader.count() >= 1);
 
   // A sensible default: one week out, 18:00–20:00.
   const start = new Date();
@@ -64,23 +78,28 @@ const RULES = {
 form?.addEventListener('submit', async (e) => {
   e.preventDefault();
   const { ok, data } = validate(form, RULES);
-  if (!ok) {
+  const images = uploader.getImages();
+  const needsImage = images.length < 1;
+  setError(form, 'images', needsImage ? 'Upload at least one image.' : '');
+
+  if (!ok || needsImage) {
     status(statusBox, 'err', 'Please fix the fields below.');
-    form.querySelector('.error:not(:empty)')?.closest('.field')
+    form.querySelector('.error:not(:empty)')?.closest('.field, .form-section')
       ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
     return;
   }
 
   const done = pending(form, 'Submitting…');
   try {
-    // A pasted address wins over the selected placeholder.
-    const payload = { ...data, image: data.imageCustom?.trim() || data.image };
-    const { item } = await api.createEvent(payload);
+    // Images travel as data URLs; the server writes them to
+    // assets/img/<event-id>/image-<n>, numbered by how many were uploaded.
+    const { item } = await api.createEvent({ ...data, images });
     remember('event', item, await storageMode());
     location.assign('/submitted.html');
   } catch (err) {
     status(statusBox, 'err', escapeHtml(err.message));
     done();
+    refreshValidity();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 });

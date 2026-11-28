@@ -2,9 +2,10 @@
 // manageable, and the sessions block repeats for each regular group.
 import { api, storageMode } from './api.js';
 import { el, els, escapeHtml } from './utils.js';
-import { validate, status, setError, isEmail } from './validate.js';
+import { validate, isValid, status, setError, isEmail } from './validate.js';
 import { requireUser } from './session.js';
-import { options, pills, imagePicker, checkedValues, pending, storageNote } from './form-ui.js';
+import { options, pills, checkedValues, pending, storageNote, liveValidity } from './form-ui.js';
+import { createImageUploader } from './image-upload.js';
 import {
   CLUB_CATEGORIES, DAYS, SEASONS, AGE_GROUPS, GENDERS, SKILL_LEVELS,
   LEVEL_TAGS, AUDIENCE_TAGS, VIBE_TAGS, LANGUAGES
@@ -16,6 +17,7 @@ const form = el('#club-form');
 const statusBox = el('#form-status');
 const scheduleBox = el('#schedules');
 const template = el('#schedule-template');
+let uploader, refreshValidity;
 
 /* Option sets referenced by data-options in the session template. */
 const SELECTS = {
@@ -41,9 +43,11 @@ function addSchedule() {
   el('[data-remove]', node).addEventListener('click', () => {
     node.remove();
     renumber();
+    refreshValidity?.();   // removing a session can change whether the form is valid
   });
   scheduleBox.appendChild(node);
   renumber();
+  refreshValidity?.();
   return node;
 }
 
@@ -62,18 +66,30 @@ function fillFields() {
   pills(el('#level'), 'level', LEVEL_TAGS, ['beginner-friendly']);
   pills(el('#audience'), 'audience', AUDIENCE_TAGS, ['adults-all-ages']);
   pills(el('#vibe'), 'vibe', VIBE_TAGS, ['community-first']);
-  imagePicker(el('#image-picker'), 'imageUrl', '/assets/img/placeholder2.svg');
   storageNote(el('#storage-note'));
-  addSchedule();
+
+  uploader = createImageUploader(el('#image-upload'), {
+    onChange: () => {
+      setError(form, 'images', uploader.count() ? '' : 'Upload at least one image.');
+      refreshValidity();
+    }
+  });
+
+  // Submit stays greyed out until the fields, the sessions and at least one
+  // image are all valid.
+  refreshValidity = liveValidity(form, () =>
+    isValid(form, RULES) && !validateSchedules(readSchedules()) && uploader.count() >= 1);
 
   // The person filling this in is the obvious first contact.
   if (user) {
     el('#contactName').value = user.name || '';
     el('#contactEmail').value = user.email || '';
   }
+  addSchedule();
   el('#add-schedule').addEventListener('click', () => {
     addSchedule().scrollIntoView({ behavior: 'smooth', block: 'center' });
   });
+  refreshValidity();
 }
 
 /* ------------------------------------------------------------- validation -- */
@@ -112,8 +128,11 @@ form?.addEventListener('submit', async (e) => {
   const schedules = readSchedules();
   const scheduleError = validateSchedules(schedules);
   setError(form, 'schedules', scheduleError);
+  const images = uploader.getImages();
+  const needsImage = images.length < 1;
+  setError(form, 'images', needsImage ? 'Upload at least one image.' : '');
 
-  if (!ok || scheduleError) {
+  if (!ok || scheduleError || needsImage) {
     status(statusBox, 'err', 'Please fix the fields below.');
     form.querySelector('.error:not(:empty)')?.closest('.field, .form-section')
       ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -131,8 +150,9 @@ form?.addEventListener('submit', async (e) => {
       vibe: checkedValues(form, 'vibe'),
       freeTrial: el('#freeTrial').checked,
       schedules,
-      // A pasted address wins over the selected placeholder.
-      imageUrl: data.imageCustom?.trim() || data.imageUrl
+      // Images travel as data URLs; the server writes them to
+      // assets/img/<club-id>/image-<n>, numbered by how many were uploaded.
+      images
     };
     const { item } = await api.createClub(payload);
     remember('club', item, await storageMode());
@@ -140,6 +160,7 @@ form?.addEventListener('submit', async (e) => {
   } catch (err) {
     status(statusBox, 'err', escapeHtml(err.message));
     done();
+    refreshValidity();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 });

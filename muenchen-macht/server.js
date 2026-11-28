@@ -128,6 +128,53 @@ function nextId(items, key, prefix, pad) {
   return `${prefix}${String(n).padStart(pad, '0')}`;
 }
 
+/* ---------------------------------------------------------------- images -- */
+
+const MAX_IMAGE_BYTES = 4 * 1024 * 1024;   // 4 MB per image
+const MAX_IMAGES = 8;
+
+/* Decodes the data URLs the form sends into raw image buffers, rejecting
+   anything that is not a reasonably sized image. */
+function parseImages(input) {
+  const arr = Array.isArray(input) ? input : [];
+  const out = [];
+  for (const entry of arr.slice(0, MAX_IMAGES)) {
+    const m = /^data:(image\/[a-zA-Z0-9.+-]+);base64,(.+)$/s.exec(String(entry || ''));
+    if (!m) throw new Error('Each image must be an uploaded image file.');
+    const buffer = Buffer.from(m[2], 'base64');
+    if (!buffer.length) throw new Error('One of the images was empty.');
+    if (buffer.length > MAX_IMAGE_BYTES) throw new Error('An image is larger than 4 MB.');
+    out.push(buffer);
+  }
+  return out;
+}
+
+/* Writes the images for one record to public/assets/img/<id>/image-<n>, named
+   by position (image-1, image-2, …), and returns the references for the JSON.
+   The files are intentionally extensionless to match that path; the static
+   handler sniffs their type on the way out so they still render. */
+function saveImages(id, buffers) {
+  const safeId = String(id).replace(/[^a-zA-Z0-9_-]/g, '');
+  const dir = path.join(ROOT, 'assets', 'img', safeId);
+  fs.mkdirSync(dir, { recursive: true });
+  return buffers.map((buf, i) => {
+    const name = `image-${i + 1}`;
+    fs.writeFileSync(path.join(dir, name), buf);
+    return { name, src: `/assets/img/${safeId}/${name}` };
+  });
+}
+
+/* Content type of an extensionless image file, from its first bytes. */
+function sniffImageType(buf) {
+  if (buf.length >= 4 && buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4e && buf[3] === 0x47) return 'image/png';
+  if (buf.length >= 3 && buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff) return 'image/jpeg';
+  if (buf.length >= 6) { const sig = buf.toString('ascii', 0, 6); if (sig === 'GIF87a' || sig === 'GIF89a') return 'image/gif'; }
+  if (buf.length >= 12 && buf.toString('ascii', 0, 4) === 'RIFF' && buf.toString('ascii', 8, 12) === 'WEBP') return 'image/webp';
+  const head = buf.toString('utf8', 0, Math.min(buf.length, 256)).trimStart();
+  if (head.startsWith('<?xml') || head.startsWith('<svg')) return 'image/svg+xml';
+  return null;
+}
+
 /* ----------------------------------------------------------------- HTTP ---- */
 
 function send(res, code, payload) {
@@ -245,6 +292,11 @@ function createEvent(body) {
   if (!Number.isFinite(price) || price < 0) return { code: 400, payload: { error: 'Price must be 0 or more.' } };
   if (!Number.isFinite(seatsLeft) || seatsLeft < 0) return { code: 400, payload: { error: 'Seats must be 0 or more.' } };
 
+  let imageBuffers;
+  try { imageBuffers = parseImages(body.images); }
+  catch (err) { return { code: 400, payload: { error: err.message } }; }
+  if (!imageBuffers.length) return { code: 400, payload: { error: 'Upload at least one image.' } };
+
   const events = readJson(path.join(DATA, 'events.json'), []);
   const event = {
     id: nextId(events, 'id', 'evt_', 2),
@@ -257,10 +309,15 @@ function createEvent(body) {
     price: Math.round(price * 100) / 100,
     currency: clamp(body.currency, 3).toUpperCase() || 'EUR',
     seatsLeft: Math.round(seatsLeft),
-    image: clamp(body.image, 300) || '/assets/img/placeholder1.svg',
     summary,
     tags: asList(body.tags, 8).map(t => clamp(t, 30))
   };
+
+  // Store under assets/img/<event-id>/image-<n>; keep `image` as the first so
+  // the existing event card renders, and `images` for the full set.
+  const saved = saveImages(event.id, imageBuffers);
+  event.image = saved[0].src;
+  event.images = saved;
 
   events.push(event);
   writeJson(path.join(DATA, 'events.json'), events);
@@ -276,6 +333,11 @@ function createClub(body) {
   if (name.length < 3) return { code: 400, payload: { error: 'Give the club a name.' } };
   if (!shortDescription) return { code: 400, payload: { error: 'Add a one-line description.' } };
   if (!fullDescription) return { code: 400, payload: { error: 'Add a longer description.' } };
+
+  let imageBuffers;
+  try { imageBuffers = parseImages(body.images); }
+  catch (err) { return { code: 400, payload: { error: err.message } }; }
+  if (!imageBuffers.length) return { code: 400, payload: { error: 'Upload at least one image.' } };
 
   const clubs = readJson(path.join(DATA, 'clubs.json'), []);
   const clubId = nextId(clubs, 'clubId', 'club-', 3);
@@ -344,9 +406,14 @@ function createClub(body) {
       registrationUrl: clamp(body.registrationUrl, 300)
     },
     schedules,
-    imageUrl: clamp(body.imageUrl, 400) || '/assets/img/placeholder2.svg',
     websiteUrl: clamp(body.websiteUrl, 300)
   };
+
+  // Store under assets/img/<club-id>/image-<n>; keep `image` as the first so a
+  // card renderer has a single source, and `images` for the full set.
+  const saved = saveImages(clubId, imageBuffers);
+  club.image = saved[0].src;
+  club.images = saved;
 
   clubs.push(club);
   writeJson(path.join(DATA, 'clubs.json'), clubs);
@@ -397,7 +464,11 @@ http.createServer(async (req, res) => {
       res.writeHead(405, { Allow: 'POST' }); res.end('Method Not Allowed'); return;
     }
     try {
-      const body = await readBody(req);
+      // Event and club submissions carry uploaded images as data URLs, so they
+      // need a far larger ceiling than the other JSON endpoints.
+      const limit = (pathname === '/api/events' || pathname === '/api/clubs')
+        ? 24 * 1024 * 1024 : 512 * 1024;
+      const body = await readBody(req, limit);
       const { code, payload } = await serialise(() => handler(body));
       send(res, code, payload);
       console.log(`${code}  POST ${pathname}${payload.error ? ` — ${payload.error}` : ''}`);
@@ -417,8 +488,13 @@ http.createServer(async (req, res) => {
   const target = file || path.join(ROOT, '404.html');
   const body = fs.readFileSync(target);
 
+  // Known extension wins; an uploaded image is stored without one, so fall back
+  // to sniffing its first bytes rather than serving it as a download.
+  const byExt = TYPES[path.extname(target).toLowerCase()];
+  const contentType = byExt || sniffImageType(body) || 'application/octet-stream';
+
   res.writeHead(file ? 200 : 404, {
-    'Content-Type': TYPES[path.extname(target).toLowerCase()] || 'application/octet-stream',
+    'Content-Type': contentType,
     'Content-Length': body.length,
     'Cache-Control': 'no-cache'
   });

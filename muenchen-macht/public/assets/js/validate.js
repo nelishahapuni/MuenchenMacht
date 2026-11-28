@@ -23,3 +23,16 @@ export function validate(form, rules) {
   }
   return { ok, data };
 }
+
+/**
+ * Same rule run as validate(), but silent: returns true/false without writing
+ * any error messages into the DOM. Used to keep the submit button's disabled
+ * state in sync on every keystroke, where showing errors would be naggy.
+ */
+export function isValid(form, rules) {
+  const data = Object.fromEntries(new FormData(form));
+  for (const [field, check] of Object.entries(rules)) {
+    if (check(data[field] ?? '', data)) return false;
+  }
+  return true;
+}

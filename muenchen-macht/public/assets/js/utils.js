@@ -22,7 +22,8 @@ export function showError(container, err) {
 export function eventCard(ev, clubName = '') {
   return `
   <article class="card">
-    <img class="thumb" src="${ev.image}" alt="" loading="lazy">
+    <img class="thumb" src="${ev.image}" alt="" loading="lazy"
+         onerror="this.src='/assets/img/placeholder1.svg'">
     <div class="body">
       <div class="tags">
         <span class="badge badge-accent">${escapeHtml(ev.category)}</span>
@@ -46,7 +47,7 @@ export function clubCard(club) {
 
   return `
   <article class="card" id="${club.clubId}">
-    <img class="thumb" src="${club.imageUrl}" alt="" loading="lazy"
+    <img class="thumb" src="${club.image || club.imageUrl}" alt="" loading="lazy"
          onerror="this.src='/assets/img/club-fallback.svg'">
     <div class="body">
       <div class="tags">
