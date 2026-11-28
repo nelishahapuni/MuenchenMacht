@@ -241,19 +241,19 @@ main { flex: 1 0 auto; padding: 40px 0 72px; }
 .tags { display: flex; gap: 6px; flex-wrap: wrap; }
 
 /* ===== Infinite horizontal carousel ===== */
-.carousel { position: relative; overflow: hidden; }
+/* Full-bleed: break out of the centered container to span the full viewport width */
+.carousel {
+  position: relative; overflow: hidden;
+  width: 100vw;
+  left: 50%; right: 50%;
+  margin-left: -50vw; margin-right: -50vw;
+}
 .carousel__track {
   display: flex; gap: 20px; width: max-content;
   will-change: transform;
 }
 .carousel__track > .card,
-.carousel__track > .skeleton { flex: 0 0 280px; width: 280px; }
-/* Soft cream fade at both edges so cards enter and leave gracefully */
-.carousel::before, .carousel::after {
-  content: ""; position: absolute; top: 0; bottom: 0; width: 40px; z-index: 2; pointer-events: none;
-}
-.carousel::before { left: 0; background: linear-gradient(90deg, var(--bg), rgba(247,244,233,0)); }
-.carousel::after { right: 0; background: linear-gradient(270deg, var(--bg), rgba(247,244,233,0)); }
+.carousel__track > .skeleton { flex: 0 0 400px; }
 @media (prefers-reduced-motion: reduce) {
   .carousel { overflow-x: auto; }
 }
