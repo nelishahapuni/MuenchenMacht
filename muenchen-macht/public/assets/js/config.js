@@ -3,7 +3,7 @@
 export const CONFIG = {
   MODE: 'mock',                 // 'mock' | 'api'
   MOCK_BASE: '/data',           // static JSON files shipped with the site
-  API_BASE: '/api',             // e.g. 'https://api.campushub.example/v1'
-  SITE_NAME: 'Campus Hub',
+  API_BASE: '/api',             // e.g. 'https://api.muenchen-macht.example/v1'
+  SITE_NAME: 'Muenchen Macht',
   FAKE_LATENCY_MS: 120          // makes loading states visible while mocking
 };

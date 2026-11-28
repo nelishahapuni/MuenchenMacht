@@ -62,5 +62,5 @@ http.createServer((req, res) => {
   res.end(req.method === 'HEAD' ? undefined : body);
   console.log(`${file ? 200 : 404}  ${req.method} ${req.url}`);
 }).listen(PORT, () => {
-  console.log(`Campus Hub running at http://localhost:${PORT}`);
+  console.log(`Muenchen Macht Hub running at http://localhost:${PORT}`);
 });

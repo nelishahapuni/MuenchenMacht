@@ -15,7 +15,7 @@ async function run(form, rules, call, pendingLabel) {
   try {
     const res = await call(data);
     // Session storage only — replace with a real token/cookie flow behind api.js.
-    sessionStorage.setItem('campushub.user', JSON.stringify(res.user));
+    sessionStorage.setItem('muenchenmacht.user', JSON.stringify(res.user));
     status(statusBox, 'ok', `Signed in as ${escapeHtml(res.user.name)}. <a href="/index.html">Go to home</a>.`);
     form.reset();
   } catch (err) {
@@ -45,7 +45,7 @@ registerForm?.addEventListener('submit', (e) => {
 });
 
 // Reflect an existing mock session in the header.
-const stored = sessionStorage.getItem('campushub.user');
+const stored = sessionStorage.getItem('muenchenmacht.user');
 if (stored) {
   const { name } = JSON.parse(stored);
   status(statusBox, 'ok', `You are already signed in as ${escapeHtml(name)}.`);
