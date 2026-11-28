@@ -160,7 +160,7 @@ main { flex: 1 0 auto; padding: 40px 0 72px; }
     rgba(240,237,228,.30) 46%, rgba(240,237,228,0) 60%);
 }
 /* Dark text, since the artwork is light/cream */
-.hero-image h1 { color: #15171b; max-width: 18ch; }
+.hero-image h1 { color: #15171b; max-width: 18ch; font-family: "Gaegu", cursive; }
 .hero-image .lead { color: #2a2d33; }
 .hero-image .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
 .hero-image .btn-ghost { color: #15171b; border-color: #15171b; }
