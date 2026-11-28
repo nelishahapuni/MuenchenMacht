@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Bouldering">
   <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0" stop-color="#38d39f" stop-opacity=".55"/>
-    <stop offset="1" stop-color="#6cffb0" stop-opacity=".25"/>
+    <stop offset="0" stop-color="#74a12e" stop-opacity=".55"/>
+    <stop offset="1" stop-color="#a8c96a" stop-opacity=".25"/>
   </linearGradient></defs>
-  <rect width="640" height="360" fill="#1f232c"/>
+  <rect width="640" height="360" fill="#eaeedb"/>
   <rect width="640" height="360" fill="url(#g)"/>
-  <circle cx="520" cy="80" r="110" fill="#38d39f" fill-opacity=".18"/>
-  <circle cx="90" cy="300" r="80" fill="#6cffb0" fill-opacity=".18"/>
-  <text x="40" y="200" font-family="Inter, system-ui, sans-serif" font-size="44" font-weight="700" fill="#e8eaf0">Bouldering</text>
-  <text x="40" y="238" font-family="Inter, system-ui, sans-serif" font-size="20" fill="#9aa3b2">Campus Hub · placeholder</text>
+  <circle cx="520" cy="80" r="110" fill="#74a12e" fill-opacity=".18"/>
+  <circle cx="90" cy="300" r="80" fill="#a8c96a" fill-opacity=".18"/>
+  <text x="40" y="200" font-family="Inter, system-ui, sans-serif" font-size="44" font-weight="700" fill="#2b3327">Bouldering</text>
+  <text x="40" y="238" font-family="Inter, system-ui, sans-serif" font-size="20" fill="#6e7667">Muenchen Macht · placeholder</text>
 </svg>
