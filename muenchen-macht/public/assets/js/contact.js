@@ -1,6 +1,7 @@
 import { api } from './api.js';
 import { el, escapeHtml } from './utils.js';
 import { validate, status, isEmail } from './validate.js';
+import { ROLE, label } from './labels.js';
 
 const form = el('#contact-form');
 const statusBox = el('#form-status');
@@ -28,11 +29,9 @@ form.addEventListener('submit', async (e) => {
 });
 
 (async () => {
-  const [organizers, clubs] = await Promise.all([api.getOrganizers(), api.getClubs()]);
-  el('#contact-organizers').innerHTML = organizers.map(o => {
-    const club = clubs.find(c => c.id === o.clubId);
-    return `<p><strong>${escapeHtml(o.name)}</strong><br>
-      <span class="muted"><small>${escapeHtml(o.role)}${club ? ` · ${escapeHtml(club.name)}` : ''}</small></span><br>
-      <a href="mailto:${escapeHtml(o.email)}">${escapeHtml(o.email)}</a></p>`;
-  }).join('');
+  const organizers = await api.getOrganizers();
+  el('#contact-organizers').innerHTML = organizers.map(o => `
+    <p><strong>${escapeHtml(o.name)}</strong>${o.isVerified ? ' <span class="badge badge-accent">✓</span>' : ''}<br>
+      <span class="muted"><small>${escapeHtml(label(ROLE, o.role))}${o.clubName ? ` · ${escapeHtml(o.clubName)}` : ' · Independent'}</small></span><br>
+      <a href="mailto:${escapeHtml(o.email)}">${escapeHtml(o.email)}</a></p>`).join('');
 })();

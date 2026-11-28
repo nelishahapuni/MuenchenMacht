@@ -1,6 +1,101 @@
 [
-  { "id": "org_01", "name": "Amina Yusuf",  "role": "Events lead",      "clubId": "club_robotics", "email": "amina@campushub.test",  "avatar": "/assets/img/avatar-1.svg" },
-  { "id": "org_02", "name": "Dario Conti",  "role": "Community manager","clubId": "club_debate",   "email": "dario@campushub.test",  "avatar": "/assets/img/avatar-2.svg" },
-  { "id": "org_03", "name": "Lena Hoffman", "role": "Volunteer coord.", "clubId": "club_photo",    "email": "lena@campushub.test",   "avatar": "/assets/img/avatar-3.svg" },
-  { "id": "org_04", "name": "Marcus Ode",   "role": "Sports officer",   "clubId": "club_climbing", "email": "marcus@campushub.test", "avatar": "/assets/img/avatar-4.svg" }
+  {
+    "organizerId": "usr-001",
+    "clubId": "club-001",
+    "name": "Martin Bauer",
+    "email": "eishockey@example.org",
+    "role": "coach",
+    "isVerified": true,
+    "phone": "+49 151 00000001"
+  },
+  {
+    "organizerId": "usr-002",
+    "clubId": "club-002",
+    "name": "Julia Huber",
+    "email": "tierschutz@example.org",
+    "role": "volunteer_lead",
+    "isVerified": true,
+    "phone": "+49 151 00000002"
+  },
+  {
+    "organizerId": "usr-003",
+    "clubId": "club-003",
+    "name": "Thomas Maier",
+    "email": "feuerwehr@example.org",
+    "role": "club_admin",
+    "isVerified": true,
+    "phone": "+49 151 00000003"
+  },
+  {
+    "organizerId": "usr-004",
+    "clubId": "club-004",
+    "name": "Stefan Schmid",
+    "email": "fussball-giesing@example.org",
+    "role": "coach",
+    "isVerified": true,
+    "phone": "+49 151 00000004"
+  },
+  {
+    "organizerId": "usr-005",
+    "clubId": "club-005",
+    "name": "Lea Wagner",
+    "email": "gruen-und-ganz@example.org",
+    "role": "initiative_host",
+    "isVerified": true,
+    "phone": "+49 151 00000005"
+  },
+  {
+    "organizerId": "usr-006",
+    "clubId": null,
+    "name": "Andreas Aigner",
+    "email": "initiative-andreas@example.org",
+    "role": "initiative_host",
+    "isVerified": true,
+    "phone": "+49 171 00000000"
+  },
+  {
+    "organizerId": "usr-007",
+    "clubId": "club-006",
+    "name": "Katharina Fischer",
+    "email": "isarstimmen@example.org",
+    "role": "initiative_host",
+    "isVerified": true,
+    "phone": "+49 151 00000006"
+  },
+  {
+    "organizerId": "usr-008",
+    "clubId": "club-007",
+    "name": "Michael Weber",
+    "email": "handball-trudering@example.org",
+    "role": "coach",
+    "isVerified": true,
+    "phone": "+49 151 00000007"
+  },
+  {
+    "organizerId": "usr-009",
+    "clubId": "club-008",
+    "name": "Nina Gruber",
+    "email": "garten-neuhausen@example.org",
+    "role": "initiative_host",
+    "isVerified": true,
+    "phone": "+49 151 00000008"
+  },
+  {
+    "organizerId": "usr-010",
+    "clubId": "club-009",
+    "name": "Daniel Berger",
+    "email": "wacker-fussball@example.org",
+    "role": "coach",
+    "isVerified": true,
+    "phone": "+49 151 00000009"
+  },
+  {
+    "organizerId": "usr-011",
+    "clubId": "club-010",
+    "name": "Sophie Hofer",
+    "email": "familienwerkstatt@example.org",
+    "role": "initiative_host",
+    "isVerified": true,
+    "phone": "+49 151 00000010"
+  }
 ]

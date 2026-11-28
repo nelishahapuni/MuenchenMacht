@@ -1,5 +1,6 @@
 import { api } from './api.js';
 import { el, escapeHtml, showError } from './utils.js';
+import { ROLE, label } from './labels.js';
 
 async function init() {
   const wrap = el('#organizers');
@@ -7,25 +8,30 @@ async function init() {
     const [clubs, organizers, events] = await Promise.all([
       api.getClubs(), api.getOrganizers(), api.getEvents()
     ]);
+    const disciplines = new Set(clubs.flatMap(c => c.tags?.discipline || []));
 
     el('#about-stats').innerHTML = [
       ['Clubs listed', clubs.length],
-      ['Events this term', events.length],
-      ['Founded', Math.min(...clubs.map(c => c.foundedYear))]
+      ['One-off events', events.length],
+      ['Disciplines', disciplines.size],
+      ['Organizers', organizers.length]
     ].map(([k, v]) => `<div class="stat"><b>${v}</b><span class="muted">${k}</span></div>`).join('');
 
-    wrap.innerHTML = organizers.map(o => {
-      const club = clubs.find(c => c.id === o.clubId);
-      return `
+    wrap.innerHTML = organizers.map(o => `
       <article class="card">
         <div class="body">
-          <img src="${o.avatar}" alt="" width="72" height="72">
+          <div class="tags">
+            <span class="badge badge-accent">${escapeHtml(label(ROLE, o.role))}</span>
+            ${o.isVerified ? '<span class="badge badge-accent" title="Verified organizer">✓ Verified</span>' : ''}
+          </div>
           <h3>${escapeHtml(o.name)}</h3>
-          <p>${escapeHtml(o.role)}${club ? ` · ${escapeHtml(club.name)}` : ''}</p>
-          <div class="foot"><a href="mailto:${escapeHtml(o.email)}">${escapeHtml(o.email)}</a></div>
+          <p class="muted">${o.clubName ? escapeHtml(o.clubName) : 'Independent organizer'}</p>
+          <div class="foot">
+            <a href="mailto:${escapeHtml(o.email)}">${escapeHtml(o.email)}</a>
+            ${o.phone ? `<span class="muted"><small>${escapeHtml(o.phone)}</small></span>` : ''}
+          </div>
         </div>
-      </article>`;
-    }).join('');
+      </article>`).join('');
   } catch (err) {
     showError(wrap, err);
   }

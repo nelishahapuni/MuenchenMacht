@@ -1,8 +1,1339 @@
 [
-  { "id": "club_robotics", "name": "Robotics Society",   "category": "Technology", "members": 142, "description": "Builds autonomous rovers and competes in the regional robotics league.", "organizerId": "org_01", "image": "/assets/img/club-robotics.svg", "foundedYear": 2014 },
-  { "id": "club_debate",   "name": "Debate Union",       "category": "Academic",   "members": 98,  "description": "Weekly parliamentary debates, public speaking coaching and open forums.", "organizerId": "org_02", "image": "/assets/img/club-debate.svg", "foundedYear": 1998 },
-  { "id": "club_photo",    "name": "Photography Club",   "category": "Arts",       "members": 76,  "description": "Darkroom sessions, photo walks and a termly print exhibition.", "organizerId": "org_03", "image": "/assets/img/club-photo.svg", "foundedYear": 2009 },
-  { "id": "club_climbing", "name": "Climbing Collective", "category": "Sports",    "members": 211, "description": "Indoor bouldering nights plus guided outdoor trips every month.", "organizerId": "org_04", "image": "/assets/img/club-climbing.svg", "foundedYear": 2017 },
-  { "id": "club_music",    "name": "Live Music Co-op",   "category": "Arts",       "members": 133, "description": "Runs open-mic nights and connects student bands with venues.", "organizerId": "org_02", "image": "/assets/img/club-music.svg", "foundedYear": 2011 },
-  { "id": "club_green",    "name": "Green Campus",       "category": "Community",  "members": 64,  "description": "Repair cafés, campus garden upkeep and sustainability workshops.", "organizerId": "org_03", "image": "/assets/img/club-green.svg", "foundedYear": 2020 }
+  {
+    "clubId": "club-001",
+    "name": "MEK Die Luchse",
+    "shortDescription": "Gemeinsam aufs Eis – Münchner Eishockey mit Teamgeist, Tempo und Leidenschaft.",
+    "fullDescription": "Der Verein verbindet sportlichen Ehrgeiz mit einer familiären Gemeinschaft auf und neben dem Eis. Die Trainingsgruppen bieten ambitionierten Hobbyspielern und Nachwuchstalenten Möglichkeiten zur sportlichen Entwicklung.",
+    "category": "sports_club",
+    "languages": [
+      "de",
+      "en"
+    ],
+    "tags": {
+      "level": [
+        "beginner-friendly",
+        "intermediate",
+        "advanced-league"
+      ],
+      "audience": [
+        "students-and-young-adults",
+        "adults-all-ages",
+        "all-genders"
+      ],
+      "discipline": [
+        "ice-hockey"
+      ],
+      "vibe": [
+        "competitive-ambition",
+        "community-first",
+        "social-drinks-after"
+      ]
+    },
+    "trial": {
+      "freeTrial": true,
+      "trialDetails": "Demo-Angebot: Kostenloses Kennenlernen nach vorheriger Anmeldung.",
+      "howToJoin": "1. Vereinswebsite besuchen. 2. Teilnahme anfragen. 3. Termin und Ausrüstung bestätigen lassen.",
+      "contact": {
+        "role": "Schnuppertrainer",
+        "name": "Martin",
+        "email": "eishockey@example.org",
+        "phone": "+49 151 00000001"
+      }
+    },
+    "membership": {
+      "feeMonthly": "45.00 € (Demo-Angabe)",
+      "equipmentProvided": "Leihschläger und ausgewählte Schutzausrüstung nach Verfügbarkeit.",
+      "registrationUrl": "https://www.mek-luchse.de/"
+    },
+    "schedules": [
+      {
+        "id": "slot-001",
+        "groupName": "Erwachsene Anfänger & Hobby",
+        "dayOfWeek": "Wednesday",
+        "startTime": "20:00",
+        "endTime": "21:30",
+        "ageGroup": "adults",
+        "gender": "all-genders",
+        "skillLevel": "beginner",
+        "season": {
+          "type": "winter_only",
+          "isActiveNow": true
+        },
+        "whatToBring": [
+          "Schlittschuhe",
+          "Eishockeyhelm",
+          "Handschuhe",
+          "Trinkflasche"
+        ],
+        "description": "Beispieltermin für Erwachsene Anfänger & Hobby: gemeinschaftliche Aktivitäten rund um Eishockey.",
+        "location": {
+          "name": "Eissportzentrum West",
+          "address": "Agnes-Bernauer-Straße 241, 81241 München",
+          "district": "Pasing",
+          "lat": 48.1428,
+          "lng": 11.4741,
+          "transit": {
+            "stop": "Westbad",
+            "line": "Tram 19",
+            "walkMinutes": 5
+          }
+        }
+      },
+      {
+        "id": "slot-002",
+        "groupName": "Aktive Mannschaft",
+        "dayOfWeek": "Friday",
+        "startTime": "21:00",
+        "endTime": "22:30",
+        "ageGroup": "adults",
+        "gender": "all-genders",
+        "skillLevel": "advanced",
+        "season": {
+          "type": "winter_only",
+          "isActiveNow": true
+        },
+        "whatToBring": [
+          "Schlittschuhe",
+          "Eishockeyhelm",
+          "Handschuhe",
+          "Trinkflasche"
+        ],
+        "description": "Beispieltermin für Aktive Mannschaft: gemeinschaftliche Aktivitäten rund um Eishockey.",
+        "location": {
+          "name": "Eissportzentrum West",
+          "address": "Agnes-Bernauer-Straße 241, 81241 München",
+          "district": "Pasing",
+          "lat": 48.1428,
+          "lng": 11.4741,
+          "transit": {
+            "stop": "Westbad",
+            "line": "Tram 19",
+            "walkMinutes": 5
+          }
+        }
+      }
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1515703407324-5f753afd8be8?auto=format&fit=crop&w=1600&q=85",
+    "websiteUrl": "https://www.mek-luchse.de/"
+  },
+  {
+    "clubId": "club-002",
+    "name": "Tierschutzverein München e.V.",
+    "shortDescription": "Schenke Münchens Tieren Zeit, Aufmerksamkeit und eine zweite Chance.",
+    "fullDescription": "Der Tierschutzverein setzt sich für das Wohl verlassener und hilfsbedürftiger Tiere ein. Ehrenamtliche unterstützen die Versorgung, Beschäftigung und Vermittlung der Tiere und werden Teil einer engagierten Gemeinschaft.",
+    "category": "social_volunteering",
+    "languages": [
+      "de",
+      "en"
+    ],
+    "tags": {
+      "level": [
+        "no-experience-needed",
+        "beginner-friendly",
+        "intermediate"
+      ],
+      "audience": [
+        "students-and-young-adults",
+        "adults-all-ages",
+        "seniors",
+        "all-genders"
+      ],
+      "discipline": [
+        "animal-welfare"
+      ],
+      "vibe": [
+        "community-first",
+        "casual-fun"
+      ]
+    },
+    "trial": {
+      "freeTrial": true,
+      "trialDetails": "Demo-Angebot: Kostenloses Kennenlernen nach vorheriger Anmeldung.",
+      "howToJoin": "1. Vereinswebsite besuchen. 2. Teilnahme anfragen. 3. Termin und Ausrüstung bestätigen lassen.",
+      "contact": {
+        "role": "Ehrenamtskoordination",
+        "name": "Julia",
+        "email": "tierschutz@example.org",
+        "phone": "+49 151 00000002"
+      }
+    },
+    "membership": {
+      "feeMonthly": "Kostenlos (Ehrenamt) (Demo-Angabe)",
+      "equipmentProvided": "Tierbezogenes Arbeitsmaterial, Leinen und Reinigungsutensilien.",
+      "registrationUrl": "https://tierschutzverein-muenchen.de/"
+    },
+    "schedules": [
+      {
+        "id": "slot-003",
+        "groupName": "Neue Ehrenamtliche",
+        "dayOfWeek": "Saturday",
+        "startTime": "10:00",
+        "endTime": "12:00",
+        "ageGroup": "adults",
+        "gender": "all-genders",
+        "skillLevel": "beginner",
+        "season": {
+          "type": "year_round",
+          "isActiveNow": true
+        },
+        "whatToBring": [
+          "Feste Schuhe",
+          "Robuste Kleidung"
+        ],
+        "description": "Beispieltermin für Neue Ehrenamtliche: gemeinschaftliche Aktivitäten rund um Tierschutz.",
+        "location": {
+          "name": "Tierheim München",
+          "address": "Brukenthalstraße 6, 81829 München",
+          "district": "Riem",
+          "lat": 48.1395,
+          "lng": 11.6861,
+          "transit": {
+            "stop": "Tierheim",
+            "line": "Bus 183",
+            "walkMinutes": 3
+          }
+        }
+      },
+      {
+        "id": "slot-004",
+        "groupName": "Erfahrene Tierbetreuer",
+        "dayOfWeek": "Tuesday",
+        "startTime": "14:00",
+        "endTime": "17:00",
+        "ageGroup": "adults",
+        "gender": "all-genders",
+        "skillLevel": "intermediate",
+        "season": {
+          "type": "year_round",
+          "isActiveNow": true
+        },
+        "whatToBring": [
+          "Feste Schuhe",
+          "Robuste Kleidung"
+        ],
+        "description": "Beispieltermin für Erfahrene Tierbetreuer: gemeinschaftliche Aktivitäten rund um Tierschutz.",
+        "location": {
+          "name": "Tierheim München",
+          "address": "Brukenthalstraße 6, 81829 München",
+          "district": "Riem",
+          "lat": 48.1395,
+          "lng": 11.6861,
+          "transit": {
+            "stop": "Tierheim",
+            "line": "Bus 183",
+            "walkMinutes": 3
+          }
+        }
+      }
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=1600&q=85",
+    "websiteUrl": "https://tierschutzverein-muenchen.de/"
+  },
+  {
+    "clubId": "club-003",
+    "name": "Freiwillige Feuerwehr München – Abteilung Sendling",
+    "shortDescription": "Übernimm Verantwortung und hilf deiner Nachbarschaft, wenn es darauf ankommt.",
+    "fullDescription": "Die Freiwillige Feuerwehr vereint Menschen, die sich für die Sicherheit ihrer Stadt einsetzen. Kameradschaft, regelmäßige Ausbildung und gegenseitiges Vertrauen bilden die Grundlage des ehrenamtlichen Engagements.",
+    "category": "civic_emergency",
+    "languages": [
+      "de"
+    ],
+    "tags": {
+      "level": [
+        "no-experience-needed",
+        "beginner-friendly",
+        "intermediate"
+      ],
+      "audience": [
+        "kids-and-teens",
+        "students-and-young-adults",
+        "adults-all-ages",
+        "all-genders"
+      ],
+      "discipline": [
+        "fire-brigade"
+      ],
+      "vibe": [
+        "community-first",
+        "casual-fun"
+      ]
+    },
+    "trial": {
+      "freeTrial": true,
+      "trialDetails": "Demo-Angebot: Kostenloses Kennenlernen nach vorheriger Anmeldung.",
+      "howToJoin": "1. Vereinswebsite besuchen. 2. Teilnahme anfragen. 3. Termin und Ausrüstung bestätigen lassen.",
+      "contact": {
+        "role": "Nachwuchskoordination",
+        "name": "Thomas",
+        "email": "feuerwehr@example.org",
+        "phone": "+49 151 00000003"
+      }
+    },
+    "membership": {
+      "feeMonthly": "Kostenlos (Ehrenamt) (Demo-Angabe)",
+      "equipmentProvided": "Dienstkleidung, persönliche Schutzausrüstung und Ausbildungsmaterial nach Aufnahme.",
+      "registrationUrl": "https://www.ffw-muenchen.de/"
+    },
+    "schedules": [
+      {
+        "id": "slot-005",
+        "groupName": "Jugendfeuerwehr",
+        "dayOfWeek": "Wednesday",
+        "startTime": "18:00",
+        "endTime": "19:30",
+        "ageGroup": "teens",
+        "gender": "all-genders",
+        "skillLevel": "beginner",
+        "season": {
+          "type": "year_round",
+          "isActiveNow": true
+        },
+        "whatToBring": [
+          "Feste Schuhe",
+          "Bequeme Kleidung"
+        ],
+        "description": "Beispieltermin für Jugendfeuerwehr: gemeinschaftliche Aktivitäten rund um Feuerwehr.",
+        "location": {
+          "name": "Treffpunkt Feuerwache Sendling",
+          "address": "Aidenbachstraße 7, 81379 München",
+          "district": "Sendling",
+          "lat": 48.1091,
+          "lng": 11.5345,
+          "transit": {
+            "stop": "Obersendling",
+            "line": "U3",
+            "walkMinutes": 7
+          }
+        }
+      },
+      {
+        "id": "slot-006",
+        "groupName": "Aktive Einsatzabteilung",
+        "dayOfWeek": "Thursday",
+        "startTime": "19:00",
+        "endTime": "21:30",
+        "ageGroup": "adults",
+        "gender": "all-genders",
+        "skillLevel": "intermediate",
+        "season": {
+          "type": "year_round",
+          "isActiveNow": true
+        },
+        "whatToBring": [
+          "Feste Schuhe",
+          "Bequeme Kleidung"
+        ],
+        "description": "Beispieltermin für Aktive Einsatzabteilung: gemeinschaftliche Aktivitäten rund um Feuerwehr.",
+        "location": {
+          "name": "Treffpunkt Feuerwache Sendling",
+          "address": "Aidenbachstraße 7, 81379 München",
+          "district": "Sendling",
+          "lat": 48.1091,
+          "lng": 11.5345,
+          "transit": {
+            "stop": "Obersendling",
+            "line": "U3",
+            "walkMinutes": 7
+          }
+        }
+      }
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?auto=format&fit=crop&w=1600&q=85",
+    "websiteUrl": "https://www.ffw-muenchen.de/"
+  },
+  {
+    "clubId": "club-004",
+    "name": "TSV München-Giesing 1877 e.V.",
+    "shortDescription": "Echter Giesinger Mannschaftssport für Nachwuchs, Freizeitkicker und ambitionierte Spieler.",
+    "fullDescription": "Der traditionsreiche Stadtteilverein bringt Menschen durch gemeinsame sportliche Aktivitäten zusammen. Fairplay, Verlässlichkeit und die Freude an Bewegung stehen im Mittelpunkt des Vereinslebens.",
+    "category": "sports_club",
+    "languages": [
+      "de"
+    ],
+    "tags": {
+      "level": [
+        "beginner-friendly",
+        "intermediate",
+        "advanced-league"
+      ],
+      "audience": [
+        "kids-and-teens",
+        "students-and-young-adults",
+        "adults-all-ages",
+        "all-genders"
+      ],
+      "discipline": [
+        "football"
+      ],
+      "vibe": [
+        "competitive-ambition",
+        "community-first",
+        "social-drinks-after"
+      ]
+    },
+    "trial": {
+      "freeTrial": true,
+      "trialDetails": "Demo-Angebot: Kostenloses Kennenlernen nach vorheriger Anmeldung.",
+      "howToJoin": "1. Vereinswebsite besuchen. 2. Teilnahme anfragen. 3. Termin und Ausrüstung bestätigen lassen.",
+      "contact": {
+        "role": "Jugendwart",
+        "name": "Stefan",
+        "email": "fussball-giesing@example.org",
+        "phone": "+49 151 00000004"
+      }
+    },
+    "membership": {
+      "feeMonthly": "18.00 € (Jugendliche 12.00 €) (Demo-Angabe)",
+      "equipmentProvided": "Trainingsbälle, Leibchen, Markierungshütchen und Mannschaftstrikots.",
+      "registrationUrl": "https://www.tsv-giesing.de/"
+    },
+    "schedules": [
+      {
+        "id": "slot-007",
+        "groupName": "U12 Nachwuchsfußball",
+        "dayOfWeek": "Monday",
+        "startTime": "16:30",
+        "endTime": "18:00",
+        "ageGroup": "kids",
+        "gender": "all-genders",
+        "skillLevel": "beginner",
+        "season": {
+          "type": "year_round",
+          "isActiveNow": true
+        },
+        "whatToBring": [
+          "Fußballschuhe",
+          "Schienbeinschoner",
+          "Trinkflasche"
+        ],
+        "description": "Beispieltermin für U12 Nachwuchsfußball: gemeinschaftliche Aktivitäten rund um Fußball.",
+        "location": {
+          "name": "Bezirkssportanlage Agilolfingerstraße",
+          "address": "Agilolfingerstraße 6, 81543 München",
+          "district": "Giesing",
+          "lat": 48.1137,
+          "lng": 11.5734,
+          "transit": {
+            "stop": "Candidplatz",
+            "line": "U1",
+            "walkMinutes": 6
+          }
+        }
+      },
+      {
+        "id": "slot-008",
+        "groupName": "Erwachsene Freizeitfußball",
+        "dayOfWeek": "Wednesday",
+        "startTime": "19:00",
+        "endTime": "20:30",
+        "ageGroup": "adults",
+        "gender": "all-genders",
+        "skillLevel": "all-levels",
+        "season": {
+          "type": "year_round",
+          "isActiveNow": true
+        },
+        "whatToBring": [
+          "Fußballschuhe",
+          "Schienbeinschoner",
+          "Trinkflasche"
+        ],
+        "description": "Beispieltermin für Erwachsene Freizeitfußball: gemeinschaftliche Aktivitäten rund um Fußball.",
+        "location": {
+          "name": "Bezirkssportanlage Agilolfingerstraße",
+          "address": "Agilolfingerstraße 6, 81543 München",
+          "district": "Giesing",
+          "lat": 48.1137,
+          "lng": 11.5734,
+          "transit": {
+            "stop": "Candidplatz",
+            "line": "U1",
+            "walkMinutes": 6
+          }
+        }
+      },
+      {
+        "id": "slot-009",
+        "groupName": "Herren Wettkampfmannschaft",
+        "dayOfWeek": "Friday",
+        "startTime": "19:30",
+        "endTime": "21:00",
+        "ageGroup": "adults",
+        "gender": "men",
+        "skillLevel": "advanced",
+        "season": {
+          "type": "year_round",
+          "isActiveNow": true
+        },
+        "whatToBring": [
+          "Fußballschuhe",
+          "Schienbeinschoner",
+          "Trinkflasche"
+        ],
+        "description": "Beispieltermin für Herren Wettkampfmannschaft: gemeinschaftliche Aktivitäten rund um Fußball.",
+        "location": {
+          "name": "Bezirkssportanlage Agilolfingerstraße",
+          "address": "Agilolfingerstraße 6, 81543 München",
+          "district": "Giesing",
+          "lat": 48.1137,
+          "lng": 11.5734,
+          "transit": {
+            "stop": "Candidplatz",
+            "line": "U1",
+            "walkMinutes": 6
+          }
+        }
+      }
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1600&q=85",
+    "websiteUrl": "https://www.tsv-giesing.de/"
+  },
+  {
+    "clubId": "club-005",
+    "name": "Quartierskollektiv Grün & Ganz Schwabing-West (Demo-Initiative)",
+    "shortDescription": "Reparieren statt wegwerfen, gemeinsam gärtnern und neue Nachbarn kennenlernen.",
+    "fullDescription": "Das fiktive Quartierskollektiv verbindet nachhaltiges Handwerken mit gemeinschaftlichem Gärtnern. Menschen aller Generationen teilen Wissen, Werkzeuge und kreative Ideen für ein lebenswertes Viertel.",
+    "category": "neighborhood_culture",
+    "languages": [
+      "de",
+      "en"
+    ],
+    "tags": {
+      "level": [
+        "no-experience-needed",
+        "beginner-friendly",
+        "intermediate"
+      ],
+      "audience": [
+        "kids-and-teens",
+        "students-and-young-adults",
+        "adults-all-ages",
+        "seniors",
+        "all-genders"
+      ],
+      "discipline": [
+        "urban-gardening",
+        "repair-cafe"
+      ],
+      "vibe": [
+        "community-first",
+        "casual-fun"
+      ]
+    },
+    "trial": {
+      "freeTrial": true,
+      "trialDetails": "Demo-Angebot: Kostenloses Kennenlernen nach vorheriger Anmeldung.",
+      "howToJoin": "1. Vereinswebsite besuchen. 2. Teilnahme anfragen. 3. Termin und Ausrüstung bestätigen lassen.",
+      "contact": {
+        "role": "Quartierskoordination",
+        "name": "Lea",
+        "email": "gruen-und-ganz@example.org",
+        "phone": "+49 151 00000005"
+      }
+    },
+    "membership": {
+      "feeMonthly": "Kostenlos (freiwillige Spenden) (Demo-Angabe)",
+      "equipmentProvided": "Handwerkzeuge, Gartengeräte, Saatgut und gemeinschaftliche Arbeitsflächen.",
+      "registrationUrl": "https://example.org/clubs/gruen-und-ganz/anmeldung"
+    },
+    "schedules": [
+      {
+        "id": "slot-010",
+        "groupName": "Offenes Repair-Café",
+        "dayOfWeek": "Saturday",
+        "startTime": "14:00",
+        "endTime": "17:00",
+        "ageGroup": "adults",
+        "gender": "all-genders",
+        "skillLevel": "all-levels",
+        "season": {
+          "type": "year_round",
+          "isActiveNow": true
+        },
+        "whatToBring": [
+          "Arbeitskleidung",
+          "Eigene Projektidee"
+        ],
+        "description": "Beispieltermin für Offenes Repair-Café: gemeinschaftliche Aktivitäten rund um Reparieren und Gärtnern.",
+        "location": {
+          "name": "Demo-Treffpunkt Ackermannbogen",
+          "address": "Rosa-Aschenbrenner-Bogen 9, 80797 München",
+          "district": "Schwabing-West",
+          "lat": 48.1639,
+          "lng": 11.5517,
+          "transit": {
+            "stop": "Ackermannstraße",
+            "line": "Tram 27",
+            "walkMinutes": 6
+          }
+        }
+      },
+      {
+        "id": "slot-011",
+        "groupName": "Gemeinschaftsgarten für Familien",
+        "dayOfWeek": "Sunday",
+        "startTime": "10:00",
+        "endTime": "12:30",
+        "ageGroup": "all-ages",
+        "gender": "all-genders",
+        "skillLevel": "beginner",
+        "season": {
+          "type": "summer_only",
+          "isActiveNow": false
+        },
+        "whatToBring": [
+          "Arbeitskleidung",
+          "Eigene Projektidee"
+        ],
+        "description": "Beispieltermin für Gemeinschaftsgarten für Familien: gemeinschaftliche Aktivitäten rund um Reparieren und Gärtnern.",
+        "location": {
+          "name": "Demo-Treffpunkt Ackermannbogen",
+          "address": "Rosa-Aschenbrenner-Bogen 9, 80797 München",
+          "district": "Schwabing-West",
+          "lat": 48.1639,
+          "lng": 11.5517,
+          "transit": {
+            "stop": "Ackermannstraße",
+            "line": "Tram 27",
+            "walkMinutes": 6
+          }
+        }
+      }
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1600&q=85",
+    "websiteUrl": "https://example.org/clubs/gruen-und-ganz"
+  },
+  {
+    "clubId": "club-006",
+    "name": "Haidhauser Stadtteilchor Isarstimmen (Demo-Initiative)",
+    "shortDescription": "Viele Stimmen, ein Viertel – gemeinsam singen und musikalische Freundschaften knüpfen.",
+    "fullDescription": "Der fiktive Stadtteilchor bringt musikbegeisterte Menschen unabhängig von ihrer bisherigen Gesangserfahrung zusammen. Das abwechslungsreiche Repertoire reicht von Pop und Folk bis zu mehrsprachigen traditionellen Liedern.",
+    "category": "neighborhood_culture",
+    "languages": [
+      "de",
+      "en"
+    ],
+    "tags": {
+      "level": [
+        "no-experience-needed",
+        "beginner-friendly",
+        "intermediate"
+      ],
+      "audience": [
+        "students-and-young-adults",
+        "adults-all-ages",
+        "seniors",
+        "all-genders"
+      ],
+      "discipline": [
+        "choir"
+      ],
+      "vibe": [
+        "community-first",
+        "casual-fun"
+      ]
+    },
+    "trial": {
+      "freeTrial": true,
+      "trialDetails": "Demo-Angebot: Kostenloses Kennenlernen nach vorheriger Anmeldung.",
+      "howToJoin": "1. Vereinswebsite besuchen. 2. Teilnahme anfragen. 3. Termin und Ausrüstung bestätigen lassen.",
+      "contact": {
+        "role": "Chorleitung",
+        "name": "Katharina",
+        "email": "isarstimmen@example.org",
+        "phone": "+49 151 00000006"
+      }
+    },
+    "membership": {
+      "feeMonthly": "15.00 € (ermäßigt 8.00 €) (Demo-Angabe)",
+      "equipmentProvided": "Notenblätter, Übungsaufnahmen und Klavierbegleitung.",
+      "registrationUrl": "https://example.org/clubs/isarstimmen/anmeldung"
+    },
+    "schedules": [
+      {
+        "id": "slot-012",
+        "groupName": "Offener Feierabendchor",
+        "dayOfWeek": "Tuesday",
+        "startTime": "19:00",
+        "endTime": "20:30",
+        "ageGroup": "adults",
+        "gender": "all-genders",
+        "skillLevel": "beginner",
+        "season": {
+          "type": "year_round",
+          "isActiveNow": true
+        },
+        "whatToBring": [
+          "Trinkflasche",
+          "Bleistift"
+        ],
+        "description": "Beispieltermin für Offener Feierabendchor: gemeinschaftliche Aktivitäten rund um Chorgesang.",
+        "location": {
+          "name": "Demo-Treffpunkt Kulturzentrum Einstein 28",
+          "address": "Einsteinstraße 28, 81675 München",
+          "district": "Haidhausen",
+          "lat": 48.1358,
+          "lng": 11.6003,
+          "transit": {
+            "stop": "Max-Weber-Platz",
+            "line": "U4/U5",
+            "walkMinutes": 4
+          }
+        }
+      },
+      {
+        "id": "slot-013",
+        "groupName": "Konzertensemble",
+        "dayOfWeek": "Thursday",
+        "startTime": "19:30",
+        "endTime": "21:30",
+        "ageGroup": "adults",
+        "gender": "all-genders",
+        "skillLevel": "intermediate",
+        "season": {
+          "type": "year_round",
+          "isActiveNow": true
+        },
+        "whatToBring": [
+          "Trinkflasche",
+          "Bleistift"
+        ],
+        "description": "Beispieltermin für Konzertensemble: gemeinschaftliche Aktivitäten rund um Chorgesang.",
+        "location": {
+          "name": "Demo-Treffpunkt Kulturzentrum Einstein 28",
+          "address": "Einsteinstraße 28, 81675 München",
+          "district": "Haidhausen",
+          "lat": 48.1358,
+          "lng": 11.6003,
+          "transit": {
+            "stop": "Max-Weber-Platz",
+            "line": "U4/U5",
+            "walkMinutes": 4
+          }
+        }
+      },
+      {
+        "id": "slot-014",
+        "groupName": "Singkreis 60 Plus",
+        "dayOfWeek": "Friday",
+        "startTime": "10:30",
+        "endTime": "11:45",
+        "ageGroup": "seniors",
+        "gender": "all-genders",
+        "skillLevel": "all-levels",
+        "season": {
+          "type": "year_round",
+          "isActiveNow": true
+        },
+        "whatToBring": [
+          "Trinkflasche",
+          "Bleistift"
+        ],
+        "description": "Beispieltermin für Singkreis 60 Plus: gemeinschaftliche Aktivitäten rund um Chorgesang.",
+        "location": {
+          "name": "Demo-Treffpunkt Kulturzentrum Einstein 28",
+          "address": "Einsteinstraße 28, 81675 München",
+          "district": "Haidhausen",
+          "lat": 48.1358,
+          "lng": 11.6003,
+          "transit": {
+            "stop": "Max-Weber-Platz",
+            "line": "U4/U5",
+            "walkMinutes": 4
+          }
+        }
+      }
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=1600&q=85",
+    "websiteUrl": "https://example.org/clubs/isarstimmen"
+  },
+  {
+    "clubId": "club-007",
+    "name": "TSV Trudering e.V.",
+    "shortDescription": "Entdecke schnellen Handball und eine starke Mannschaftsgemeinschaft im Münchner Osten.",
+    "fullDescription": "Der TSV Trudering steht für wohnortnahen Breitensport und gemeinschaftliche sportliche Entwicklung. Im Handball fördern gemeinsame Trainingseinheiten Ausdauer, Koordination, Fairplay und Mannschaftsgeist.",
+    "category": "sports_club",
+    "languages": [
+      "de"
+    ],
+    "tags": {
+      "level": [
+        "beginner-friendly",
+        "intermediate",
+        "advanced-league"
+      ],
+      "audience": [
+        "kids-and-teens",
+        "students-and-young-adults",
+        "adults-all-ages",
+        "women-flinta",
+        "all-genders"
+      ],
+      "discipline": [
+        "handball"
+      ],
+      "vibe": [
+        "competitive-ambition",
+        "community-first",
+        "social-drinks-after"
+      ]
+    },
+    "trial": {
+      "freeTrial": true,
+      "trialDetails": "Demo-Angebot: Kostenloses Kennenlernen nach vorheriger Anmeldung.",
+      "howToJoin": "1. Vereinswebsite besuchen. 2. Teilnahme anfragen. 3. Termin und Ausrüstung bestätigen lassen.",
+      "contact": {
+        "role": "Handballkoordination",
+        "name": "Michael",
+        "email": "handball-trudering@example.org",
+        "phone": "+49 151 00000007"
+      }
+    },
+    "membership": {
+      "feeMonthly": "22.00 € (Jugendliche 14.00 €) (Demo-Angabe)",
+      "equipmentProvided": "Handbälle, Trainingsleibchen, Koordinationsmaterial und Tore.",
+      "registrationUrl": "https://www.tsvtrudering.de/"
+    },
+    "schedules": [
+      {
+        "id": "slot-015",
+        "groupName": "Handball-Minis",
+        "dayOfWeek": "Monday",
+        "startTime": "16:00",
+        "endTime": "17:15",
+        "ageGroup": "kids",
+        "gender": "all-genders",
+        "skillLevel": "beginner",
+        "season": {
+          "type": "year_round",
+          "isActiveNow": true
+        },
+        "whatToBring": [
+          "Hallensportschuhe mit heller Sohle",
+          "Sportkleidung",
+          "Trinkflasche"
+        ],
+        "description": "Beispieltermin für Handball-Minis: gemeinschaftliche Aktivitäten rund um Handball.",
+        "location": {
+          "name": "Sporthalle Feldbergstraße",
+          "address": "Feldbergstraße 85, 81825 München",
+          "district": "Trudering",
+          "lat": 48.1163,
+          "lng": 11.6752,
+          "transit": {
+            "stop": "Feldbergstraße",
+            "line": "Bus 139",
+            "walkMinutes": 5
+          }
+        }
+      },
+      {
+        "id": "slot-016",
+        "groupName": "Weibliche Jugend U16",
+        "dayOfWeek": "Wednesday",
+        "startTime": "17:30",
+        "endTime": "19:00",
+        "ageGroup": "teens",
+        "gender": "women-flinta",
+        "skillLevel": "intermediate",
+        "season": {
+          "type": "year_round",
+          "isActiveNow": true
+        },
+        "whatToBring": [
+          "Hallensportschuhe mit heller Sohle",
+          "Sportkleidung",
+          "Trinkflasche"
+        ],
+        "description": "Beispieltermin für Weibliche Jugend U16: gemeinschaftliche Aktivitäten rund um Handball.",
+        "location": {
+          "name": "Sporthalle Feldbergstraße",
+          "address": "Feldbergstraße 85, 81825 München",
+          "district": "Trudering",
+          "lat": 48.1163,
+          "lng": 11.6752,
+          "transit": {
+            "stop": "Feldbergstraße",
+            "line": "Bus 139",
+            "walkMinutes": 5
+          }
+        }
+      },
+      {
+        "id": "slot-017",
+        "groupName": "Erwachsene Hobbyhandball",
+        "dayOfWeek": "Friday",
+        "startTime": "19:30",
+        "endTime": "21:00",
+        "ageGroup": "adults",
+        "gender": "all-genders",
+        "skillLevel": "all-levels",
+        "season": {
+          "type": "year_round",
+          "isActiveNow": true
+        },
+        "whatToBring": [
+          "Hallensportschuhe mit heller Sohle",
+          "Sportkleidung",
+          "Trinkflasche"
+        ],
+        "description": "Beispieltermin für Erwachsene Hobbyhandball: gemeinschaftliche Aktivitäten rund um Handball.",
+        "location": {
+          "name": "Sporthalle Feldbergstraße",
+          "address": "Feldbergstraße 85, 81825 München",
+          "district": "Trudering",
+          "lat": 48.1163,
+          "lng": 11.6752,
+          "transit": {
+            "stop": "Feldbergstraße",
+            "line": "Bus 139",
+            "walkMinutes": 5
+          }
+        }
+      }
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=1600&q=85",
+    "websiteUrl": "https://www.tsvtrudering.de/"
+  },
+  {
+    "clubId": "club-008",
+    "name": "Münchner Gemeinschaftsgarten Neuhausen (Demo-Initiative)",
+    "shortDescription": "Baue dein eigenes Gemüse an und lass neue Freundschaften mitten in München wachsen.",
+    "fullDescription": "Die fiktive Garteninitiative schafft einen generationenübergreifenden Begegnungsraum für nachhaltiges Stadtleben. Gemeinsam werden Beete gepflegt, ökologische Zusammenhänge entdeckt und Erfahrungen rund um den Gemüseanbau ausgetauscht.",
+    "category": "social_volunteering",
+    "languages": [
+      "de",
+      "en"
+    ],
+    "tags": {
+      "level": [
+        "no-experience-needed",
+        "beginner-friendly",
+        "intermediate"
+      ],
+      "audience": [
+        "kids-and-teens",
+        "students-and-young-adults",
+        "adults-all-ages",
+        "seniors",
+        "all-genders"
+      ],
+      "discipline": [
+        "urban-gardening"
+      ],
+      "vibe": [
+        "community-first",
+        "casual-fun"
+      ]
+    },
+    "trial": {
+      "freeTrial": true,
+      "trialDetails": "Demo-Angebot: Kostenloses Kennenlernen nach vorheriger Anmeldung.",
+      "howToJoin": "1. Vereinswebsite besuchen. 2. Teilnahme anfragen. 3. Termin und Ausrüstung bestätigen lassen.",
+      "contact": {
+        "role": "Gartenkoordination",
+        "name": "Nina",
+        "email": "garten-neuhausen@example.org",
+        "phone": "+49 151 00000008"
+      }
+    },
+    "membership": {
+      "feeMonthly": "5.00 € (freiwilliger Materialbeitrag) (Demo-Angabe)",
+      "equipmentProvided": "Spaten, Gießkannen, Saatgut, Kompost und gemeinschaftliche Hochbeete.",
+      "registrationUrl": "https://example.org/clubs/gemeinschaftsgarten-neuhausen/anmeldung"
+    },
+    "schedules": [
+      {
+        "id": "slot-018",
+        "groupName": "Offenes Feierabendgärtnern",
+        "dayOfWeek": "Thursday",
+        "startTime": "17:30",
+        "endTime": "19:30",
+        "ageGroup": "adults",
+        "gender": "all-genders",
+        "skillLevel": "all-levels",
+        "season": {
+          "type": "summer_only",
+          "isActiveNow": false
+        },
+        "whatToBring": [
+          "Gartenhandschuhe",
+          "Wettergerechte Kleidung",
+          "Trinkflasche"
+        ],
+        "description": "Beispieltermin für Offenes Feierabendgärtnern: gemeinschaftliche Aktivitäten rund um Gärtnern.",
+        "location": {
+          "name": "Demo-Gartentreff am Hirschgarten",
+          "address": "Hirschgartenallee 41, 80639 München",
+          "district": "Neuhausen",
+          "lat": 48.1499,
+          "lng": 11.5142,
+          "transit": {
+            "stop": "Steubenplatz",
+            "line": "Tram 16/17",
+            "walkMinutes": 8
+          }
+        }
+      },
+      {
+        "id": "slot-019",
+        "groupName": "Kleine Stadtgärtner",
+        "dayOfWeek": "Saturday",
+        "startTime": "10:00",
+        "endTime": "11:30",
+        "ageGroup": "kids",
+        "gender": "all-genders",
+        "skillLevel": "beginner",
+        "season": {
+          "type": "summer_only",
+          "isActiveNow": false
+        },
+        "whatToBring": [
+          "Gartenhandschuhe",
+          "Wettergerechte Kleidung",
+          "Trinkflasche"
+        ],
+        "description": "Beispieltermin für Kleine Stadtgärtner: gemeinschaftliche Aktivitäten rund um Gärtnern.",
+        "location": {
+          "name": "Demo-Gartentreff am Hirschgarten",
+          "address": "Hirschgartenallee 41, 80639 München",
+          "district": "Neuhausen",
+          "lat": 48.1499,
+          "lng": 11.5142,
+          "transit": {
+            "stop": "Steubenplatz",
+            "line": "Tram 16/17",
+            "walkMinutes": 8
+          }
+        }
+      },
+      {
+        "id": "slot-020",
+        "groupName": "Saatgut- und Planungstreff",
+        "dayOfWeek": "Sunday",
+        "startTime": "14:00",
+        "endTime": "16:00",
+        "ageGroup": "all-ages",
+        "gender": "all-genders",
+        "skillLevel": "all-levels",
+        "season": {
+          "type": "winter_only",
+          "isActiveNow": true
+        },
+        "whatToBring": [
+          "Gartenhandschuhe",
+          "Wettergerechte Kleidung",
+          "Trinkflasche"
+        ],
+        "description": "Beispieltermin für Saatgut- und Planungstreff: gemeinschaftliche Aktivitäten rund um Gärtnern.",
+        "location": {
+          "name": "Demo-Gartentreff am Hirschgarten",
+          "address": "Hirschgartenallee 41, 80639 München",
+          "district": "Neuhausen",
+          "lat": 48.1499,
+          "lng": 11.5142,
+          "transit": {
+            "stop": "Steubenplatz",
+            "line": "Tram 16/17",
+            "walkMinutes": 8
+          }
+        }
+      }
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=1600&q=85",
+    "websiteUrl": "https://example.org/clubs/gemeinschaftsgarten-neuhausen"
+  },
+  {
+    "clubId": "club-009",
+    "name": "FC Wacker München e.V.",
+    "shortDescription": "Fußball mit Herz, Tradition und einem starken Zusammenhalt im Münchner Süden.",
+    "fullDescription": "Der FC Wacker München verbindet die Tradition des Münchner Vereinsfußballs mit gemeinschaftlichem Sport. Nachwuchsförderung, respektvolles Miteinander und Freude am Mannschaftsspiel prägen das Vereinsleben.",
+    "category": "sports_club",
+    "languages": [
+      "de",
+      "en"
+    ],
+    "tags": {
+      "level": [
+        "beginner-friendly",
+        "intermediate",
+        "advanced-league"
+      ],
+      "audience": [
+        "kids-and-teens",
+        "students-and-young-adults",
+        "adults-all-ages",
+        "all-genders"
+      ],
+      "discipline": [
+        "football"
+      ],
+      "vibe": [
+        "competitive-ambition",
+        "community-first",
+        "social-drinks-after"
+      ]
+    },
+    "trial": {
+      "freeTrial": true,
+      "trialDetails": "Demo-Angebot: Kostenloses Kennenlernen nach vorheriger Anmeldung.",
+      "howToJoin": "1. Vereinswebsite besuchen. 2. Teilnahme anfragen. 3. Termin und Ausrüstung bestätigen lassen.",
+      "contact": {
+        "role": "Mannschaftskoordination",
+        "name": "Daniel",
+        "email": "wacker-fussball@example.org",
+        "phone": "+49 151 00000009"
+      }
+    },
+    "membership": {
+      "feeMonthly": "20.00 € (Jugendliche 13.00 €) (Demo-Angabe)",
+      "equipmentProvided": "Fußbälle, Trainingsleibchen, Trainingsmaterial und Mannschaftstrikots.",
+      "registrationUrl": "https://www.fcwacker.de/"
+    },
+    "schedules": [
+      {
+        "id": "slot-021",
+        "groupName": "U10 Grundlagenfußball",
+        "dayOfWeek": "Tuesday",
+        "startTime": "16:30",
+        "endTime": "18:00",
+        "ageGroup": "kids",
+        "gender": "all-genders",
+        "skillLevel": "beginner",
+        "season": {
+          "type": "year_round",
+          "isActiveNow": true
+        },
+        "whatToBring": [
+          "Fußballschuhe",
+          "Schienbeinschoner",
+          "Trinkflasche"
+        ],
+        "description": "Beispieltermin für U10 Grundlagenfußball: gemeinschaftliche Aktivitäten rund um Fußball.",
+        "location": {
+          "name": "Bezirkssportanlage Demleitnerstraße",
+          "address": "Demleitnerstraße 4, 81371 München",
+          "district": "Sendling",
+          "lat": 48.1171,
+          "lng": 11.5438,
+          "transit": {
+            "stop": "Harras",
+            "line": "U6",
+            "walkMinutes": 7
+          }
+        }
+      },
+      {
+        "id": "slot-022",
+        "groupName": "U17 Jugendmannschaft",
+        "dayOfWeek": "Thursday",
+        "startTime": "18:00",
+        "endTime": "19:30",
+        "ageGroup": "teens",
+        "gender": "all-genders",
+        "skillLevel": "intermediate",
+        "season": {
+          "type": "year_round",
+          "isActiveNow": true
+        },
+        "whatToBring": [
+          "Fußballschuhe",
+          "Schienbeinschoner",
+          "Trinkflasche"
+        ],
+        "description": "Beispieltermin für U17 Jugendmannschaft: gemeinschaftliche Aktivitäten rund um Fußball.",
+        "location": {
+          "name": "Bezirkssportanlage Demleitnerstraße",
+          "address": "Demleitnerstraße 4, 81371 München",
+          "district": "Sendling",
+          "lat": 48.1171,
+          "lng": 11.5438,
+          "transit": {
+            "stop": "Harras",
+            "line": "U6",
+            "walkMinutes": 7
+          }
+        }
+      },
+      {
+        "id": "slot-023",
+        "groupName": "Herren Ligamannschaft",
+        "dayOfWeek": "Friday",
+        "startTime": "19:00",
+        "endTime": "21:00",
+        "ageGroup": "adults",
+        "gender": "men",
+        "skillLevel": "advanced",
+        "season": {
+          "type": "year_round",
+          "isActiveNow": true
+        },
+        "whatToBring": [
+          "Fußballschuhe",
+          "Schienbeinschoner",
+          "Trinkflasche"
+        ],
+        "description": "Beispieltermin für Herren Ligamannschaft: gemeinschaftliche Aktivitäten rund um Fußball.",
+        "location": {
+          "name": "Bezirkssportanlage Demleitnerstraße",
+          "address": "Demleitnerstraße 4, 81371 München",
+          "district": "Sendling",
+          "lat": 48.1171,
+          "lng": 11.5438,
+          "transit": {
+            "stop": "Harras",
+            "line": "U6",
+            "walkMinutes": 7
+          }
+        }
+      }
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?auto=format&fit=crop&w=1600&q=85",
+    "websiteUrl": "https://www.fcwacker.de/"
+  },
+  {
+    "clubId": "club-010",
+    "name": "Familienwerkstatt Westend (Demo-Initiative)",
+    "shortDescription": "Gemeinsam tüfteln, reparieren und Kindern die Freude am Selbermachen vermitteln.",
+    "fullDescription": "Die fiktive Familienwerkstatt bietet einen offenen Begegnungsraum für generationsübergreifendes Lernen und nachhaltiges Handwerken. Kinder, Eltern und erfahrene Ehrenamtliche arbeiten gemeinsam an kreativen Projekten und geben praktisches Wissen weiter.",
+    "category": "youth_family",
+    "languages": [
+      "de",
+      "en"
+    ],
+    "tags": {
+      "level": [
+        "no-experience-needed",
+        "beginner-friendly",
+        "intermediate"
+      ],
+      "audience": [
+        "kids-and-teens",
+        "students-and-young-adults",
+        "adults-all-ages",
+        "seniors",
+        "all-genders"
+      ],
+      "discipline": [
+        "repair-cafe"
+      ],
+      "vibe": [
+        "community-first",
+        "casual-fun"
+      ]
+    },
+    "trial": {
+      "freeTrial": true,
+      "trialDetails": "Demo-Angebot: Kostenloses Kennenlernen nach vorheriger Anmeldung.",
+      "howToJoin": "1. Vereinswebsite besuchen. 2. Teilnahme anfragen. 3. Termin und Ausrüstung bestätigen lassen.",
+      "contact": {
+        "role": "Werkstattkoordination",
+        "name": "Sophie",
+        "email": "familienwerkstatt@example.org",
+        "phone": "+49 151 00000010"
+      }
+    },
+    "membership": {
+      "feeMonthly": "10.00 € pro Familie (Demo-Angabe)",
+      "equipmentProvided": "Handwerkzeuge, Bastelmaterial, Schutzbrillen und betreute Arbeitsplätze.",
+      "registrationUrl": "https://example.org/clubs/familienwerkstatt-westend/anmeldung"
+    },
+    "schedules": [
+      {
+        "id": "slot-024",
+        "groupName": "Junior-Tüftler",
+        "dayOfWeek": "Wednesday",
+        "startTime": "15:30",
+        "endTime": "17:00",
+        "ageGroup": "kids",
+        "gender": "all-genders",
+        "skillLevel": "beginner",
+        "season": {
+          "type": "year_round",
+          "isActiveNow": true
+        },
+        "whatToBring": [
+          "Arbeitskleidung",
+          "Eigene Projektidee"
+        ],
+        "description": "Beispieltermin für Junior-Tüftler: gemeinschaftliche Aktivitäten rund um Handwerken.",
+        "location": {
+          "name": "Demo-Treffpunkt Multikulturelles Jugendzentrum Westend",
+          "address": "Westendstraße 66, 80339 München",
+          "district": "Schwanthalerhöhe",
+          "lat": 48.1378,
+          "lng": 11.5403,
+          "transit": {
+            "stop": "Schwanthalerhöhe",
+            "line": "U4/U5",
+            "walkMinutes": 7
+          }
+        }
+      },
+      {
+        "id": "slot-025",
+        "groupName": "Familien-Repair-Café",
+        "dayOfWeek": "Saturday",
+        "startTime": "10:00",
+        "endTime": "13:00",
+        "ageGroup": "all-ages",
+        "gender": "all-genders",
+        "skillLevel": "all-levels",
+        "season": {
+          "type": "year_round",
+          "isActiveNow": true
+        },
+        "whatToBring": [
+          "Arbeitskleidung",
+          "Eigene Projektidee"
+        ],
+        "description": "Beispieltermin für Familien-Repair-Café: gemeinschaftliche Aktivitäten rund um Handwerken.",
+        "location": {
+          "name": "Demo-Treffpunkt Multikulturelles Jugendzentrum Westend",
+          "address": "Westendstraße 66, 80339 München",
+          "district": "Schwanthalerhöhe",
+          "lat": 48.1378,
+          "lng": 11.5403,
+          "transit": {
+            "stop": "Schwanthalerhöhe",
+            "line": "U4/U5",
+            "walkMinutes": 7
+          }
+        }
+      },
+      {
+        "id": "slot-026",
+        "groupName": "Ehrenamtliche Werkstattmentoren",
+        "dayOfWeek": "Thursday",
+        "startTime": "18:00",
+        "endTime": "20:00",
+        "ageGroup": "adults",
+        "gender": "all-genders",
+        "skillLevel": "intermediate",
+        "season": {
+          "type": "year_round",
+          "isActiveNow": true
+        },
+        "whatToBring": [
+          "Arbeitskleidung",
+          "Eigene Projektidee"
+        ],
+        "description": "Beispieltermin für Ehrenamtliche Werkstattmentoren: gemeinschaftliche Aktivitäten rund um Handwerken.",
+        "location": {
+          "name": "Demo-Treffpunkt Multikulturelles Jugendzentrum Westend",
+          "address": "Westendstraße 66, 80339 München",
+          "district": "Schwanthalerhöhe",
+          "lat": 48.1378,
+          "lng": 11.5403,
+          "transit": {
+            "stop": "Schwanthalerhöhe",
+            "line": "U4/U5",
+            "walkMinutes": 7
+          }
+        }
+      }
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=1600&q=85",
+    "websiteUrl": "https://example.org/clubs/familienwerkstatt-westend"
+  }
 ]

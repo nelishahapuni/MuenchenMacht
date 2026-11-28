@@ -8,12 +8,12 @@ function render() {
   const cat = el('#category').value;
   const club = el('#club').value;
   const sort = el('#sort').value;
-  const clubName = id => (clubs.find(c => c.id === id) || {}).name || '';
+  const clubName = id => (clubs.find(c => c.clubId === id) || {}).name || '';
 
   let list = events.filter(ev =>
     (!cat || ev.category === cat) &&
     (!club || ev.clubId === club) &&
-    (!q || `${ev.title} ${ev.venue} ${ev.summary} ${ev.tags.join(' ')}`.toLowerCase().includes(q))
+    (!q || `${ev.title} ${ev.venue} ${ev.summary} ${(ev.tags || []).join(' ')}`.toLowerCase().includes(q))
   );
 
   list.sort((a, b) =>
@@ -26,7 +26,6 @@ function render() {
     ? list.map(ev => eventCard(ev, clubName(ev.clubId))).join('')
     : `<p class="muted">Nothing matches those filters.</p>`;
 
-  // Keep filters in the URL so a filtered view can be linked and reloaded.
   const params = new URLSearchParams();
   if (q) params.set('q', q);
   if (cat) params.set('category', cat);
@@ -43,7 +42,7 @@ async function init() {
       [...new Set(events.map(e => e.category))].sort()
         .map(c => `<option value="${c}">${c}</option>`).join(''));
     el('#club').insertAdjacentHTML('beforeend',
-      clubs.map(c => `<option value="${c.id}">${c.name}</option>`).join(''));
+      clubs.map(c => `<option value="${c.clubId}">${c.name}</option>`).join(''));
 
     const p = new URLSearchParams(location.search);
     el('#q').value = p.get('q') || '';

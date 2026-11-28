@@ -25,14 +25,37 @@ async function request(resource) {
 }
 
 export const api = {
-  getEvents:     () => request('events'),
-  getEvent:      async (id) => (await request('events')).find(e => e.id === id) || null,
-  getClubs:      () => request('clubs'),
-  getClub:       async (id) => (await request('clubs')).find(c => c.id === id) || null,
-  getOrganizers: () => request('organizers'),
-  getOrganizer:  async (id) => (await request('organizers')).find(o => o.id === id) || null,
+  getEvents: () => request('events'),
+  getEvent:  async (id) => (await request('events')).find(e => e.id === id) || null,
 
-  // Writes are stubbed while mocking; swap the mock branch for a POST later.
+  getClubs: () => request('clubs'),
+  getClub:  async (id) => (await request('clubs')).find(c => c.clubId === id) || null,
+
+  // Organizers are a real collection (data/organizers.json). Club names are
+  // joined in here so pages can render "<role> · <club>" without re-fetching
+  // clubs. clubId may be null for an organizer not tied to a single club.
+  async getOrganizers() {
+    const [organizers, clubs] = await Promise.all([
+      request('organizers'), request('clubs')
+    ]);
+    const nameById = Object.fromEntries(clubs.map(c => [c.clubId, c.name]));
+    return organizers.map(o => ({
+      id:         o.organizerId,
+      organizerId:o.organizerId,
+      name:       o.name,
+      role:       o.role,
+      email:      o.email,
+      phone:      o.phone,
+      isVerified: o.isVerified === true,
+      clubId:     o.clubId,
+      clubName:   o.clubId ? (nameById[o.clubId] || null) : null
+    }));
+  },
+
+  async getOrganizer(id) {
+    return (await this.getOrganizers()).find(o => o.organizerId === id) || null;
+  },
+
   async submitContact(payload) {
     if (CONFIG.MODE === 'mock') {
       console.info('[mock] contact submission', payload);

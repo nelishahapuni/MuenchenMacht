@@ -182,3 +182,10 @@ textarea { min-height: 130px; resize: vertical; }
 .skeleton { background: var(--surface-2); border-radius: var(--radius); height: 220px; animation: pulse 1.4s ease-in-out infinite; }
 @keyframes pulse { 0%,100% { opacity: .5 } 50% { opacity: .9 } }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* Club schedule details list */
+details { margin-top: 6px; }
+details summary { cursor: pointer; color: var(--muted); font-size: .9rem; padding: 4px 0; }
+details summary:hover { color: var(--text); }
+.schedule-list { margin: 8px 0 4px; padding-left: 18px; font-size: .9rem; }
+.schedule-list li { margin-bottom: 8px; color: var(--text); }
