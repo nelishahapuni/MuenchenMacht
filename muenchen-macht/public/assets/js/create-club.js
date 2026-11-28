@@ -2,9 +2,9 @@
 // manageable, and the sessions block repeats for each regular group.
 import { api, storageMode } from './api.js';
 import { el, els, escapeHtml } from './utils.js';
-import { validate, isValid, status, setError, isEmail } from './validate.js';
+import { validate, isValid, status, setError, isEmail, wireLiveClear } from './validate.js';
 import { requireUser } from './session.js';
-import { options, pills, checkedValues, pending, storageNote, liveValidity } from './form-ui.js';
+import { options, pills, checkedValues, pending, storageNote, liveValidity, markRequired } from './form-ui.js';
 import { createImageUploader } from './image-upload.js';
 import {
   CLUB_CATEGORIES, DAYS, SEASONS, AGE_GROUPS, GENDERS, SKILL_LEVELS,
@@ -70,10 +70,17 @@ function fillFields() {
 
   uploader = createImageUploader(el('#image-upload'), {
     onChange: () => {
-      setError(form, 'images', uploader.count() ? '' : 'Upload at least one image.');
+      const ok = uploader.count() >= 1;
+      setError(form, 'images', ok ? '' : 'Upload at least one image.');
+      el('#image-upload').classList.toggle('is-invalid', !ok);
       refreshValidity();
     }
   });
+
+  // Mark the required fields, and clear a field's red outline as soon as it is
+  // fixed after a failed submit.
+  markRequired(form, Object.keys(RULES));
+  wireLiveClear(form, RULES);
 
   // Submit stays greyed out until the fields, the sessions and at least one
   // image are all valid.
@@ -131,6 +138,7 @@ form?.addEventListener('submit', async (e) => {
   const images = uploader.getImages();
   const needsImage = images.length < 1;
   setError(form, 'images', needsImage ? 'Upload at least one image.' : '');
+  el('#image-upload').classList.toggle('is-invalid', needsImage);
 
   if (!ok || scheduleError || needsImage) {
     status(statusBox, 'err', 'Please fix the fields below.');

@@ -28,6 +28,20 @@ export function pills(container, name, values, checked = []) {
   }).join('');
 }
 
+/**
+ * Appends a required-marker star to the label of each named field. Driven by
+ * the form's validation rules, so the stars and the rules can never drift
+ * apart. Safe to call more than once.
+ */
+export function markRequired(form, names) {
+  for (const name of names) {
+    const lbl = form.querySelector(`label[for="${name}"]`);
+    if (lbl && !lbl.querySelector('.req')) {
+      lbl.insertAdjacentHTML('beforeend', ' <span class="req" aria-hidden="true">*</span>');
+    }
+  }
+}
+
 /** Every checked box of one name, as an array. */
 export const checkedValues = (form, name) =>
   [...form.querySelectorAll(`input[name="${name}"]:checked`)].map(i => i.value);
@@ -43,7 +57,15 @@ export const checkedValues = (form, name) =>
  */
 export function liveValidity(form, isValidFn) {
   const btn = form.querySelector('button[type="submit"]');
-  const refresh = () => { if (btn) btn.disabled = !isValidFn(); };
+  const refresh = () => {
+    if (!btn) return;
+    // Only a greyed *look* — the button stays fully clickable so that clicking
+    // an incomplete form runs the submit handler, which marks the missing
+    // fields red and scrolls to the first one. A real `disabled` (or even
+    // aria-disabled) would swallow the click and leave the organizer with no
+    // clue what is missing.
+    btn.classList.toggle('is-disabled', !isValidFn());
+  };
   form.addEventListener('input', refresh);
   form.addEventListener('change', refresh);
   refresh();

@@ -2,9 +2,9 @@
 // data/events.json), then hands the new record to the confirmation page.
 import { api, storageMode } from './api.js';
 import { el, escapeHtml, showError } from './utils.js';
-import { validate, isValid, status, setError } from './validate.js';
+import { validate, isValid, status, setError, wireLiveClear } from './validate.js';
 import { requireUser } from './session.js';
-import { options, pending, storageNote, liveValidity } from './form-ui.js';
+import { options, pending, storageNote, liveValidity, markRequired } from './form-ui.js';
 import { createImageUploader } from './image-upload.js';
 import { EVENT_CATEGORIES } from './labels.js';
 import { remember } from './last-submission.js';
@@ -30,10 +30,17 @@ async function fillFields() {
   // image" message if they clear the last tile.
   uploader = createImageUploader(el('#image-upload'), {
     onChange: () => {
-      setError(form, 'images', uploader.count() ? '' : 'Upload at least one image.');
+      const ok = uploader.count() >= 1;
+      setError(form, 'images', ok ? '' : 'Upload at least one image.');
+      el('#image-upload').classList.toggle('is-invalid', !ok);
       refreshValidity();
     }
   });
+
+  // Mark the required fields, and clear a field's red outline as soon as it is
+  // fixed after a failed submit.
+  markRequired(form, Object.keys(RULES));
+  wireLiveClear(form, RULES);
 
   // Submit stays greyed out until every field is valid AND an image exists.
   refreshValidity = liveValidity(form, () => isValid(form, RULES) && uploader.count() >= 1);
@@ -81,6 +88,7 @@ form?.addEventListener('submit', async (e) => {
   const images = uploader.getImages();
   const needsImage = images.length < 1;
   setError(form, 'images', needsImage ? 'Upload at least one image.' : '');
+  el('#image-upload').classList.toggle('is-invalid', needsImage);
 
   if (!ok || needsImage) {
     status(statusBox, 'err', 'Please fix the fields below.');

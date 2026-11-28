@@ -149,6 +149,12 @@ main { flex: 1 0 auto; padding: 40px 0 72px; }
 }
 .btn-ghost { background: transparent; border-color: rgba(116,161,46,.55); color: #4d6d1d; }
 .btn-sm { padding: 6px 12px; font-size: .85rem; }
+/* Not-yet-valid submit: looks inactive but stays clickable, so a click reveals
+   which fields still need attention. A real [disabled] is only used briefly
+   while a submission is in flight. */
+.btn.is-disabled { background: var(--surface-2); color: var(--muted); border-color: var(--border); }
+.btn.is-disabled:hover { background: var(--surface-2); }
+.btn[disabled] { opacity: .7; cursor: default; }
 
 /* ===== Hero ===== */
 /* Full-bleed landing hero image: 100% wide, 2/3 of the viewport tall, no border/radius */
@@ -288,6 +294,16 @@ input, select, textarea {
 }
 textarea { min-height: 130px; resize: vertical; }
 .error { color: #c0392b; font-size: .82rem; min-height: 1em; }
+/* Required-field star, shown on the label. */
+.req { color: #c0392b; font-weight: 700; }
+/* Red outline, applied by setError() only while a control fails its rule. */
+input.is-invalid, select.is-invalid, textarea.is-invalid {
+  border-color: #c0392b;
+  box-shadow: 0 0 0 3px rgba(192, 57, 43, .14);
+}
+.image-upload.is-invalid {
+  outline: 2px solid #c0392b; outline-offset: 4px; border-radius: 10px;
+}
 .panel {
   background: var(--surface); border: 1px solid var(--border);
   border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow);

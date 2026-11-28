@@ -96,7 +96,28 @@ Gaegu for titles, Poppins for everything else. Both are self-hosted in
 
 ## Images
 
-New events and clubs can use the shipped placeholders
-(`assets/img/placeholder1.svg` … `placeholder6.svg`) or an image address the
-organizer pastes in. Replace a placeholder file with real artwork of the same
-name and every listing using it updates.
+New events and clubs require **at least one uploaded image**. The image section
+shows a grid of placeholder tiles (`assets/img/placeholder1.svg` …
+`placeholder6.svg`); clicking a tile opens the device file picker and the chosen
+image replaces that placeholder. There is no paste-a-URL option — images come
+from the organizer's device only. The submit button stays greyed out until the
+form is valid and one image is present.
+
+On submit, the images are numbered by how many were uploaded and, with the
+server running, written to disk under:
+
+```
+public/assets/img/<event-or-club-id>/image-1
+public/assets/img/<event-or-club-id>/image-2
+...
+```
+
+The record stores `image` (the first, so the existing cards keep working) and an
+`images` array of `{ name: "image-<n>", src: "/assets/img/<id>/image-<n>" }`.
+The files are written without an extension to match that path; the dev server
+sniffs each one's bytes when serving so it still renders with the right type.
+These runtime folders are git-ignored.
+
+Without the server running (static host), uploaded images are kept in the
+browser as data URLs and embedded directly in the record, so the flow still
+completes — see "Without the server" above.

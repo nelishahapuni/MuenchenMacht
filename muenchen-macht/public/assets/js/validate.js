@@ -2,9 +2,29 @@
 export function setError(form, field, message) {
   const slot = form.querySelector(`[data-error-for="${field}"]`);
   if (slot) slot.textContent = message || '';
+  // A red outline on the control itself, shown only while it has an error.
+  const control = form.querySelector(`[name="${field}"]`);
+  if (control) control.classList.toggle('is-invalid', !!message);
 }
 export function clearErrors(form) {
   form.querySelectorAll('[data-error-for]').forEach(s => (s.textContent = ''));
+  form.querySelectorAll('.is-invalid').forEach(c => c.classList.remove('is-invalid'));
+}
+
+/**
+ * Clears a field's red outline the moment it becomes valid again, but never
+ * flags an untouched field — it only acts on controls already marked invalid.
+ * So outlines appear on a submit attempt and melt away as each one is fixed.
+ */
+export function wireLiveClear(form, rules) {
+  form.addEventListener('input', (e) => {
+    const name = e.target?.name;
+    if (!name || !(name in rules)) return;
+    const control = form.querySelector(`[name="${name}"]`);
+    if (!control?.classList.contains('is-invalid')) return;
+    const data = Object.fromEntries(new FormData(form));
+    if (!rules[name](data[name] ?? '', data)) setError(form, name, '');
+  });
 }
 export function status(target, kind, message) {
   target.innerHTML = message
