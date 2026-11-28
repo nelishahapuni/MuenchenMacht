@@ -28,10 +28,7 @@ function renderHeader(path) {
   el.outerHTML = `
   <header class="site-header">
     <div class="container inner">
-      <a class="brand" href="/index.html">
-        <img src="/assets/img/logo.svg" alt="" width="28" height="28">
-        <span>${CONFIG.SITE_NAME}</span>
-      </a>
+      <a class="brand" href="/index.html" aria-label="${CONFIG.SITE_NAME} — home">MM.</a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
       <nav class="nav" id="primary-nav" aria-label="Primary">
         ${navLinks(path)}

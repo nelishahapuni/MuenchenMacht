@@ -1,3 +1,19 @@
+/* ===== Gaegu (self-hosted, subset to Latin-1) — OFL, see assets/fonts/OFL.txt ===== */
+@font-face {
+  font-family: "Gaegu";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/fonts/Gaegu-Regular.woff") format("woff");
+}
+@font-face {
+  font-family: "Gaegu";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/assets/fonts/Gaegu-Bold.woff") format("woff");
+}
+
 /* ===== Design tokens ===== */
 :root {
   --bg: #0f1115;
@@ -49,8 +65,7 @@ main { flex: 1 0 auto; padding: 40px 0 72px; }
   display: flex; align-items: center; gap: 24px;
   height: 64px;
 }
-.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--text); }
-.brand img { width: 28px; height: 28px; }
+.brand { display: inline-flex; align-items: center; font-family: "Gaegu", cursive; font-weight: 700; font-size: 2rem; line-height: 1; color: #000; }
 .nav { margin-left: auto; display: flex; align-items: center; gap: 4px; }
 .nav a {
   padding: 8px 12px; border-radius: 9px; color: var(--muted);
