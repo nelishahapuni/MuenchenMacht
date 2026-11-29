@@ -14,15 +14,6 @@
   src: url("/assets/fonts/Gaegu-Bold.woff") format("woff");
 }
 
-/* ===== Aston Script (self-hosted, subset to Latin-1) ===== */
-@font-face {
-  font-family: "Aston Script";
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url("/assets/fonts/AstonScript.woff") format("woff");
-}
-
 /* ===== Poppins (self-hosted, subset to Latin-1) — OFL ===== */
 @font-face {
   font-family: "Poppins";
@@ -288,7 +279,7 @@ main { flex: 1 0 auto; padding: 40px 0 72px; }
 }
 .month-banner__month {
   display: block;
-  font-family: "Aston Script", cursive;
+  font-family: var(--font-accent);
   font-weight: 700;
   font-size: 130px;
   color: #fff;
