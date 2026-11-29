@@ -50,7 +50,7 @@ export const checkedValues = (form, name) =>
  * Keeps the submit button greyed out until the whole form is valid.
  *
  * `isValidFn` returns true when every requirement is met (fields, and anything
- * outside FormData such as uploaded images or session blocks). The button
+ * outside FormData such as the uploaded image or session blocks). The button
  * starts disabled and re-evaluates on every input and change, including on
  * fields added to the form later. Returns a `refresh()` the caller can invoke
  * after a change the form's own events don't cover (e.g. an image upload).

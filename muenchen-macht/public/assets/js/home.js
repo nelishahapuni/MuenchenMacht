@@ -639,7 +639,7 @@ function localizedEventCard(ev, clubName, lang) {
   return `
     <article class="card">
       <img class="thumb" src="${escapeHtml(ev.image)}" alt="" loading="lazy"
-           onerror="this.src='/assets/img/placeholder1.svg'">
+           onerror="this.src='/assets/img/club-fallback.svg'">
       <div class="body">
         <div class="tags">
           <span class="badge badge-accent">${escapeHtml(catLabel)}</span>
@@ -756,7 +756,7 @@ function renderArchive() {
   grid.innerHTML = list.map(item => `
     <article class="news-card">
       <img class="news-card__img" src="${escapeHtml(item.image)}" alt="" loading="lazy"
-           onerror="this.src='/assets/img/placeholder2.svg'">
+           onerror="this.src='/assets/img/club-fallback.svg'">
       <div class="news-card__body">
         <span class="news-card__date">${escapeHtml(item.date[lang])}</span>
         <h3>${escapeHtml(item.title[lang])}</h3>

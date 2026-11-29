@@ -70,8 +70,8 @@ function fillFields() {
 
   uploader = createImageUploader(el('#image-upload'), {
     onChange: () => {
-      const ok = uploader.count() >= 1;
-      setError(form, 'images', ok ? '' : 'Upload at least one image.');
+      const ok = uploader.hasImage();
+      setError(form, 'image', ok ? '' : 'Select an image to upload.');
       el('#image-upload').classList.toggle('is-invalid', !ok);
       refreshValidity();
     }
@@ -82,10 +82,10 @@ function fillFields() {
   markRequired(form, Object.keys(RULES));
   wireLiveClear(form, RULES);
 
-  // Submit stays greyed out until the fields, the sessions and at least one
-  // image are all valid.
+  // Submit stays greyed out until the fields, the sessions and the image are
+  // all valid.
   refreshValidity = liveValidity(form, () =>
-    isValid(form, RULES) && !validateSchedules(readSchedules()) && uploader.count() >= 1);
+    isValid(form, RULES) && !validateSchedules(readSchedules()) && uploader.hasImage());
 
   // The person filling this in is the obvious first contact.
   if (user) {
@@ -135,9 +135,9 @@ form?.addEventListener('submit', async (e) => {
   const schedules = readSchedules();
   const scheduleError = validateSchedules(schedules);
   setError(form, 'schedules', scheduleError);
-  const images = uploader.getImages();
-  const needsImage = images.length < 1;
-  setError(form, 'images', needsImage ? 'Upload at least one image.' : '');
+  const image = uploader.getImage();
+  const needsImage = !image;
+  setError(form, 'image', needsImage ? 'Select an image to upload.' : '');
   el('#image-upload').classList.toggle('is-invalid', needsImage);
 
   if (!ok || scheduleError || needsImage) {
@@ -158,9 +158,9 @@ form?.addEventListener('submit', async (e) => {
       vibe: checkedValues(form, 'vibe'),
       freeTrial: el('#freeTrial').checked,
       schedules,
-      // Images travel as data URLs; the server writes them to
-      // assets/img/<club-id>/image-<n>, numbered by how many were uploaded.
-      images
+      // The image travels as a data URL; the server writes it to
+      // assets/img/<club-id>/image.
+      image
     };
     const { item } = await api.createClub(payload);
     remember('club', item, await storageMode());

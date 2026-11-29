@@ -603,7 +603,7 @@ function renderList() {
         const { datePart, timePart } = formatEventDate(ev.startsAt, lang);
         const endPart = formatEventDate(ev.endsAt, lang).timePart;
         const priceLabel = ev.price === 0 ? c.free : `${ev.price} ${ev.currency || 'EUR'}`;
-        const imgSrc = safeImageUrl(ev.image) || '/assets/img/placeholder1.svg';
+        const imgSrc = safeImageUrl(ev.image) || '/assets/img/club-fallback.svg';
         const clubHref = ev.clubId ? `/club.html?id=${encodeURIComponent(ev.clubId)}` : '';
         const transitText = ev.transit
           ? `${ev.transit.line} ${ev.transit.stop} (${c.walkMin(ev.transit.walkMinutes)})`
@@ -616,7 +616,7 @@ function renderList() {
           <article class="ev-card">
             <div class="ev-card__media">
               <img class="ev-card__img" src="${e(imgSrc)}" alt="${e(ev.title)}" loading="lazy"
-                   onerror="this.src='/assets/img/placeholder1.svg'">
+                   onerror="this.src='/assets/img/club-fallback.svg'">
               <span class="ev-card__date-pill">${e(datePart)} · ${e(timePart)}${e(c.timeSuffix)}</span>
               <span class="ev-card__price-pill${ev.price === 0 ? ' ev-card__price-pill--free' : ''}">${e(priceLabel)}</span>
             </div>
@@ -684,7 +684,7 @@ function renderMapDetail() {
         const { datePart, timePart } = formatEventDate(ev.startsAt, lang);
         const endPart = formatEventDate(ev.endsAt, lang).timePart;
         const priceLabel = ev.price === 0 ? c.free : `${ev.price} ${ev.currency || 'EUR'}`;
-        const imgSrc = safeImageUrl(ev.image) || '/assets/img/placeholder1.svg';
+        const imgSrc = safeImageUrl(ev.image) || '/assets/img/club-fallback.svg';
         const clubHref = ev.clubId ? `/club.html?id=${encodeURIComponent(ev.clubId)}` : '';
         const transitText = ev.transit
           ? `${ev.transit.line} ${ev.transit.stop} (${c.walkMin(ev.transit.walkMinutes)})`
@@ -693,7 +693,7 @@ function renderMapDetail() {
         return `
           <article class="mm-map-card">
             <img class="mm-map-card__img" src="${e(imgSrc)}" alt="${e(ev.title)}" loading="lazy"
-                 onerror="this.src='/assets/img/placeholder1.svg'">
+                 onerror="this.src='/assets/img/club-fallback.svg'">
             <div class="mm-map-card__body">
               <div class="ev-card__tags">
                 <span class="ev-tag">${e(c.catLabels[ev.category] || ev.category)}</span>

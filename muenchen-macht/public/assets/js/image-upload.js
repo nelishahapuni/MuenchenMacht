@@ -1,15 +1,15 @@
-// A grid of image-upload tiles for the organizer forms.
+// The single image-upload tile used by the organizer forms.
 //
-// Each tile starts as a placeholder; clicking it opens the device file picker,
-// and the chosen image replaces the placeholder in place. There is no URL
-// option - images come from the organizer's device only. The files are held in
-// memory as data URLs until the form is submitted; api.js decides what happens
-// to them then (written to disk by the server, or kept in the browser).
-import { escapeHtml } from './utils.js';
-import { PLACEHOLDERS } from './labels.js';
+// The tile starts empty - a light coral panel with the upload symbol on it;
+// clicking it opens the device file picker, and the chosen image replaces the
+// panel in place. There is no URL option - the image comes from the
+// organizer's device only. The file is held in memory as a data URL until the
+// form is submitted; api.js decides what happens to it then (written to disk
+// by the server, or kept in the browser).
 
-const MAX_BYTES = 4 * 1024 * 1024;        // 4 MB per image - plenty for a card
+const MAX_BYTES = 4 * 1024 * 1024;        // 4 MB - plenty for a card
 const ACCEPT = 'image/*';
+const SYMBOL = '/assets/img/upload-symbol.svg';
 
 const readAsDataUrl = (file) => new Promise((resolve, reject) => {
   const fr = new FileReader();
@@ -21,57 +21,50 @@ const readAsDataUrl = (file) => new Promise((resolve, reject) => {
 /**
  * Mounts the uploader into `container`.
  *
- * @param container  the element to fill with tiles
- * @param onChange   called whenever the set of uploaded images changes
- * @param slots      how many tiles to show (default 6)
- * @returns { count, getImages } - getImages() is the dense list of data URLs,
- *          in tile order, of the tiles that hold an image.
+ * @param container  the element to fill with the tile
+ * @param onChange   called whenever the uploaded image changes
+ * @returns { hasImage, getImage } - getImage() is the data URL, or null.
  */
-export function createImageUploader(container, { onChange = () => {}, slots = 6 } = {}) {
-  if (!container) return { count: () => 0, getImages: () => [] };
+export function createImageUploader(container, { onChange = () => {} } = {}) {
+  if (!container) return { hasImage: () => false, getImage: () => null };
 
-  // One entry per tile; null until an image is chosen. Sparse by position so a
-  // tile keeps its place, but getImages() collapses the gaps.
-  const state = new Array(slots).fill(null);
+  // The one upload slot; null until an image is chosen.
+  let entry = null;
 
   container.classList.add('image-upload');
-  container.innerHTML = state.map((_, i) => tileMarkup(i)).join('');
+  render();
 
-  function tileMarkup(i) {
-    const entry = state[i];
-    const placeholder = PLACEHOLDERS[i % PLACEHOLDERS.length][0];
+  function tileMarkup() {
     if (!entry) {
       return `
-        <div class="image-tile is-empty" data-tile="${i}">
-          <img class="image-tile__bg" src="${escapeHtml(placeholder)}" alt="" aria-hidden="true">
+        <div class="image-tile is-empty" data-tile>
           <label class="image-tile__drop">
-            <input type="file" accept="${ACCEPT}" data-input="${i}" hidden>
-            <span class="image-tile__plus" aria-hidden="true">+</span>
-            <span class="image-tile__text">Upload image</span>
+            <input type="file" accept="${ACCEPT}" data-input hidden>
+            <img class="image-tile__symbol" src="${SYMBOL}" alt="" aria-hidden="true">
+            <span class="image-tile__text">Select image for upload</span>
           </label>
-          <p class="image-tile__err" data-tile-err="${i}" role="alert"></p>
+          <p class="image-tile__err" data-tile-err role="alert"></p>
         </div>`;
     }
     return `
-      <div class="image-tile is-filled" data-tile="${i}">
-        <img class="image-tile__preview" src="${entry.dataUrl}" alt="Selected image ${i + 1}">
+      <div class="image-tile is-filled" data-tile>
+        <img class="image-tile__preview" src="${entry.dataUrl}" alt="Selected image">
         <div class="image-tile__bar">
           <label class="image-tile__btn">
             Replace
-            <input type="file" accept="${ACCEPT}" data-input="${i}" hidden>
+            <input type="file" accept="${ACCEPT}" data-input hidden>
           </label>
-          <button type="button" class="image-tile__btn image-tile__btn--remove" data-remove="${i}">Remove</button>
+          <button type="button" class="image-tile__btn image-tile__btn--remove" data-remove>Remove</button>
         </div>
       </div>`;
   }
 
-  function rerenderTile(i) {
-    const node = container.querySelector(`[data-tile="${i}"]`);
-    if (node) node.outerHTML = tileMarkup(i);
+  function render() {
+    container.innerHTML = tileMarkup();
   }
 
-  async function handleFile(i, file) {
-    const errSlot = container.querySelector(`[data-tile-err="${i}"]`);
+  async function handleFile(file) {
+    const errSlot = container.querySelector('[data-tile-err]');
     const fail = (msg) => { if (errSlot) errSlot.textContent = msg; };
 
     if (!file) return;
@@ -80,34 +73,31 @@ export function createImageUploader(container, { onChange = () => {}, slots = 6 
 
     try {
       const dataUrl = await readAsDataUrl(file);
-      state[i] = { dataUrl, type: file.type, filename: file.name };
-      rerenderTile(i);
+      entry = { dataUrl, type: file.type, filename: file.name };
+      render();
       onChange();
     } catch (err) {
       fail(err.message);
     }
   }
 
-  // One set of delegated listeners for every tile, including tiles re-rendered
-  // after an upload (outerHTML replacement keeps them inside the container).
+  // Delegated listeners, so they survive the re-render after an upload.
   container.addEventListener('change', (e) => {
     const input = e.target.closest('input[type="file"]');
     if (!input) return;
-    const i = Number(input.dataset.input);
-    handleFile(i, input.files?.[0]);
+    handleFile(input.files?.[0]);
     input.value = '';     // let the same file be re-picked after a remove
   });
 
   container.addEventListener('click', (e) => {
-    const remove = e.target.closest('[data-remove]');
-    if (!remove) return;
-    state[Number(remove.dataset.remove)] = null;
-    rerenderTile(Number(remove.dataset.remove));
+    if (!e.target.closest('[data-remove]')) return;
+    entry = null;
+    render();
     onChange();
   });
 
   return {
-    count: () => state.filter(Boolean).length,
-    getImages: () => state.filter(Boolean).map(e => e.dataUrl)
+    hasImage: () => !!entry,
+    getImage: () => entry?.dataUrl || null
   };
 }

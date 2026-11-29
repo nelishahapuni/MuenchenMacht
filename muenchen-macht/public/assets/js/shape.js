@@ -28,7 +28,7 @@ export function buildEvent(form) {
     price: Math.round(Math.max(0, num(form.price)) * 100) / 100,
     currency: (cut(form.currency, 3) || 'EUR').toUpperCase(),
     seatsLeft: Math.max(0, Math.round(num(form.seatsLeft))),
-    // image / images are attached by offline-store.js from the uploaded files.
+    // image is attached by offline-store.js from the uploaded file.
     summary: cut(form.summary, 400),
     tags: list(form.tags, 8).map(t => cut(t, 30))
   };
@@ -98,7 +98,7 @@ export function buildClub(form) {
       registrationUrl: cut(form.registrationUrl, 300)
     },
     schedules: (Array.isArray(form.schedules) ? form.schedules : []).slice(0, 6).map(buildSchedule),
-    // image / images are attached by offline-store.js from the uploaded files.
+    // image is attached by offline-store.js from the uploaded file.
     websiteUrl: cut(form.websiteUrl, 300)
   };
 }

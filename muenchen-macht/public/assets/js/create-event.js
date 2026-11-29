@@ -25,13 +25,12 @@ async function fillFields() {
   el('#category').innerHTML = options(EVENT_CATEGORIES, 'Community');
   storageNote(el('#storage-note'));
 
-  // Device-upload tiles. A change here (upload or remove) re-checks the submit
-  // button and, once the organizer has interacted, surfaces the "need one
-  // image" message if they clear the last tile.
+  // The device-upload tile. A change here (upload or remove) re-checks the
+  // submit button and surfaces the "need an image" message if it is cleared.
   uploader = createImageUploader(el('#image-upload'), {
     onChange: () => {
-      const ok = uploader.count() >= 1;
-      setError(form, 'images', ok ? '' : 'Upload at least one image.');
+      const ok = uploader.hasImage();
+      setError(form, 'image', ok ? '' : 'Select an image to upload.');
       el('#image-upload').classList.toggle('is-invalid', !ok);
       refreshValidity();
     }
@@ -43,7 +42,7 @@ async function fillFields() {
   wireLiveClear(form, RULES);
 
   // Submit stays greyed out until every field is valid AND an image exists.
-  refreshValidity = liveValidity(form, () => isValid(form, RULES) && uploader.count() >= 1);
+  refreshValidity = liveValidity(form, () => isValid(form, RULES) && uploader.hasImage());
 
   // A sensible default: one week out, 18:00–20:00.
   const start = new Date();
@@ -85,9 +84,9 @@ const RULES = {
 form?.addEventListener('submit', async (e) => {
   e.preventDefault();
   const { ok, data } = validate(form, RULES);
-  const images = uploader.getImages();
-  const needsImage = images.length < 1;
-  setError(form, 'images', needsImage ? 'Upload at least one image.' : '');
+  const image = uploader.getImage();
+  const needsImage = !image;
+  setError(form, 'image', needsImage ? 'Select an image to upload.' : '');
   el('#image-upload').classList.toggle('is-invalid', needsImage);
 
   if (!ok || needsImage) {
@@ -99,9 +98,9 @@ form?.addEventListener('submit', async (e) => {
 
   const done = pending(form, 'Submitting…');
   try {
-    // Images travel as data URLs; the server writes them to
-    // assets/img/<event-id>/image-<n>, numbered by how many were uploaded.
-    const { item } = await api.createEvent({ ...data, images });
+    // The image travels as a data URL; the server writes it to
+    // assets/img/<event-id>/image.
+    const { item } = await api.createEvent({ ...data, image });
     remember('event', item, await storageMode());
     location.assign('/submitted.html');
   } catch (err) {

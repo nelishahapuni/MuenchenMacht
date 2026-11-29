@@ -226,12 +226,12 @@ function renderStories() {
 
   const [lead, ...rest] = list;
   if (featEl) {
-    const imgSrc = safeImageUrl(lead.imageUrl) || '/assets/img/placeholder2.svg';
+    const imgSrc = safeImageUrl(lead.imageUrl) || '/assets/img/club-fallback.svg';
     const clubHref = lead.clubId ? `/club.html?id=${encodeURIComponent(lead.clubId)}` : '/clubs.html';
     featEl.innerHTML = `
       <article class="news-featured">
         <img class="news-featured__img" src="${e(imgSrc)}" alt="${e(lead.title)}"
-             onerror="this.src='/assets/img/placeholder2.svg'">
+             onerror="this.src='/assets/img/club-fallback.svg'">
         <div class="news-featured__body">
           <div class="story-card__meta-row">
             <span class="story-pill">${e(c.featuredBadge)}</span>
@@ -251,12 +251,12 @@ function renderStories() {
 
   if (listEl) {
     listEl.innerHTML = rest.map(it => {
-      const imgSrc = safeImageUrl(it.imageUrl) || '/assets/img/placeholder2.svg';
+      const imgSrc = safeImageUrl(it.imageUrl) || '/assets/img/club-fallback.svg';
       const clubHref = it.clubId ? `/club.html?id=${encodeURIComponent(it.clubId)}` : '/clubs.html';
       return `
         <article class="story-card">
           <img class="story-card__img" src="${e(imgSrc)}" alt="${e(it.title)}" loading="lazy"
-               onerror="this.src='/assets/img/placeholder2.svg'">
+               onerror="this.src='/assets/img/club-fallback.svg'">
           <div class="story-card__body">
             <div class="story-card__meta-row">
               <span class="story-date">${e(formatDate(it.publishedAt, lang))}</span>
