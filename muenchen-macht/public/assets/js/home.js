@@ -12,6 +12,7 @@ const UI = {
     heroCtaPrimary: 'Angebote entdecken',
     heroCtaSecondary: 'Veranstaltungen ansehen',
     scrollCue: 'Entdecken ↓',
+    monthBannerMonth: 'Oktober',
     showAllSlots: (n) => `Alle ${n} Termine anzeigen`,
     showFewerSlots: 'Weniger anzeigen',
     sectionsNav: 'Abschnitte',
@@ -80,6 +81,7 @@ const UI = {
     heroCtaPrimary: 'Find activities',
     heroCtaSecondary: 'Browse events',
     scrollCue: 'Explore ↓',
+    monthBannerMonth: 'October',
     showAllSlots: (n) => `Show all ${n} sessions`,
     showFewerSlots: 'Show fewer',
     sectionsNav: 'Sections',
@@ -299,6 +301,7 @@ const EVENT_CAT_LABELS = {
 
 const SNAP_SECTIONS = [
   { id: 'hero',           de: 'Start',            en: 'Start' },
+  { id: 'month-update',   de: 'Monat',            en: 'Month' },
   { id: 'discover-now',   de: 'Mit',        en: 'Participate' },
   { id: 'events-now',     de: 'Veranstaltungen',  en: 'Events' },
   { id: 'good-news',      de: 'Gute Nachrichten', en: 'Good News' },

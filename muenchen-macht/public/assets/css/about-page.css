@@ -1,10 +1,10 @@
-/* ===== About / Mission page: warm lavender accent on unified cream/dark-teal shell ===== */
+/* ===== About / Mission page: shared cream/matcha shell from main.css ===== */
 .mm-about {
-  --brand: #7a5c96;
-  --brand-dark: #604678;
-  --nav-active-bg: #efe8f6;
-  --about-soft: #f2ecf7;
-  --about-border: #dfd3ea;
+  --brand: #74a12e;
+  --brand-dark: #4d6d1d;
+  --nav-active-bg: #eaeedb;
+  --about-soft: #f4f7ea;
+  --about-border: #d8e0c3;
 }
 
 .about-main {
@@ -98,7 +98,7 @@
   border: 1px solid var(--border);
   border-radius: 22px;
   overflow: hidden;
-  box-shadow: 0 14px 36px rgba(16, 59, 70, 0.06);
+  box-shadow: 0 14px 36px rgba(90, 100, 70, 0.06);
 }
 
 .ben-steps {
@@ -149,7 +149,7 @@
   font-family: var(--font);
   font-size: 12px;
   font-weight: 700;
-  background: rgba(16, 59, 70, 0.08);
+  background: rgba(90, 100, 70, 0.08);
   color: var(--text);
 }
 
@@ -227,12 +227,12 @@
 
 .ben-diff-x {
   font-weight: 700;
-  color: #c9624b;
+  color: #dd779c;
 }
 
 .ben-diff-check {
   font-weight: 700;
-  color: #247f84;
+  color: #74a12e;
 }
 
 /* Scattered channels mosaic (Slide 4) */
@@ -250,7 +250,7 @@
   font-size: 0.96rem;
   font-weight: 700;
   color: #fff;
-  box-shadow: 0 6px 16px rgba(16, 59, 70, 0.08);
+  box-shadow: 0 6px 16px rgba(90, 100, 70, 0.08);
 }
 
 .scatter-tile:nth-child(1) { background: #db8157; transform: rotate(-1.2deg); }
@@ -260,7 +260,7 @@
 .scatter-tile:nth-child(5) { background: #aec36f; color: #193018; transform: rotate(-0.6deg); }
 .scatter-tile:nth-child(6) { background: #b896c7; transform: rotate(1.1deg); }
 .scatter-tile:nth-child(7) { background: #5b823c; transform: rotate(0.7deg); }
-.scatter-tile:nth-child(8) { background: #103b46; transform: rotate(-1deg); }
+.scatter-tile:nth-child(8) { background: #2b3327; transform: rotate(-1deg); }
 
 /* Ben's Tuesday discovery preview */
 .ben-picks {
@@ -283,9 +283,9 @@
 }
 
 .ben-pick:hover {
-  border-color: #247f84;
+  border-color: #74a12e;
   transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(16, 59, 70, 0.07);
+  box-shadow: 0 8px 20px rgba(90, 100, 70, 0.07);
 }
 
 .ben-pick__tag {
@@ -315,7 +315,7 @@
 }
 
 .ben-pick__go {
-  color: #247f84;
+  color: #74a12e;
   font-weight: 700;
   font-size: 0.86rem;
   white-space: nowrap;
@@ -328,8 +328,8 @@
   gap: 16px;
   padding: 24px;
   border-radius: 18px;
-  background: linear-gradient(155deg, #f3f9f8 0%, #fbf3e6 100%);
-  border: 1px solid #d9e6e3;
+  background: linear-gradient(155deg, #f7f9f3 0%, #fbf3e6 100%);
+  border: 1px solid #e1e6d9;
   text-align: center;
 }
 
@@ -360,7 +360,7 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
-  box-shadow: 0 8px 20px rgba(16, 59, 70, 0.06);
+  box-shadow: 0 8px 20px rgba(90, 100, 70, 0.06);
 }
 
 .impact-tile h3 {
@@ -434,7 +434,7 @@
   border: 1px solid var(--border);
   border-radius: 20px;
   padding: 26px 28px;
-  box-shadow: 0 10px 28px rgba(16, 59, 70, 0.05);
+  box-shadow: 0 10px 28px rgba(90, 100, 70, 0.05);
 }
 
 .snapshot-top {
@@ -486,7 +486,7 @@
   font-family: var(--font-accent);
   font-size: 2.2rem;
   line-height: 1;
-  color: #247f84;
+  color: #74a12e;
   margin-bottom: 4px;
 }
 

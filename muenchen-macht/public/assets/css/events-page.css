@@ -1,26 +1,26 @@
-/* ===== Veranstaltungen warm coral & ochre accent (shares unified cream/header/footer shell from main.css) ===== */
+/* ===== Veranstaltungen: rose accent on the shared cream/matcha shell from main.css ===== */
 .mm-events {
-  --brand: #c9624b;
-  --brand-dark: #a64b37;
-  --nav-active-bg: #faeae4;
-  --mm-teal: #c9624b;
-  --mm-teal-dark: #a64b37;
+  --brand: #74a12e;
+  --brand-dark: #4d6d1d;
+  --nav-active-bg: #eaeedb;
+  --mm-teal: #dd779c;
+  --mm-teal-dark: #b24a72;
   --mm-ochre: #c88d2c;
-  --ev-soft: #faeae4;
-  --ev-soft-hover: #f4ddd5;
-  --ev-border-warm: #e6cbc1;
-  --ev-folder-back-top: #f2e4da;
-  --ev-folder-back-bot: #e8d6c9;
+  --ev-soft: #fae5ec;
+  --ev-soft-hover: #f3d6e0;
+  --ev-border-warm: #e5c2cf;
+  --ev-folder-back-top: #f0dce3;
+  --ev-folder-back-bot: #e6cbd5;
 }
 
 .mm-events .mm-trigger.is-active {
   border-color: var(--ev-border-warm);
-  background: #fffdfb;
+  background: #fffdf6;
 }
 
 .mm-events .mm-trigger[aria-expanded="true"] {
   border-color: var(--mm-teal);
-  box-shadow: 0 0 0 2px rgba(201, 98, 75, 0.16);
+  box-shadow: 0 0 0 2px rgba(221, 119, 156, 0.16);
 }
 
 .mm-events .mm-chip {
@@ -43,17 +43,17 @@
 
 .mm-events .mm-folder-tab {
   background: linear-gradient(180deg, var(--ev-folder-back-top) 0%, var(--ev-folder-back-bot) 100%);
-  border-color: #dccbc0;
+  border-color: #dbc1ca;
 }
 
 .mm-events .mm-folder-tab:hover {
-  background: linear-gradient(180deg, #f8eee6 0%, #efe1d7 100%);
+  background: linear-gradient(180deg, #f7e7ed 0%, #edd9e0 100%);
 }
 
 .mm-events .mm-folder-tab.is-active,
 .mm-events .mm-folder-tab[aria-selected="true"] {
-  background: #fffdf9;
-  border-color: #dccbc0;
+  background: #fffdf6;
+  border-color: #dbc1ca;
 }
 
 .mm-events .mm-folder-tab[aria-selected="true"] .mm-folder-tab__count {
@@ -62,8 +62,8 @@
 }
 
 .mm-events .mm-folder-body {
-  background: #fffdf9;
-  border-color: #dccbc0;
+  background: #fffdf6;
+  border-color: #dbc1ca;
 }
 
 /* Date inputs inside the "When?" panel */
@@ -83,7 +83,7 @@
 }
 
 .ev-date-row input[type="date"] {
-  background: #f9f6f2;
+  background: #f8f3f5;
   color: var(--mm-ink);
   border: 1px solid var(--mm-line);
   border-radius: 8px;
@@ -100,7 +100,7 @@
 
 .ev-card {
   background: #fff;
-  border: 1px solid #e5dad2;
+  border: 1px solid #e4d3d9;
   border-radius: 16px;
   overflow: hidden;
   display: flex;
@@ -109,15 +109,15 @@
 }
 
 .ev-card:hover {
-  border-color: #d9b6a8;
-  box-shadow: 0 10px 26px rgba(16, 59, 70, 0.08);
+  border-color: #d8a9ba;
+  box-shadow: 0 10px 26px rgba(90, 100, 70, 0.08);
   transform: translateY(-2px);
 }
 
 .ev-card__media {
   position: relative;
   aspect-ratio: 16 / 9;
-  background: #f1e8e1;
+  background: #f0e2e7;
   overflow: hidden;
 }
 
@@ -134,11 +134,11 @@
   top: 12px;
   padding: 5px 11px;
   border-radius: 999px;
-  background: rgba(255, 253, 249, 0.95);
+  background: rgba(255, 253, 246, 0.95);
   color: var(--mm-ink);
   font-size: 12px;
   font-weight: 700;
-  box-shadow: 0 4px 12px rgba(16, 59, 70, 0.15);
+  box-shadow: 0 4px 12px rgba(90, 100, 70, 0.15);
 }
 
 .ev-card__price-pill {
@@ -147,7 +147,7 @@
   top: 12px;
   padding: 4px 10px;
   border-radius: 999px;
-  background: rgba(201, 98, 75, 0.94);
+  background: rgba(221, 119, 156, 0.94);
   color: #fff;
   font-size: 11px;
   font-weight: 700;
@@ -155,7 +155,7 @@
 }
 
 .ev-card__price-pill--free {
-  background: rgba(36, 127, 132, 0.94);
+  background: rgba(116, 161, 46, 0.94);
 }
 
 .ev-card__body {
@@ -190,7 +190,7 @@
 }
 
 .ev-tag--region {
-  background: #edf2f0;
+  background: #f0f2ed;
   color: var(--mm-ink);
 }
 
@@ -219,7 +219,7 @@
 .ev-card__foot {
   margin-top: auto;
   padding-top: 10px;
-  border-top: 1px solid #f0e8e2;
+  border-top: 1px solid #efe3e7;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -245,7 +245,7 @@
 
 /* ===== Event map pins (coral default, ochre helpers welcome, dark teal selected) ===== */
 .mm-events .mm-pin {
-  background: #c9624b;
+  background: #dd779c;
 }
 
 .mm-events .mm-pin--helper {
@@ -253,13 +253,13 @@
 }
 
 .mm-events .mm-pin.is-selected {
-  background: #103b46;
-  box-shadow: 0 0 0 4px rgba(16, 59, 70, 0.24), 0 6px 16px rgba(16, 59, 70, 0.35);
+  background: #2b3327;
+  box-shadow: 0 0 0 4px rgba(90, 100, 70, 0.24), 0 6px 16px rgba(90, 100, 70, 0.35);
 }
 
-.mm-legend-dot--coral { background: #c9624b; }
+.mm-legend-dot--coral { background: #dd779c; }
 .mm-legend-dot--ochre { background: #c88d2c; }
-.mm-legend-dot--selected { background: #103b46; }
+.mm-legend-dot--selected { background: #2b3327; }
 
 @media (max-width: 600px) {
   .ev-grid {
