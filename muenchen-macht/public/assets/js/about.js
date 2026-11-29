@@ -329,8 +329,8 @@ function renderBenStory() {
         <p>${e(c.benStep3P2)}</p>
       </div>
       <div class="ben-happy-visual">
-        <img src="/assets/img/illus-friends.png" alt="">
-        <p>${e(c.benHappyCaption)}</p>
+        <img class="ben-happy-visual__img" src="/assets/img/illus-friends.png" alt="">
+        <p class="ben-happy-caption">${e(c.benHappyCaption)}</p>
       </div>`;
   }
 }

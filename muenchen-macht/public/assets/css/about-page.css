@@ -24,7 +24,7 @@
 
 .about-hero {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
   gap: 32px;
   margin-bottom: 40px;
@@ -57,10 +57,11 @@
 
 .about-hero__art {
   flex-shrink: 0;
+  margin-right: clamp(0px, 2vw, 24px);
 }
 
 .about-hero__art img {
-  height: 168px;
+  height: clamp(240px, 25vw, 340px);
   width: auto;
   object-fit: contain;
 }
@@ -325,25 +326,25 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
-  padding: 24px;
-  border-radius: 18px;
-  background: linear-gradient(155deg, #f7f9f3 0%, #fbf3e6 100%);
-  border: 1px solid #e1e6d9;
+  gap: 14px;
+  padding: 12px 0;
+  border: 0;
+  background: transparent;
   text-align: center;
 }
 
-.ben-happy-visual img {
-  height: 150px;
+.ben-happy-visual__img {
+  height: 170px;
   width: auto;
   object-fit: contain;
 }
 
-.ben-happy-visual p {
+.ben-happy-caption {
   margin: 0;
   font-family: var(--font-hand);
-  font-size: 1.18rem;
+  font-size: 1.2rem;
   color: var(--text);
+  max-width: 38ch;
 }
 
 /* ===== "More than just a hobby" pastel mosaic (Slide 17) ===== */
@@ -524,7 +525,7 @@
     gap: 16px;
   }
   .about-hero__art img {
-    height: 124px;
+    height: 190px;
   }
   .ben-steps {
     grid-template-columns: 1fr;
