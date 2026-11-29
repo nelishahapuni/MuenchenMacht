@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gute Nachrichten · München Macht</title>
+  <meta name="description" content="Gute Nachrichten und Rückblicke aus Münchens Vereinsleben, Chören, Jugendgruppen und Nachbarschaftsinitiativen.">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pangolin&display=swap">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="/assets/css/news-page.css">
+  <script type="module" src="/assets/js/layout.js"></script>
+  <script type="module" src="/assets/js/news.js"></script>
+</head>
+<body class="mm-news">
+  <div data-layout="header"></div>
+  <main class="news-main">
+    <div class="news-hero">
+      <div>
+        <div class="news-eyebrow" data-i18n="eyebrow">München Macht · Gute Nachrichten</div>
+        <h1 data-i18n="title">Was Menschen in deiner Stadt möglich machen</h1>
+        <p class="news-intro" data-i18n="intro">Vergiss das tägliche Drama - entdecke echte Rückblicke aus Vereinen, Chören, Jugendgruppen und Nachbarschaftsprojekten in München und Umgebung.</p>
+      </div>
+      <div class="news-hero__art" aria-hidden="true">
+        <img class="news-illus news-illus--book" src="/assets/img/illus-book.png" alt="">
+      </div>
+    </div>
+
+    <div class="news-toolbar">
+      <div class="news-tabs" id="news-tabs" role="tablist" aria-label="Archiv-Zeitraum"></div>
+
+      <div class="news-controls">
+        <label class="news-field">
+          <span data-i18n="labelSearch">Suche</span>
+          <input type="search" id="news-q" placeholder="Verein, Viertel oder Thema…">
+        </label>
+        <label class="news-field">
+          <span data-i18n="labelCategory">Bereich</span>
+          <select id="news-cat"></select>
+        </label>
+        <label class="news-field">
+          <span data-i18n="labelDate">Nach Datum (z. B. Geburtstag)</span>
+          <input type="date" id="news-date">
+        </label>
+        <button type="button" class="btn btn-ghost btn-sm news-reset" id="news-reset" data-i18n="reset">Zurücksetzen</button>
+      </div>
+    </div>
+
+    <div class="news-bar">
+      <p class="news-count" id="news-count" aria-live="polite">Rückblicke werden geladen …</p>
+      <span class="news-demo-pill" data-i18n="demoBadge">Demo-Rückblicke</span>
+    </div>
+
+    <div id="news-date-note" class="news-date-note" hidden></div>
+    <div id="news-featured"></div>
+    <div id="news-list" class="news-archive-grid"></div>
+  </main>
+  <div data-layout="footer"></div>
+</body>
+</html>

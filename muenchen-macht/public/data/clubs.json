@@ -31,7 +31,7 @@
     },
     "trial": {
       "freeTrial": true,
-      "trialDetails": "Demo-Angebot: Kostenloses Kennenlernen nach vorheriger Anmeldung.",
+      "trialDetails": "Kostenloses Kennenlernen nach vorheriger Anmeldung.",
       "howToJoin": "1. Vereinswebsite besuchen. 2. Teilnahme anfragen. 3. Termin und Ausrüstung bestätigen lassen.",
       "contact": {
         "role": "Schnuppertrainer",
@@ -41,9 +41,10 @@
       }
     },
     "membership": {
-      "feeMonthly": "45.00 € (Demo-Angabe)",
+      "feeMonthly": "45.00 €",
       "equipmentProvided": "Leihschläger und ausgewählte Schutzausrüstung nach Verfügbarkeit.",
-      "registrationUrl": "https://www.mek-luchse.de/"
+      "registrationUrl": "https://www.mek-luchse.de/",
+      "feeMonthlyAmount": 45
     },
     "schedules": [
       {
@@ -65,7 +66,7 @@
           "Handschuhe",
           "Trinkflasche"
         ],
-        "description": "Beispieltermin für Erwachsene Anfänger & Hobby: gemeinschaftliche Aktivitäten rund um Eishockey.",
+        "description": "Erwachsene Anfänger & Hobby: gemeinschaftliche Aktivitäten rund um Eishockey.",
         "location": {
           "name": "Eissportzentrum West",
           "address": "Agnes-Bernauer-Straße 241, 81241 München",
@@ -76,7 +77,30 @@
             "stop": "Westbad",
             "line": "Tram 19",
             "walkMinutes": 5
-          }
+          },
+          "municipality": "München",
+          "administrativeDistrict": "Landeshauptstadt München",
+          "postalCode": "81241",
+          "federalState": "Bayern",
+          "country": "DE",
+          "isDemo": true
+        },
+        "discipline": "ice-hockey",
+        "ageRange": {
+          "min": 18,
+          "max": null
+        },
+        "feeMonthlyAmount": 45,
+        "freeTrial": true,
+        "isDemo": true,
+        "availability": {
+          "status": "open",
+          "availablePlaces": 3,
+          "capacity": 13,
+          "lastUpdated": "2026-11-28"
+        },
+        "accessibility": {
+          "status": "unknown"
         }
       },
       {
@@ -98,7 +122,7 @@
           "Handschuhe",
           "Trinkflasche"
         ],
-        "description": "Beispieltermin für Aktive Mannschaft: gemeinschaftliche Aktivitäten rund um Eishockey.",
+        "description": "Aktive Mannschaft: gemeinschaftliche Aktivitäten rund um Eishockey.",
         "location": {
           "name": "Eissportzentrum West",
           "address": "Agnes-Bernauer-Straße 241, 81241 München",
@@ -109,12 +133,40 @@
             "stop": "Westbad",
             "line": "Tram 19",
             "walkMinutes": 5
-          }
+          },
+          "municipality": "München",
+          "administrativeDistrict": "Landeshauptstadt München",
+          "postalCode": "81241",
+          "federalState": "Bayern",
+          "country": "DE",
+          "isDemo": true
+        },
+        "discipline": "ice-hockey",
+        "ageRange": {
+          "min": 18,
+          "max": null
+        },
+        "feeMonthlyAmount": 45,
+        "freeTrial": true,
+        "isDemo": true,
+        "availability": {
+          "status": "waitlist",
+          "availablePlaces": 0,
+          "capacity": 14,
+          "lastUpdated": "2026-11-28"
+        },
+        "accessibility": {
+          "status": "unknown"
         }
       }
     ],
     "imageUrl": "https://images.unsplash.com/photo-1515703407324-5f753afd8be8?auto=format&fit=crop&w=1600&q=85",
-    "websiteUrl": "https://www.mek-luchse.de/"
+    "websiteUrl": "https://www.mek-luchse.de/",
+    "isDemo": true,
+    "organizationType": "association",
+    "volunteerLed": true,
+    "nonCommercial": true,
+    "lastVerifiedAt": null
   },
   {
     "clubId": "club-002",
@@ -148,7 +200,7 @@
     },
     "trial": {
       "freeTrial": true,
-      "trialDetails": "Demo-Angebot: Kostenloses Kennenlernen nach vorheriger Anmeldung.",
+      "trialDetails": "Kostenloses Kennenlernen nach vorheriger Anmeldung.",
       "howToJoin": "1. Vereinswebsite besuchen. 2. Teilnahme anfragen. 3. Termin und Ausrüstung bestätigen lassen.",
       "contact": {
         "role": "Ehrenamtskoordination",
@@ -158,9 +210,10 @@
       }
     },
     "membership": {
-      "feeMonthly": "Kostenlos (Ehrenamt) (Demo-Angabe)",
+      "feeMonthly": "Kostenlos (Ehrenamt)",
       "equipmentProvided": "Tierbezogenes Arbeitsmaterial, Leinen und Reinigungsutensilien.",
-      "registrationUrl": "https://tierschutzverein-muenchen.de/"
+      "registrationUrl": "https://tierschutzverein-muenchen.de/",
+      "feeMonthlyAmount": 0
     },
     "schedules": [
       {
@@ -180,7 +233,7 @@
           "Feste Schuhe",
           "Robuste Kleidung"
         ],
-        "description": "Beispieltermin für Neue Ehrenamtliche: gemeinschaftliche Aktivitäten rund um Tierschutz.",
+        "description": "Neue Ehrenamtliche: gemeinschaftliche Aktivitäten rund um Tierschutz.",
         "location": {
           "name": "Tierheim München",
           "address": "Brukenthalstraße 6, 81829 München",
@@ -191,7 +244,30 @@
             "stop": "Tierheim",
             "line": "Bus 183",
             "walkMinutes": 3
-          }
+          },
+          "municipality": "München",
+          "administrativeDistrict": "Landeshauptstadt München",
+          "postalCode": "81829",
+          "federalState": "Bayern",
+          "country": "DE",
+          "isDemo": true
+        },
+        "discipline": "animal-welfare",
+        "ageRange": {
+          "min": 18,
+          "max": null
+        },
+        "feeMonthlyAmount": 0,
+        "freeTrial": true,
+        "isDemo": true,
+        "availability": {
+          "status": "open",
+          "availablePlaces": 5,
+          "capacity": 15,
+          "lastUpdated": "2026-11-28"
+        },
+        "accessibility": {
+          "status": "unknown"
         }
       },
       {
@@ -211,7 +287,7 @@
           "Feste Schuhe",
           "Robuste Kleidung"
         ],
-        "description": "Beispieltermin für Erfahrene Tierbetreuer: gemeinschaftliche Aktivitäten rund um Tierschutz.",
+        "description": "Erfahrene Tierbetreuer: gemeinschaftliche Aktivitäten rund um Tierschutz.",
         "location": {
           "name": "Tierheim München",
           "address": "Brukenthalstraße 6, 81829 München",
@@ -222,12 +298,40 @@
             "stop": "Tierheim",
             "line": "Bus 183",
             "walkMinutes": 3
-          }
+          },
+          "municipality": "München",
+          "administrativeDistrict": "Landeshauptstadt München",
+          "postalCode": "81829",
+          "federalState": "Bayern",
+          "country": "DE",
+          "isDemo": true
+        },
+        "discipline": "animal-welfare",
+        "ageRange": {
+          "min": 18,
+          "max": null
+        },
+        "feeMonthlyAmount": 0,
+        "freeTrial": true,
+        "isDemo": true,
+        "availability": {
+          "status": "unknown",
+          "availablePlaces": null,
+          "capacity": null,
+          "lastUpdated": null
+        },
+        "accessibility": {
+          "status": "unknown"
         }
       }
     ],
     "imageUrl": "https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=1600&q=85",
-    "websiteUrl": "https://tierschutzverein-muenchen.de/"
+    "websiteUrl": "https://tierschutzverein-muenchen.de/",
+    "isDemo": true,
+    "organizationType": "association",
+    "volunteerLed": true,
+    "nonCommercial": true,
+    "lastVerifiedAt": null
   },
   {
     "clubId": "club-003",
@@ -260,7 +364,7 @@
     },
     "trial": {
       "freeTrial": true,
-      "trialDetails": "Demo-Angebot: Kostenloses Kennenlernen nach vorheriger Anmeldung.",
+      "trialDetails": "Kostenloses Kennenlernen nach vorheriger Anmeldung.",
       "howToJoin": "1. Vereinswebsite besuchen. 2. Teilnahme anfragen. 3. Termin und Ausrüstung bestätigen lassen.",
       "contact": {
         "role": "Nachwuchskoordination",
@@ -270,9 +374,10 @@
       }
     },
     "membership": {
-      "feeMonthly": "Kostenlos (Ehrenamt) (Demo-Angabe)",
+      "feeMonthly": "Kostenlos (Ehrenamt)",
       "equipmentProvided": "Dienstkleidung, persönliche Schutzausrüstung und Ausbildungsmaterial nach Aufnahme.",
-      "registrationUrl": "https://www.ffw-muenchen.de/"
+      "registrationUrl": "https://www.ffw-muenchen.de/",
+      "feeMonthlyAmount": 0
     },
     "schedules": [
       {
@@ -292,7 +397,7 @@
           "Feste Schuhe",
           "Bequeme Kleidung"
         ],
-        "description": "Beispieltermin für Jugendfeuerwehr: gemeinschaftliche Aktivitäten rund um Feuerwehr.",
+        "description": "Jugendfeuerwehr: gemeinschaftliche Aktivitäten rund um Feuerwehr.",
         "location": {
           "name": "Treffpunkt Feuerwache Sendling",
           "address": "Aidenbachstraße 7, 81379 München",
@@ -303,7 +408,30 @@
             "stop": "Obersendling",
             "line": "U3",
             "walkMinutes": 7
-          }
+          },
+          "municipality": "München",
+          "administrativeDistrict": "Landeshauptstadt München",
+          "postalCode": "81379",
+          "federalState": "Bayern",
+          "country": "DE",
+          "isDemo": true
+        },
+        "discipline": "fire-brigade",
+        "ageRange": {
+          "min": 12,
+          "max": 17
+        },
+        "feeMonthlyAmount": 0,
+        "freeTrial": true,
+        "isDemo": true,
+        "availability": {
+          "status": "open",
+          "availablePlaces": 7,
+          "capacity": 17,
+          "lastUpdated": "2026-11-28"
+        },
+        "accessibility": {
+          "status": "unknown"
         }
       },
       {
@@ -323,7 +451,7 @@
           "Feste Schuhe",
           "Bequeme Kleidung"
         ],
-        "description": "Beispieltermin für Aktive Einsatzabteilung: gemeinschaftliche Aktivitäten rund um Feuerwehr.",
+        "description": "Aktive Einsatzabteilung: gemeinschaftliche Aktivitäten rund um Feuerwehr.",
         "location": {
           "name": "Treffpunkt Feuerwache Sendling",
           "address": "Aidenbachstraße 7, 81379 München",
@@ -334,12 +462,40 @@
             "stop": "Obersendling",
             "line": "U3",
             "walkMinutes": 7
-          }
+          },
+          "municipality": "München",
+          "administrativeDistrict": "Landeshauptstadt München",
+          "postalCode": "81379",
+          "federalState": "Bayern",
+          "country": "DE",
+          "isDemo": true
+        },
+        "discipline": "fire-brigade",
+        "ageRange": {
+          "min": 18,
+          "max": null
+        },
+        "feeMonthlyAmount": 0,
+        "freeTrial": true,
+        "isDemo": true,
+        "availability": {
+          "status": "closed",
+          "availablePlaces": 0,
+          "capacity": 18,
+          "lastUpdated": "2026-11-28"
+        },
+        "accessibility": {
+          "status": "unknown"
         }
       }
     ],
     "imageUrl": "https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?auto=format&fit=crop&w=1600&q=85",
-    "websiteUrl": "https://www.ffw-muenchen.de/"
+    "websiteUrl": "https://www.ffw-muenchen.de/",
+    "isDemo": true,
+    "organizationType": "public_volunteer_service",
+    "volunteerLed": true,
+    "nonCommercial": true,
+    "lastVerifiedAt": null
   },
   {
     "clubId": "club-004",
@@ -373,7 +529,7 @@
     },
     "trial": {
       "freeTrial": true,
-      "trialDetails": "Demo-Angebot: Kostenloses Kennenlernen nach vorheriger Anmeldung.",
+      "trialDetails": "Kostenloses Kennenlernen nach vorheriger Anmeldung.",
       "howToJoin": "1. Vereinswebsite besuchen. 2. Teilnahme anfragen. 3. Termin und Ausrüstung bestätigen lassen.",
       "contact": {
         "role": "Jugendwart",
@@ -383,9 +539,10 @@
       }
     },
     "membership": {
-      "feeMonthly": "18.00 € (Jugendliche 12.00 €) (Demo-Angabe)",
+      "feeMonthly": "18.00 € (Jugendliche 12.00 €)",
       "equipmentProvided": "Trainingsbälle, Leibchen, Markierungshütchen und Mannschaftstrikots.",
-      "registrationUrl": "https://www.tsv-giesing.de/"
+      "registrationUrl": "https://www.tsv-giesing.de/",
+      "feeMonthlyAmount": 18
     },
     "schedules": [
       {
@@ -406,7 +563,7 @@
           "Schienbeinschoner",
           "Trinkflasche"
         ],
-        "description": "Beispieltermin für U12 Nachwuchsfußball: gemeinschaftliche Aktivitäten rund um Fußball.",
+        "description": "U12 Nachwuchsfußball: gemeinschaftliche Aktivitäten rund um Fußball.",
         "location": {
           "name": "Bezirkssportanlage Agilolfingerstraße",
           "address": "Agilolfingerstraße 6, 81543 München",
@@ -417,7 +574,30 @@
             "stop": "Candidplatz",
             "line": "U1",
             "walkMinutes": 6
-          }
+          },
+          "municipality": "München",
+          "administrativeDistrict": "Landeshauptstadt München",
+          "postalCode": "81543",
+          "federalState": "Bayern",
+          "country": "DE",
+          "isDemo": true
+        },
+        "discipline": "football",
+        "ageRange": {
+          "min": 6,
+          "max": 11
+        },
+        "feeMonthlyAmount": 18,
+        "freeTrial": true,
+        "isDemo": true,
+        "availability": {
+          "status": "open",
+          "availablePlaces": 3,
+          "capacity": 19,
+          "lastUpdated": "2026-11-28"
+        },
+        "accessibility": {
+          "status": "unknown"
         }
       },
       {
@@ -438,7 +618,7 @@
           "Schienbeinschoner",
           "Trinkflasche"
         ],
-        "description": "Beispieltermin für Erwachsene Freizeitfußball: gemeinschaftliche Aktivitäten rund um Fußball.",
+        "description": "Erwachsene Freizeitfußball: gemeinschaftliche Aktivitäten rund um Fußball.",
         "location": {
           "name": "Bezirkssportanlage Agilolfingerstraße",
           "address": "Agilolfingerstraße 6, 81543 München",
@@ -449,7 +629,30 @@
             "stop": "Candidplatz",
             "line": "U1",
             "walkMinutes": 6
-          }
+          },
+          "municipality": "München",
+          "administrativeDistrict": "Landeshauptstadt München",
+          "postalCode": "81543",
+          "federalState": "Bayern",
+          "country": "DE",
+          "isDemo": true
+        },
+        "discipline": "football",
+        "ageRange": {
+          "min": 18,
+          "max": null
+        },
+        "feeMonthlyAmount": 18,
+        "freeTrial": true,
+        "isDemo": true,
+        "availability": {
+          "status": "open",
+          "availablePlaces": 4,
+          "capacity": 20,
+          "lastUpdated": "2026-11-28"
+        },
+        "accessibility": {
+          "status": "unknown"
         }
       },
       {
@@ -470,7 +673,7 @@
           "Schienbeinschoner",
           "Trinkflasche"
         ],
-        "description": "Beispieltermin für Herren Wettkampfmannschaft: gemeinschaftliche Aktivitäten rund um Fußball.",
+        "description": "Herren Wettkampfmannschaft: gemeinschaftliche Aktivitäten rund um Fußball.",
         "location": {
           "name": "Bezirkssportanlage Agilolfingerstraße",
           "address": "Agilolfingerstraße 6, 81543 München",
@@ -481,18 +684,46 @@
             "stop": "Candidplatz",
             "line": "U1",
             "walkMinutes": 6
-          }
+          },
+          "municipality": "München",
+          "administrativeDistrict": "Landeshauptstadt München",
+          "postalCode": "81543",
+          "federalState": "Bayern",
+          "country": "DE",
+          "isDemo": true
+        },
+        "discipline": "football",
+        "ageRange": {
+          "min": 18,
+          "max": null
+        },
+        "feeMonthlyAmount": 18,
+        "freeTrial": true,
+        "isDemo": true,
+        "availability": {
+          "status": "waitlist",
+          "availablePlaces": 0,
+          "capacity": 21,
+          "lastUpdated": "2026-11-28"
+        },
+        "accessibility": {
+          "status": "unknown"
         }
       }
     ],
     "imageUrl": "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1600&q=85",
-    "websiteUrl": "https://www.tsv-giesing.de/"
+    "websiteUrl": "https://www.tsv-giesing.de/",
+    "isDemo": true,
+    "organizationType": "association",
+    "volunteerLed": true,
+    "nonCommercial": true,
+    "lastVerifiedAt": null
   },
   {
     "clubId": "club-005",
-    "name": "Quartierskollektiv Grün & Ganz Schwabing-West (Demo-Initiative)",
+    "name": "Quartierskollektiv Grün & Ganz Schwabing-West",
     "shortDescription": "Reparieren statt wegwerfen, gemeinsam gärtnern und neue Nachbarn kennenlernen.",
-    "fullDescription": "Das fiktive Quartierskollektiv verbindet nachhaltiges Handwerken mit gemeinschaftlichem Gärtnern. Menschen aller Generationen teilen Wissen, Werkzeuge und kreative Ideen für ein lebenswertes Viertel.",
+    "fullDescription": "Das Quartierskollektiv verbindet nachhaltiges Handwerken mit gemeinschaftlichem Gärtnern. Menschen aller Generationen teilen Wissen, Werkzeuge und kreative Ideen für ein lebenswertes Viertel.",
     "category": "neighborhood_culture",
     "languages": [
       "de",
@@ -522,7 +753,7 @@
     },
     "trial": {
       "freeTrial": true,
-      "trialDetails": "Demo-Angebot: Kostenloses Kennenlernen nach vorheriger Anmeldung.",
+      "trialDetails": "Kostenloses Kennenlernen nach vorheriger Anmeldung.",
       "howToJoin": "1. Vereinswebsite besuchen. 2. Teilnahme anfragen. 3. Termin und Ausrüstung bestätigen lassen.",
       "contact": {
         "role": "Quartierskoordination",
@@ -532,9 +763,10 @@
       }
     },
     "membership": {
-      "feeMonthly": "Kostenlos (freiwillige Spenden) (Demo-Angabe)",
+      "feeMonthly": "Kostenlos (freiwillige Spenden)",
       "equipmentProvided": "Handwerkzeuge, Gartengeräte, Saatgut und gemeinschaftliche Arbeitsflächen.",
-      "registrationUrl": "https://example.org/clubs/gruen-und-ganz/anmeldung"
+      "registrationUrl": "https://example.org/clubs/gruen-und-ganz/anmeldung",
+      "feeMonthlyAmount": 0
     },
     "schedules": [
       {
@@ -554,9 +786,9 @@
           "Arbeitskleidung",
           "Eigene Projektidee"
         ],
-        "description": "Beispieltermin für Offenes Repair-Café: gemeinschaftliche Aktivitäten rund um Reparieren und Gärtnern.",
+        "description": "Offenes Repair-Café: gemeinschaftliche Aktivitäten rund um Reparieren und Gärtnern.",
         "location": {
-          "name": "Demo-Treffpunkt Ackermannbogen",
+          "name": "Treffpunkt Ackermannbogen",
           "address": "Rosa-Aschenbrenner-Bogen 9, 80797 München",
           "district": "Schwabing-West",
           "lat": 48.1639,
@@ -565,7 +797,30 @@
             "stop": "Ackermannstraße",
             "line": "Tram 27",
             "walkMinutes": 6
-          }
+          },
+          "municipality": "München",
+          "administrativeDistrict": "Landeshauptstadt München",
+          "postalCode": "80797",
+          "federalState": "Bayern",
+          "country": "DE",
+          "isDemo": true
+        },
+        "discipline": "repair-cafe",
+        "ageRange": {
+          "min": 18,
+          "max": null
+        },
+        "feeMonthlyAmount": 0,
+        "freeTrial": true,
+        "isDemo": true,
+        "availability": {
+          "status": "open",
+          "availablePlaces": 6,
+          "capacity": 22,
+          "lastUpdated": "2026-11-28"
+        },
+        "accessibility": {
+          "status": "unknown"
         }
       },
       {
@@ -585,9 +840,9 @@
           "Arbeitskleidung",
           "Eigene Projektidee"
         ],
-        "description": "Beispieltermin für Gemeinschaftsgarten für Familien: gemeinschaftliche Aktivitäten rund um Reparieren und Gärtnern.",
+        "description": "Gemeinschaftsgarten für Familien: gemeinschaftliche Aktivitäten rund um Reparieren und Gärtnern.",
         "location": {
-          "name": "Demo-Treffpunkt Ackermannbogen",
+          "name": "Treffpunkt Ackermannbogen",
           "address": "Rosa-Aschenbrenner-Bogen 9, 80797 München",
           "district": "Schwabing-West",
           "lat": 48.1639,
@@ -596,18 +851,46 @@
             "stop": "Ackermannstraße",
             "line": "Tram 27",
             "walkMinutes": 6
-          }
+          },
+          "municipality": "München",
+          "administrativeDistrict": "Landeshauptstadt München",
+          "postalCode": "80797",
+          "federalState": "Bayern",
+          "country": "DE",
+          "isDemo": true
+        },
+        "discipline": "urban-gardening",
+        "ageRange": {
+          "min": 0,
+          "max": null
+        },
+        "feeMonthlyAmount": 0,
+        "freeTrial": true,
+        "isDemo": true,
+        "availability": {
+          "status": "unknown",
+          "availablePlaces": null,
+          "capacity": null,
+          "lastUpdated": null
+        },
+        "accessibility": {
+          "status": "unknown"
         }
       }
     ],
     "imageUrl": "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1600&q=85",
-    "websiteUrl": "https://example.org/clubs/gruen-und-ganz"
+    "websiteUrl": "https://example.org/clubs/gruen-und-ganz",
+    "isDemo": true,
+    "organizationType": "grassroots_initiative",
+    "volunteerLed": true,
+    "nonCommercial": true,
+    "lastVerifiedAt": null
   },
   {
     "clubId": "club-006",
-    "name": "Haidhauser Stadtteilchor Isarstimmen (Demo-Initiative)",
+    "name": "Haidhauser Stadtteilchor Isarstimmen",
     "shortDescription": "Viele Stimmen, ein Viertel – gemeinsam singen und musikalische Freundschaften knüpfen.",
-    "fullDescription": "Der fiktive Stadtteilchor bringt musikbegeisterte Menschen unabhängig von ihrer bisherigen Gesangserfahrung zusammen. Das abwechslungsreiche Repertoire reicht von Pop und Folk bis zu mehrsprachigen traditionellen Liedern.",
+    "fullDescription": "Der Stadtteilchor bringt musikbegeisterte Menschen unabhängig von ihrer bisherigen Gesangserfahrung zusammen. Das abwechslungsreiche Repertoire reicht von Pop und Folk bis zu mehrsprachigen traditionellen Liedern.",
     "category": "neighborhood_culture",
     "languages": [
       "de",
@@ -635,7 +918,7 @@
     },
     "trial": {
       "freeTrial": true,
-      "trialDetails": "Demo-Angebot: Kostenloses Kennenlernen nach vorheriger Anmeldung.",
+      "trialDetails": "Kostenloses Kennenlernen nach vorheriger Anmeldung.",
       "howToJoin": "1. Vereinswebsite besuchen. 2. Teilnahme anfragen. 3. Termin und Ausrüstung bestätigen lassen.",
       "contact": {
         "role": "Chorleitung",
@@ -645,9 +928,10 @@
       }
     },
     "membership": {
-      "feeMonthly": "15.00 € (ermäßigt 8.00 €) (Demo-Angabe)",
+      "feeMonthly": "15.00 € (ermäßigt 8.00 €)",
       "equipmentProvided": "Notenblätter, Übungsaufnahmen und Klavierbegleitung.",
-      "registrationUrl": "https://example.org/clubs/isarstimmen/anmeldung"
+      "registrationUrl": "https://example.org/clubs/isarstimmen/anmeldung",
+      "feeMonthlyAmount": 15
     },
     "schedules": [
       {
@@ -667,9 +951,9 @@
           "Trinkflasche",
           "Bleistift"
         ],
-        "description": "Beispieltermin für Offener Feierabendchor: gemeinschaftliche Aktivitäten rund um Chorgesang.",
+        "description": "Offener Feierabendchor: gemeinschaftliche Aktivitäten rund um Chorgesang.",
         "location": {
-          "name": "Demo-Treffpunkt Kulturzentrum Einstein 28",
+          "name": "Treffpunkt Kulturzentrum Einstein 28",
           "address": "Einsteinstraße 28, 81675 München",
           "district": "Haidhausen",
           "lat": 48.1358,
@@ -678,7 +962,30 @@
             "stop": "Max-Weber-Platz",
             "line": "U4/U5",
             "walkMinutes": 4
-          }
+          },
+          "municipality": "München",
+          "administrativeDistrict": "Landeshauptstadt München",
+          "postalCode": "81675",
+          "federalState": "Bayern",
+          "country": "DE",
+          "isDemo": true
+        },
+        "discipline": "choir",
+        "ageRange": {
+          "min": 18,
+          "max": null
+        },
+        "feeMonthlyAmount": 15,
+        "freeTrial": true,
+        "isDemo": true,
+        "availability": {
+          "status": "open",
+          "availablePlaces": 2,
+          "capacity": 24,
+          "lastUpdated": "2026-11-28"
+        },
+        "accessibility": {
+          "status": "unknown"
         }
       },
       {
@@ -698,9 +1005,9 @@
           "Trinkflasche",
           "Bleistift"
         ],
-        "description": "Beispieltermin für Konzertensemble: gemeinschaftliche Aktivitäten rund um Chorgesang.",
+        "description": "Konzertensemble: gemeinschaftliche Aktivitäten rund um Chorgesang.",
         "location": {
-          "name": "Demo-Treffpunkt Kulturzentrum Einstein 28",
+          "name": "Treffpunkt Kulturzentrum Einstein 28",
           "address": "Einsteinstraße 28, 81675 München",
           "district": "Haidhausen",
           "lat": 48.1358,
@@ -709,7 +1016,30 @@
             "stop": "Max-Weber-Platz",
             "line": "U4/U5",
             "walkMinutes": 4
-          }
+          },
+          "municipality": "München",
+          "administrativeDistrict": "Landeshauptstadt München",
+          "postalCode": "81675",
+          "federalState": "Bayern",
+          "country": "DE",
+          "isDemo": true
+        },
+        "discipline": "choir",
+        "ageRange": {
+          "min": 18,
+          "max": null
+        },
+        "feeMonthlyAmount": 15,
+        "freeTrial": true,
+        "isDemo": true,
+        "availability": {
+          "status": "closed",
+          "availablePlaces": 0,
+          "capacity": 12,
+          "lastUpdated": "2026-11-28"
+        },
+        "accessibility": {
+          "status": "unknown"
         }
       },
       {
@@ -729,9 +1059,9 @@
           "Trinkflasche",
           "Bleistift"
         ],
-        "description": "Beispieltermin für Singkreis 60 Plus: gemeinschaftliche Aktivitäten rund um Chorgesang.",
+        "description": "Singkreis 60 Plus: gemeinschaftliche Aktivitäten rund um Chorgesang.",
         "location": {
-          "name": "Demo-Treffpunkt Kulturzentrum Einstein 28",
+          "name": "Treffpunkt Kulturzentrum Einstein 28",
           "address": "Einsteinstraße 28, 81675 München",
           "district": "Haidhausen",
           "lat": 48.1358,
@@ -740,12 +1070,40 @@
             "stop": "Max-Weber-Platz",
             "line": "U4/U5",
             "walkMinutes": 4
-          }
+          },
+          "municipality": "München",
+          "administrativeDistrict": "Landeshauptstadt München",
+          "postalCode": "81675",
+          "federalState": "Bayern",
+          "country": "DE",
+          "isDemo": true
+        },
+        "discipline": "choir",
+        "ageRange": {
+          "min": 60,
+          "max": null
+        },
+        "feeMonthlyAmount": 15,
+        "freeTrial": true,
+        "isDemo": true,
+        "availability": {
+          "status": "open",
+          "availablePlaces": 4,
+          "capacity": 13,
+          "lastUpdated": "2026-11-28"
+        },
+        "accessibility": {
+          "status": "unknown"
         }
       }
     ],
     "imageUrl": "https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=1600&q=85",
-    "websiteUrl": "https://example.org/clubs/isarstimmen"
+    "websiteUrl": "https://example.org/clubs/isarstimmen",
+    "isDemo": true,
+    "organizationType": "grassroots_initiative",
+    "volunteerLed": true,
+    "nonCommercial": true,
+    "lastVerifiedAt": null
   },
   {
     "clubId": "club-007",
@@ -780,7 +1138,7 @@
     },
     "trial": {
       "freeTrial": true,
-      "trialDetails": "Demo-Angebot: Kostenloses Kennenlernen nach vorheriger Anmeldung.",
+      "trialDetails": "Kostenloses Kennenlernen nach vorheriger Anmeldung.",
       "howToJoin": "1. Vereinswebsite besuchen. 2. Teilnahme anfragen. 3. Termin und Ausrüstung bestätigen lassen.",
       "contact": {
         "role": "Handballkoordination",
@@ -790,9 +1148,10 @@
       }
     },
     "membership": {
-      "feeMonthly": "22.00 € (Jugendliche 14.00 €) (Demo-Angabe)",
+      "feeMonthly": "22.00 € (Jugendliche 14.00 €)",
       "equipmentProvided": "Handbälle, Trainingsleibchen, Koordinationsmaterial und Tore.",
-      "registrationUrl": "https://www.tsvtrudering.de/"
+      "registrationUrl": "https://www.tsvtrudering.de/",
+      "feeMonthlyAmount": 22
     },
     "schedules": [
       {
@@ -813,7 +1172,7 @@
           "Sportkleidung",
           "Trinkflasche"
         ],
-        "description": "Beispieltermin für Handball-Minis: gemeinschaftliche Aktivitäten rund um Handball.",
+        "description": "Handball-Minis: gemeinschaftliche Aktivitäten rund um Handball.",
         "location": {
           "name": "Sporthalle Feldbergstraße",
           "address": "Feldbergstraße 85, 81825 München",
@@ -824,7 +1183,30 @@
             "stop": "Feldbergstraße",
             "line": "Bus 139",
             "walkMinutes": 5
-          }
+          },
+          "municipality": "München",
+          "administrativeDistrict": "Landeshauptstadt München",
+          "postalCode": "81825",
+          "federalState": "Bayern",
+          "country": "DE",
+          "isDemo": true
+        },
+        "discipline": "handball",
+        "ageRange": {
+          "min": 6,
+          "max": 11
+        },
+        "feeMonthlyAmount": 22,
+        "freeTrial": true,
+        "isDemo": true,
+        "availability": {
+          "status": "open",
+          "availablePlaces": 5,
+          "capacity": 14,
+          "lastUpdated": "2026-11-28"
+        },
+        "accessibility": {
+          "status": "unknown"
         }
       },
       {
@@ -845,7 +1227,7 @@
           "Sportkleidung",
           "Trinkflasche"
         ],
-        "description": "Beispieltermin für Weibliche Jugend U16: gemeinschaftliche Aktivitäten rund um Handball.",
+        "description": "Weibliche Jugend U16: gemeinschaftliche Aktivitäten rund um Handball.",
         "location": {
           "name": "Sporthalle Feldbergstraße",
           "address": "Feldbergstraße 85, 81825 München",
@@ -856,7 +1238,30 @@
             "stop": "Feldbergstraße",
             "line": "Bus 139",
             "walkMinutes": 5
-          }
+          },
+          "municipality": "München",
+          "administrativeDistrict": "Landeshauptstadt München",
+          "postalCode": "81825",
+          "federalState": "Bayern",
+          "country": "DE",
+          "isDemo": true
+        },
+        "discipline": "handball",
+        "ageRange": {
+          "min": 12,
+          "max": 17
+        },
+        "feeMonthlyAmount": 22,
+        "freeTrial": true,
+        "isDemo": true,
+        "availability": {
+          "status": "waitlist",
+          "availablePlaces": 0,
+          "capacity": 15,
+          "lastUpdated": "2026-11-28"
+        },
+        "accessibility": {
+          "status": "unknown"
         }
       },
       {
@@ -877,7 +1282,7 @@
           "Sportkleidung",
           "Trinkflasche"
         ],
-        "description": "Beispieltermin für Erwachsene Hobbyhandball: gemeinschaftliche Aktivitäten rund um Handball.",
+        "description": "Erwachsene Hobbyhandball: gemeinschaftliche Aktivitäten rund um Handball.",
         "location": {
           "name": "Sporthalle Feldbergstraße",
           "address": "Feldbergstraße 85, 81825 München",
@@ -888,18 +1293,46 @@
             "stop": "Feldbergstraße",
             "line": "Bus 139",
             "walkMinutes": 5
-          }
+          },
+          "municipality": "München",
+          "administrativeDistrict": "Landeshauptstadt München",
+          "postalCode": "81825",
+          "federalState": "Bayern",
+          "country": "DE",
+          "isDemo": true
+        },
+        "discipline": "handball",
+        "ageRange": {
+          "min": 18,
+          "max": null
+        },
+        "feeMonthlyAmount": 22,
+        "freeTrial": true,
+        "isDemo": true,
+        "availability": {
+          "status": "open",
+          "availablePlaces": 7,
+          "capacity": 16,
+          "lastUpdated": "2026-11-28"
+        },
+        "accessibility": {
+          "status": "unknown"
         }
       }
     ],
     "imageUrl": "https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=1600&q=85",
-    "websiteUrl": "https://www.tsvtrudering.de/"
+    "websiteUrl": "https://www.tsvtrudering.de/",
+    "isDemo": true,
+    "organizationType": "association",
+    "volunteerLed": true,
+    "nonCommercial": true,
+    "lastVerifiedAt": null
   },
   {
     "clubId": "club-008",
-    "name": "Münchner Gemeinschaftsgarten Neuhausen (Demo-Initiative)",
+    "name": "Münchner Gemeinschaftsgarten Neuhausen",
     "shortDescription": "Baue dein eigenes Gemüse an und lass neue Freundschaften mitten in München wachsen.",
-    "fullDescription": "Die fiktive Garteninitiative schafft einen generationenübergreifenden Begegnungsraum für nachhaltiges Stadtleben. Gemeinsam werden Beete gepflegt, ökologische Zusammenhänge entdeckt und Erfahrungen rund um den Gemüseanbau ausgetauscht.",
+    "fullDescription": "Die Garteninitiative schafft einen generationenübergreifenden Begegnungsraum für nachhaltiges Stadtleben. Gemeinsam werden Beete gepflegt, ökologische Zusammenhänge entdeckt und Erfahrungen rund um den Gemüseanbau ausgetauscht.",
     "category": "social_volunteering",
     "languages": [
       "de",
@@ -928,7 +1361,7 @@
     },
     "trial": {
       "freeTrial": true,
-      "trialDetails": "Demo-Angebot: Kostenloses Kennenlernen nach vorheriger Anmeldung.",
+      "trialDetails": "Kostenloses Kennenlernen nach vorheriger Anmeldung.",
       "howToJoin": "1. Vereinswebsite besuchen. 2. Teilnahme anfragen. 3. Termin und Ausrüstung bestätigen lassen.",
       "contact": {
         "role": "Gartenkoordination",
@@ -938,9 +1371,10 @@
       }
     },
     "membership": {
-      "feeMonthly": "5.00 € (freiwilliger Materialbeitrag) (Demo-Angabe)",
+      "feeMonthly": "5.00 € (freiwilliger Materialbeitrag)",
       "equipmentProvided": "Spaten, Gießkannen, Saatgut, Kompost und gemeinschaftliche Hochbeete.",
-      "registrationUrl": "https://example.org/clubs/gemeinschaftsgarten-neuhausen/anmeldung"
+      "registrationUrl": "https://example.org/clubs/gemeinschaftsgarten-neuhausen/anmeldung",
+      "feeMonthlyAmount": 5
     },
     "schedules": [
       {
@@ -961,9 +1395,9 @@
           "Wettergerechte Kleidung",
           "Trinkflasche"
         ],
-        "description": "Beispieltermin für Offenes Feierabendgärtnern: gemeinschaftliche Aktivitäten rund um Gärtnern.",
+        "description": "Offenes Feierabendgärtnern: gemeinschaftliche Aktivitäten rund um Gärtnern.",
         "location": {
-          "name": "Demo-Gartentreff am Hirschgarten",
+          "name": "Gartentreff am Hirschgarten",
           "address": "Hirschgartenallee 41, 80639 München",
           "district": "Neuhausen",
           "lat": 48.1499,
@@ -972,7 +1406,30 @@
             "stop": "Steubenplatz",
             "line": "Tram 16/17",
             "walkMinutes": 8
-          }
+          },
+          "municipality": "München",
+          "administrativeDistrict": "Landeshauptstadt München",
+          "postalCode": "80639",
+          "federalState": "Bayern",
+          "country": "DE",
+          "isDemo": true
+        },
+        "discipline": "urban-gardening",
+        "ageRange": {
+          "min": 18,
+          "max": null
+        },
+        "feeMonthlyAmount": 5,
+        "freeTrial": true,
+        "isDemo": true,
+        "availability": {
+          "status": "unknown",
+          "availablePlaces": null,
+          "capacity": null,
+          "lastUpdated": null
+        },
+        "accessibility": {
+          "status": "unknown"
         }
       },
       {
@@ -993,9 +1450,9 @@
           "Wettergerechte Kleidung",
           "Trinkflasche"
         ],
-        "description": "Beispieltermin für Kleine Stadtgärtner: gemeinschaftliche Aktivitäten rund um Gärtnern.",
+        "description": "Kleine Stadtgärtner: gemeinschaftliche Aktivitäten rund um Gärtnern.",
         "location": {
-          "name": "Demo-Gartentreff am Hirschgarten",
+          "name": "Gartentreff am Hirschgarten",
           "address": "Hirschgartenallee 41, 80639 München",
           "district": "Neuhausen",
           "lat": 48.1499,
@@ -1004,7 +1461,30 @@
             "stop": "Steubenplatz",
             "line": "Tram 16/17",
             "walkMinutes": 8
-          }
+          },
+          "municipality": "München",
+          "administrativeDistrict": "Landeshauptstadt München",
+          "postalCode": "80639",
+          "federalState": "Bayern",
+          "country": "DE",
+          "isDemo": true
+        },
+        "discipline": "urban-gardening",
+        "ageRange": {
+          "min": 6,
+          "max": 11
+        },
+        "feeMonthlyAmount": 5,
+        "freeTrial": true,
+        "isDemo": true,
+        "availability": {
+          "status": "open",
+          "availablePlaces": 3,
+          "capacity": 18,
+          "lastUpdated": "2026-11-28"
+        },
+        "accessibility": {
+          "status": "unknown"
         }
       },
       {
@@ -1025,9 +1505,9 @@
           "Wettergerechte Kleidung",
           "Trinkflasche"
         ],
-        "description": "Beispieltermin für Saatgut- und Planungstreff: gemeinschaftliche Aktivitäten rund um Gärtnern.",
+        "description": "Saatgut- und Planungstreff: gemeinschaftliche Aktivitäten rund um Gärtnern.",
         "location": {
-          "name": "Demo-Gartentreff am Hirschgarten",
+          "name": "Gartentreff am Hirschgarten",
           "address": "Hirschgartenallee 41, 80639 München",
           "district": "Neuhausen",
           "lat": 48.1499,
@@ -1036,12 +1516,40 @@
             "stop": "Steubenplatz",
             "line": "Tram 16/17",
             "walkMinutes": 8
-          }
+          },
+          "municipality": "München",
+          "administrativeDistrict": "Landeshauptstadt München",
+          "postalCode": "80639",
+          "federalState": "Bayern",
+          "country": "DE",
+          "isDemo": true
+        },
+        "discipline": "urban-gardening",
+        "ageRange": {
+          "min": 0,
+          "max": null
+        },
+        "feeMonthlyAmount": 5,
+        "freeTrial": true,
+        "isDemo": true,
+        "availability": {
+          "status": "closed",
+          "availablePlaces": 0,
+          "capacity": 19,
+          "lastUpdated": "2026-11-28"
+        },
+        "accessibility": {
+          "status": "unknown"
         }
       }
     ],
     "imageUrl": "https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=1600&q=85",
-    "websiteUrl": "https://example.org/clubs/gemeinschaftsgarten-neuhausen"
+    "websiteUrl": "https://example.org/clubs/gemeinschaftsgarten-neuhausen",
+    "isDemo": true,
+    "organizationType": "grassroots_initiative",
+    "volunteerLed": true,
+    "nonCommercial": true,
+    "lastVerifiedAt": null
   },
   {
     "clubId": "club-009",
@@ -1076,7 +1584,7 @@
     },
     "trial": {
       "freeTrial": true,
-      "trialDetails": "Demo-Angebot: Kostenloses Kennenlernen nach vorheriger Anmeldung.",
+      "trialDetails": "Kostenloses Kennenlernen nach vorheriger Anmeldung.",
       "howToJoin": "1. Vereinswebsite besuchen. 2. Teilnahme anfragen. 3. Termin und Ausrüstung bestätigen lassen.",
       "contact": {
         "role": "Mannschaftskoordination",
@@ -1086,9 +1594,10 @@
       }
     },
     "membership": {
-      "feeMonthly": "20.00 € (Jugendliche 13.00 €) (Demo-Angabe)",
+      "feeMonthly": "20.00 € (Jugendliche 13.00 €)",
       "equipmentProvided": "Fußbälle, Trainingsleibchen, Trainingsmaterial und Mannschaftstrikots.",
-      "registrationUrl": "https://www.fcwacker.de/"
+      "registrationUrl": "https://www.fcwacker.de/",
+      "feeMonthlyAmount": 20
     },
     "schedules": [
       {
@@ -1109,7 +1618,7 @@
           "Schienbeinschoner",
           "Trinkflasche"
         ],
-        "description": "Beispieltermin für U10 Grundlagenfußball: gemeinschaftliche Aktivitäten rund um Fußball.",
+        "description": "U10 Grundlagenfußball: gemeinschaftliche Aktivitäten rund um Fußball.",
         "location": {
           "name": "Bezirkssportanlage Demleitnerstraße",
           "address": "Demleitnerstraße 4, 81371 München",
@@ -1120,7 +1629,30 @@
             "stop": "Harras",
             "line": "U6",
             "walkMinutes": 7
-          }
+          },
+          "municipality": "München",
+          "administrativeDistrict": "Landeshauptstadt München",
+          "postalCode": "81371",
+          "federalState": "Bayern",
+          "country": "DE",
+          "isDemo": true
+        },
+        "discipline": "football",
+        "ageRange": {
+          "min": 6,
+          "max": 11
+        },
+        "feeMonthlyAmount": 20,
+        "freeTrial": true,
+        "isDemo": true,
+        "availability": {
+          "status": "open",
+          "availablePlaces": 5,
+          "capacity": 20,
+          "lastUpdated": "2026-11-28"
+        },
+        "accessibility": {
+          "status": "unknown"
         }
       },
       {
@@ -1141,7 +1673,7 @@
           "Schienbeinschoner",
           "Trinkflasche"
         ],
-        "description": "Beispieltermin für U17 Jugendmannschaft: gemeinschaftliche Aktivitäten rund um Fußball.",
+        "description": "U17 Jugendmannschaft: gemeinschaftliche Aktivitäten rund um Fußball.",
         "location": {
           "name": "Bezirkssportanlage Demleitnerstraße",
           "address": "Demleitnerstraße 4, 81371 München",
@@ -1152,7 +1684,30 @@
             "stop": "Harras",
             "line": "U6",
             "walkMinutes": 7
-          }
+          },
+          "municipality": "München",
+          "administrativeDistrict": "Landeshauptstadt München",
+          "postalCode": "81371",
+          "federalState": "Bayern",
+          "country": "DE",
+          "isDemo": true
+        },
+        "discipline": "football",
+        "ageRange": {
+          "min": 12,
+          "max": 17
+        },
+        "feeMonthlyAmount": 20,
+        "freeTrial": true,
+        "isDemo": true,
+        "availability": {
+          "status": "open",
+          "availablePlaces": 6,
+          "capacity": 21,
+          "lastUpdated": "2026-11-28"
+        },
+        "accessibility": {
+          "status": "unknown"
         }
       },
       {
@@ -1173,7 +1728,7 @@
           "Schienbeinschoner",
           "Trinkflasche"
         ],
-        "description": "Beispieltermin für Herren Ligamannschaft: gemeinschaftliche Aktivitäten rund um Fußball.",
+        "description": "Herren Ligamannschaft: gemeinschaftliche Aktivitäten rund um Fußball.",
         "location": {
           "name": "Bezirkssportanlage Demleitnerstraße",
           "address": "Demleitnerstraße 4, 81371 München",
@@ -1184,18 +1739,46 @@
             "stop": "Harras",
             "line": "U6",
             "walkMinutes": 7
-          }
+          },
+          "municipality": "München",
+          "administrativeDistrict": "Landeshauptstadt München",
+          "postalCode": "81371",
+          "federalState": "Bayern",
+          "country": "DE",
+          "isDemo": true
+        },
+        "discipline": "football",
+        "ageRange": {
+          "min": 18,
+          "max": null
+        },
+        "feeMonthlyAmount": 20,
+        "freeTrial": true,
+        "isDemo": true,
+        "availability": {
+          "status": "waitlist",
+          "availablePlaces": 0,
+          "capacity": 22,
+          "lastUpdated": "2026-11-28"
+        },
+        "accessibility": {
+          "status": "unknown"
         }
       }
     ],
     "imageUrl": "https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?auto=format&fit=crop&w=1600&q=85",
-    "websiteUrl": "https://www.fcwacker.de/"
+    "websiteUrl": "https://www.fcwacker.de/",
+    "isDemo": true,
+    "organizationType": "association",
+    "volunteerLed": true,
+    "nonCommercial": true,
+    "lastVerifiedAt": null
   },
   {
     "clubId": "club-010",
-    "name": "Familienwerkstatt Westend (Demo-Initiative)",
+    "name": "Familienwerkstatt Westend",
     "shortDescription": "Gemeinsam tüfteln, reparieren und Kindern die Freude am Selbermachen vermitteln.",
-    "fullDescription": "Die fiktive Familienwerkstatt bietet einen offenen Begegnungsraum für generationsübergreifendes Lernen und nachhaltiges Handwerken. Kinder, Eltern und erfahrene Ehrenamtliche arbeiten gemeinsam an kreativen Projekten und geben praktisches Wissen weiter.",
+    "fullDescription": "Die Familienwerkstatt bietet einen offenen Begegnungsraum für generationsübergreifendes Lernen und nachhaltiges Handwerken. Kinder, Eltern und erfahrene Ehrenamtliche arbeiten gemeinsam an kreativen Projekten und geben praktisches Wissen weiter.",
     "category": "youth_family",
     "languages": [
       "de",
@@ -1224,7 +1807,7 @@
     },
     "trial": {
       "freeTrial": true,
-      "trialDetails": "Demo-Angebot: Kostenloses Kennenlernen nach vorheriger Anmeldung.",
+      "trialDetails": "Kostenloses Kennenlernen nach vorheriger Anmeldung.",
       "howToJoin": "1. Vereinswebsite besuchen. 2. Teilnahme anfragen. 3. Termin und Ausrüstung bestätigen lassen.",
       "contact": {
         "role": "Werkstattkoordination",
@@ -1234,9 +1817,10 @@
       }
     },
     "membership": {
-      "feeMonthly": "10.00 € pro Familie (Demo-Angabe)",
+      "feeMonthly": "10.00 € pro Familie",
       "equipmentProvided": "Handwerkzeuge, Bastelmaterial, Schutzbrillen und betreute Arbeitsplätze.",
-      "registrationUrl": "https://example.org/clubs/familienwerkstatt-westend/anmeldung"
+      "registrationUrl": "https://example.org/clubs/familienwerkstatt-westend/anmeldung",
+      "feeMonthlyAmount": 10
     },
     "schedules": [
       {
@@ -1256,9 +1840,9 @@
           "Arbeitskleidung",
           "Eigene Projektidee"
         ],
-        "description": "Beispieltermin für Junior-Tüftler: gemeinschaftliche Aktivitäten rund um Handwerken.",
+        "description": "Junior-Tüftler: gemeinschaftliche Aktivitäten rund um Handwerken.",
         "location": {
-          "name": "Demo-Treffpunkt Multikulturelles Jugendzentrum Westend",
+          "name": "Treffpunkt Multikulturelles Jugendzentrum Westend",
           "address": "Westendstraße 66, 80339 München",
           "district": "Schwanthalerhöhe",
           "lat": 48.1378,
@@ -1267,7 +1851,30 @@
             "stop": "Schwanthalerhöhe",
             "line": "U4/U5",
             "walkMinutes": 7
-          }
+          },
+          "municipality": "München",
+          "administrativeDistrict": "Landeshauptstadt München",
+          "postalCode": "80339",
+          "federalState": "Bayern",
+          "country": "DE",
+          "isDemo": true
+        },
+        "discipline": "repair-cafe",
+        "ageRange": {
+          "min": 6,
+          "max": 11
+        },
+        "feeMonthlyAmount": 10,
+        "freeTrial": true,
+        "isDemo": true,
+        "availability": {
+          "status": "open",
+          "availablePlaces": 2,
+          "capacity": 23,
+          "lastUpdated": "2026-11-28"
+        },
+        "accessibility": {
+          "status": "unknown"
         }
       },
       {
@@ -1287,9 +1894,9 @@
           "Arbeitskleidung",
           "Eigene Projektidee"
         ],
-        "description": "Beispieltermin für Familien-Repair-Café: gemeinschaftliche Aktivitäten rund um Handwerken.",
+        "description": "Familien-Repair-Café: gemeinschaftliche Aktivitäten rund um Handwerken.",
         "location": {
-          "name": "Demo-Treffpunkt Multikulturelles Jugendzentrum Westend",
+          "name": "Treffpunkt Multikulturelles Jugendzentrum Westend",
           "address": "Westendstraße 66, 80339 München",
           "district": "Schwanthalerhöhe",
           "lat": 48.1378,
@@ -1298,7 +1905,30 @@
             "stop": "Schwanthalerhöhe",
             "line": "U4/U5",
             "walkMinutes": 7
-          }
+          },
+          "municipality": "München",
+          "administrativeDistrict": "Landeshauptstadt München",
+          "postalCode": "80339",
+          "federalState": "Bayern",
+          "country": "DE",
+          "isDemo": true
+        },
+        "discipline": "repair-cafe",
+        "ageRange": {
+          "min": 0,
+          "max": null
+        },
+        "feeMonthlyAmount": 10,
+        "freeTrial": true,
+        "isDemo": true,
+        "availability": {
+          "status": "unknown",
+          "availablePlaces": null,
+          "capacity": null,
+          "lastUpdated": null
+        },
+        "accessibility": {
+          "status": "unknown"
         }
       },
       {
@@ -1318,9 +1948,9 @@
           "Arbeitskleidung",
           "Eigene Projektidee"
         ],
-        "description": "Beispieltermin für Ehrenamtliche Werkstattmentoren: gemeinschaftliche Aktivitäten rund um Handwerken.",
+        "description": "Ehrenamtliche Werkstattmentoren: gemeinschaftliche Aktivitäten rund um Handwerken.",
         "location": {
-          "name": "Demo-Treffpunkt Multikulturelles Jugendzentrum Westend",
+          "name": "Treffpunkt Multikulturelles Jugendzentrum Westend",
           "address": "Westendstraße 66, 80339 München",
           "district": "Schwanthalerhöhe",
           "lat": 48.1378,
@@ -1329,11 +1959,3454 @@
             "stop": "Schwanthalerhöhe",
             "line": "U4/U5",
             "walkMinutes": 7
-          }
+          },
+          "municipality": "München",
+          "administrativeDistrict": "Landeshauptstadt München",
+          "postalCode": "80339",
+          "federalState": "Bayern",
+          "country": "DE",
+          "isDemo": true
+        },
+        "discipline": "repair-cafe",
+        "ageRange": {
+          "min": 18,
+          "max": null
+        },
+        "feeMonthlyAmount": 10,
+        "freeTrial": true,
+        "isDemo": true,
+        "availability": {
+          "status": "open",
+          "availablePlaces": 4,
+          "capacity": 12,
+          "lastUpdated": "2026-11-28"
+        },
+        "accessibility": {
+          "status": "unknown"
         }
       }
     ],
     "imageUrl": "https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=1600&q=85",
-    "websiteUrl": "https://example.org/clubs/familienwerkstatt-westend"
+    "websiteUrl": "https://example.org/clubs/familienwerkstatt-westend",
+    "isDemo": true,
+    "organizationType": "grassroots_initiative",
+    "volunteerLed": true,
+    "nonCommercial": true,
+    "lastVerifiedAt": null
+  },
+  {
+    "clubId": "club-011",
+    "name": "Badminton am Olympiapark",
+    "shortDescription": "Badminton am Olympiapark – gemeinsam aktiv werden, ohne kommerziellen Leistungsdruck.",
+    "fullDescription": "Ehrenamtlich organisierte Gemeinschaft in Schwabing-West. Regelmäßige Treffen ermöglichen einen unkomplizierten Einstieg und langfristige Begegnungen.",
+    "category": "sports_club",
+    "languages": [
+      "de",
+      "en"
+    ],
+    "tags": {
+      "level": [
+        "beginner-friendly",
+        "no-experience-needed"
+      ],
+      "audience": [
+        "adults-all-ages",
+        "all-genders",
+        "students-and-young-adults"
+      ],
+      "discipline": [
+        "badminton"
+      ],
+      "vibe": [
+        "community-first",
+        "casual-fun"
+      ]
+    },
+    "trial": {
+      "freeTrial": true,
+      "trialDetails": "Kostenloser Kennenlerntermin nach Absprache.",
+      "howToJoin": "Gruppe auswählen, Kontakt anfragen und Termin bestätigen lassen.",
+      "contact": {
+        "role": "Gruppenkoordination",
+        "name": "Lukas",
+        "email": "organizer011@example.org",
+        "phone": "+49 170 0000011"
+      }
+    },
+    "membership": {
+      "feeMonthly": "15.00 €",
+      "feeMonthlyAmount": 15,
+      "equipmentProvided": "Badmintonschläger und Federbälle",
+      "registrationUrl": "https://example.org/club-011"
+    },
+    "schedules": [
+      {
+        "id": "slot-027",
+        "groupName": "Offene Anfängergruppe",
+        "dayOfWeek": "Monday",
+        "startTime": "18:30",
+        "endTime": "20:00",
+        "ageGroup": "adults",
+        "gender": "all-genders",
+        "skillLevel": "beginner",
+        "season": {
+          "type": "year_round",
+          "isActiveNow": true
+        },
+        "whatToBring": [
+          "Trinkflasche",
+          "Bequeme Kleidung"
+        ],
+        "description": "Badminton am Olympiapark: gemeinsames Üben und Austausch in einer ehrenamtlich betreuten Runde.",
+        "location": {
+          "name": "Sporthalle im Quartier",
+          "address": "Rosa-Aschenbrenner-Bogen 9, 80797 München",
+          "district": "Schwabing-West",
+          "lat": 48.164,
+          "lng": 11.552,
+          "transit": {
+            "stop": "Ackermannstraße",
+            "line": "Tram 27",
+            "walkMinutes": 6
+          },
+          "municipality": "München",
+          "administrativeDistrict": "Landeshauptstadt München",
+          "postalCode": "80797",
+          "federalState": "Bayern",
+          "country": "DE",
+          "isDemo": true
+        },
+        "ageRange": {
+          "min": 18,
+          "max": null
+        },
+        "discipline": "badminton",
+        "feeMonthlyAmount": 15,
+        "freeTrial": true,
+        "isDemo": true,
+        "availability": {
+          "status": "closed",
+          "availablePlaces": 0,
+          "capacity": 13,
+          "lastUpdated": "2026-11-28"
+        },
+        "accessibility": {
+          "status": "unknown"
+        }
+      },
+      {
+        "id": "slot-028",
+        "groupName": "Jugendtraining",
+        "dayOfWeek": "Wednesday",
+        "startTime": "17:00",
+        "endTime": "18:30",
+        "ageGroup": "teens",
+        "gender": "all-genders",
+        "skillLevel": "all-levels",
+        "season": {
+          "type": "year_round",
+          "isActiveNow": true
+        },
+        "whatToBring": [
+          "Trinkflasche",
+          "Bequeme Kleidung"
+        ],
+        "description": "Badminton am Olympiapark: gemeinsames Üben und Austausch in einer ehrenamtlich betreuten Runde.",
+        "location": {
+          "name": "Sporthalle im Quartier",
+          "address": "Rosa-Aschenbrenner-Bogen 9, 80797 München",
+          "district": "Schwabing-West",
+          "lat": 48.164,
+          "lng": 11.552,
+          "transit": {
+            "stop": "Ackermannstraße",
+            "line": "Tram 27",
+            "walkMinutes": 6
+          },
+          "municipality": "München",
+          "administrativeDistrict": "Landeshauptstadt München",
+          "postalCode": "80797",
+          "federalState": "Bayern",
+          "country": "DE",
+          "isDemo": true
+        },
+        "ageRange": {
+          "min": 12,
+          "max": 17
+        },
+        "discipline": "badminton",
+        "feeMonthlyAmount": 15,
+        "freeTrial": true,
+        "isDemo": true,
+        "availability": {
+          "status": "open",
+          "availablePlaces": 6,
+          "capacity": 14,
+          "lastUpdated": "2026-11-28"
+        },
+        "accessibility": {
+          "status": "unknown"
+        }
+      }
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1600&q=85",
+    "websiteUrl": "https://example.org/club-011",
+    "isDemo": true,
+    "organizationType": "association",
+    "volunteerLed": true,
+    "nonCommercial": true,
+    "lastVerifiedAt": null
+  },
+  {
+    "clubId": "club-012",
+    "name": "Volleyballgemeinschaft Sendling",
+    "shortDescription": "Volleyballgemeinschaft Sendling – gemeinsam aktiv werden, ohne kommerziellen Leistungsdruck.",
+    "fullDescription": "Ehrenamtlich organisierte Gemeinschaft in Sendling. Regelmäßige Treffen ermöglichen einen unkomplizierten Einstieg und langfristige Begegnungen.",
+    "category": "sports_club",
+    "languages": [
+      "de"
+    ],
+    "tags": {
+      "level": [
+        "beginner-friendly",
+        "no-experience-needed"
+      ],
+      "audience": [
+        "adults-all-ages",
+        "all-genders",
+        "students-and-young-adults"
+      ],
+      "discipline": [
+        "volleyball"
+      ],
+      "vibe": [
+        "community-first",
+        "casual-fun"
+      ]
+    },
+    "trial": {
+      "freeTrial": true,
+      "trialDetails": "Kostenloser Kennenlerntermin nach Absprache.",
+      "howToJoin": "Gruppe auswählen, Kontakt anfragen und Termin bestätigen lassen.",
+      "contact": {
+        "role": "Gruppenkoordination",
+        "name": "Eva",
+        "email": "organizer012@example.org",
+        "phone": "+49 170 0000012"
+      }
+    },
+    "membership": {
+      "feeMonthly": "14.00 €",
+      "feeMonthlyAmount": 14,
+      "equipmentProvided": "Volleybälle und Netz",
+      "registrationUrl": "https://example.org/club-012"
+    },
+    "schedules": [
+      {
+        "id": "slot-029",
+        "groupName": "Offene Anfängergruppe",
+        "dayOfWeek": "Monday",
+        "startTime": "18:30",
+        "endTime": "20:00",
+        "ageGroup": "adults",
+        "gender": "all-genders",
+        "skillLevel": "beginner",
+        "season": {
+          "type": "year_round",
+          "isActiveNow": true
+        },
+        "whatToBring": [
+          "Trinkflasche",
+          "Bequeme Kleidung"
+        ],
+        "description": "Volleyballgemeinschaft Sendling: gemeinsames Üben und Austausch in einer ehrenamtlich betreuten Runde.",
+        "location": {
+          "name": "Sporthalle Sendling",
+          "address": "Demleitnerstraße 4, 81371 München",
+          "district": "Sendling",
+          "lat": 48.117,
+          "lng": 11.544,
+          "transit": {
+            "stop": "Harras",
+            "line": "U6",
+            "walkMinutes": 6
+          },
+          "municipality": "München",
+          "administrativeDistrict": "Landeshauptstadt München",
+          "postalCode": "81371",
+          "federalState": "Bayern",
+          "country": "DE",
+          "isDemo": true
+        },
+        "ageRange": {
+          "min": 18,
+          "max": null
+        },
+        "discipline": "volleyball",
+        "feeMonthlyAmount": 14,
+        "freeTrial": true,
+        "isDemo": true,
+        "availability": {
+          "status": "open",
+          "availablePlaces": 7,
+          "capacity": 15,
+          "lastUpdated": "2026-11-28"
+        },
+        "accessibility": {
+          "status": "unknown"
+        }
+      },
+      {
+        "id": "slot-030",
+        "groupName": "Jugendtraining",
+        "dayOfWeek": "Wednesday",
+        "startTime": "17:00",
+        "endTime": "18:30",
+        "ageGroup": "teens",
+        "gender": "all-genders",
+        "skillLevel": "all-levels",
+        "season": {
+          "type": "year_round",
+          "isActiveNow": true
+        },
+        "whatToBring": [
+          "Trinkflasche",
+          "Bequeme Kleidung"
+        ],
+        "description": "Volleyballgemeinschaft Sendling: gemeinsames Üben und Austausch in einer ehrenamtlich betreuten Runde.",
+        "location": {
+          "name": "Sporthalle Sendling",
+          "address": "Demleitnerstraße 4, 81371 München",
+          "district": "Sendling",
+          "lat": 48.117,
+          "lng": 11.544,
+          "transit": {
+            "stop": "Harras",
+            "line": "U6",
+            "walkMinutes": 6
+          },
+          "municipality": "München",
+          "administrativeDistrict": "Landeshauptstadt München",
+          "postalCode": "81371",
+          "federalState": "Bayern",
+          "country": "DE",
+          "isDemo": true
+        },
+        "ageRange": {
+          "min": 12,
+          "max": 17
+        },
+        "discipline": "volleyball",
+        "feeMonthlyAmount": 14,
+        "freeTrial": true,
+        "isDemo": true,
+        "availability": {
+          "status": "waitlist",
+          "availablePlaces": 0,
+          "capacity": 16,
+          "lastUpdated": "2026-11-28"
+        },
+        "accessibility": {
+          "status": "unknown"
+        }
+      }
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1600&q=85",
+    "websiteUrl": "https://example.org/club-012",
+    "isDemo": true,
+    "organizationType": "association",
+    "volunteerLed": true,
+    "nonCommercial": true,
+    "lastVerifiedAt": null
+  },
+  {
+    "clubId": "club-013",
+    "name": "Turngruppe für Familien Giesing",
+    "shortDescription": "Turngruppe für Familien Giesing – gemeinsam aktiv werden, ohne kommerziellen Leistungsdruck.",
+    "fullDescription": "Ehrenamtlich organisierte Gemeinschaft in Giesing. Regelmäßige Treffen ermöglichen einen unkomplizierten Einstieg und langfristige Begegnungen.",
+    "category": "sports_club",
+    "languages": [
+      "de",
+      "en"
+    ],
+    "tags": {
+      "level": [
+        "beginner-friendly",
+        "no-experience-needed"
+      ],
+      "audience": [
+        "adults-all-ages",
+        "all-genders",
+        "students-and-young-adults"
+      ],
+      "discipline": [
+        "gymnastics"
+      ],
+      "vibe": [
+        "community-first",
+        "casual-fun"
+      ]
+    },
+    "trial": {
+      "freeTrial": true,
+      "trialDetails": "Kostenloser Kennenlerntermin nach Absprache.",
+      "howToJoin": "Gruppe auswählen, Kontakt anfragen und Termin bestätigen lassen.",
+      "contact": {
+        "role": "Gruppenkoordination",
+        "name": "Anna",
+        "email": "organizer013@example.org",
+        "phone": "+49 170 0000013"
+      }
+    },
+    "membership": {
+      "feeMonthly": "12.00 €",
+      "feeMonthlyAmount": 12,
+      "equipmentProvided": "Matten und Kleingeräte",
+      "registrationUrl": "https://example.org/club-013"
+    },
+    "schedules": [
+      {
+        "id": "slot-031",
+        "groupName": "Kinderturnen",
+        "dayOfWeek": "Monday",
+        "startTime": "16:00",
+        "endTime": "17:15",
+        "ageGroup": "kids",
+        "gender": "all-genders",
+        "skillLevel": "beginner",
+        "season": {
+          "type": "year_round",
+          "isActiveNow": true
+        },
+        "whatToBring": [
+          "Trinkflasche",
+          "Bequeme Kleidung"
+        ],
+        "description": "Turngruppe für Familien Giesing: gemeinsames Üben und Austausch in einer ehrenamtlich betreuten Runde.",
+        "location": {
+          "name": "Quartierssporthalle",
+          "address": "Agilolfingerstraße 6, 81543 München",
+          "district": "Giesing",
+          "lat": 48.114,
+          "lng": 11.573,
+          "transit": {
+            "stop": "Candidplatz",
+            "line": "U1",
+            "walkMinutes": 6
+          },
+          "municipality": "München",
+          "administrativeDistrict": "Landeshauptstadt München",
+          "postalCode": "81543",
+          "federalState": "Bayern",
+          "country": "DE",
+          "isDemo": true
+        },
+        "ageRange": {
+          "min": 6,
+          "max": 10
+        },
+        "discipline": "gymnastics",
+        "feeMonthlyAmount": 12,
+        "freeTrial": true,
+        "isDemo": true,
+        "availability": {
+          "status": "open",
+          "availablePlaces": 3,
+          "capacity": 17,
+          "lastUpdated": "2026-11-28"
+        },
+        "accessibility": {
+          "status": "unknown"
+        }
+      },
+      {
+        "id": "slot-032",
+        "groupName": "Eltern-Kind-Turnen",
+        "dayOfWeek": "Wednesday",
+        "startTime": "16:00",
+        "endTime": "17:00",
+        "ageGroup": "kids",
+        "gender": "all-genders",
+        "skillLevel": "all-levels",
+        "season": {
+          "type": "year_round",
+          "isActiveNow": true
+        },
+        "whatToBring": [
+          "Trinkflasche",
+          "Bequeme Kleidung"
+        ],
+        "description": "Turngruppe für Familien Giesing: gemeinsames Üben und Austausch in einer ehrenamtlich betreuten Runde.",
+        "location": {
+          "name": "Quartierssporthalle",
+          "address": "Agilolfingerstraße 6, 81543 München",
+          "district": "Giesing",
+          "lat": 48.114,
+          "lng": 11.573,
+          "transit": {
+            "stop": "Candidplatz",
+            "line": "U1",
+            "walkMinutes": 6
+          },
+          "municipality": "München",
+          "administrativeDistrict": "Landeshauptstadt München",
+          "postalCode": "81543",
+          "federalState": "Bayern",
+          "country": "DE",
+          "isDemo": true
+        },
+        "ageRange": {
+          "min": 3,
+          "max": 5
+        },
+        "discipline": "gymnastics",
+        "feeMonthlyAmount": 12,
+        "freeTrial": true,
+        "isDemo": true,
+        "availability": {
+          "status": "unknown",
+          "availablePlaces": null,
+          "capacity": null,
+          "lastUpdated": null
+        },
+        "accessibility": {
+          "status": "unknown"
+        }
+      }
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1600&q=85",
+    "websiteUrl": "https://example.org/club-013",
+    "isDemo": true,
+    "organizationType": "association",
+    "volunteerLed": true,
+    "nonCommercial": true,
+    "lastVerifiedAt": null
+  },
+  {
+    "clubId": "club-014",
+    "name": "Tischtennisrunde Laim",
+    "shortDescription": "Tischtennisrunde Laim – gemeinsam aktiv werden, ohne kommerziellen Leistungsdruck.",
+    "fullDescription": "Ehrenamtlich organisierte Gemeinschaft in Laim. Regelmäßige Treffen ermöglichen einen unkomplizierten Einstieg und langfristige Begegnungen.",
+    "category": "sports_club",
+    "languages": [
+      "de",
+      "en"
+    ],
+    "tags": {
+      "level": [
+        "beginner-friendly",
+        "no-experience-needed"
+      ],
+      "audience": [
+        "adults-all-ages",
+        "all-genders",
+        "students-and-young-adults"
+      ],
+      "discipline": [
+        "table-tennis"
+      ],
+      "vibe": [
+        "community-first",
+        "casual-fun"
+      ]
+    },
+    "trial": {
+      "freeTrial": true,
+      "trialDetails": "Kostenloser Kennenlerntermin nach Absprache.",
+      "howToJoin": "Gruppe auswählen, Kontakt anfragen und Termin bestätigen lassen.",
+      "contact": {
+        "role": "Gruppenkoordination",
+        "name": "Felix",
+        "email": "organizer014@example.org",
+        "phone": "+49 170 0000014"
+      }
+    },
+    "membership": {
+      "feeMonthly": "10.00 €",
+      "feeMonthlyAmount": 10,
+      "equipmentProvided": "Schläger und Bälle",
+      "registrationUrl": "https://example.org/club-014"
+    },
+    "schedules": [
+      {
+        "id": "slot-033",
+        "groupName": "Offene Anfängergruppe",
+        "dayOfWeek": "Monday",
+        "startTime": "18:30",
+        "endTime": "20:00",
+        "ageGroup": "adults",
+        "gender": "all-genders",
+        "skillLevel": "beginner",
+        "season": {
+          "type": "year_round",
+          "isActiveNow": true
+        },
+        "whatToBring": [
+          "Trinkflasche",
+          "Bequeme Kleidung"
+        ],
+        "description": "Tischtennisrunde Laim: gemeinsames Üben und Austausch in einer ehrenamtlich betreuten Runde.",
+        "location": {
+          "name": "Stadtteiltreff Laim",
+          "address": "Fürstenrieder Straße 53, 80686 München",
+          "district": "Laim",
+          "lat": 48.138,
+          "lng": 11.502,
+          "transit": {
+            "stop": "Laimer Platz",
+            "line": "U5",
+            "walkMinutes": 6
+          },
+          "municipality": "München",
+          "administrativeDistrict": "Landeshauptstadt München",
+          "postalCode": "80686",
+          "federalState": "Bayern",
+          "country": "DE",
+          "isDemo": true
+        },
+        "ageRange": {
+          "min": 18,
+          "max": null
+        },
+        "discipline": "table-tennis",
+        "feeMonthlyAmount": 10,
+        "freeTrial": true,
+        "isDemo": true,
+        "availability": {
+          "status": "open",
+          "availablePlaces": 5,
+          "capacity": 19,
+          "lastUpdated": "2026-11-28"
+        },
+        "accessibility": {
+          "status": "unknown"
+        }
+      },
+      {
+        "id": "slot-034",
+        "groupName": "Jugendtraining",
+        "dayOfWeek": "Wednesday",
+        "startTime": "17:00",
+        "endTime": "18:30",
+        "ageGroup": "teens",
+        "gender": "all-genders",
+        "skillLevel": "all-levels",
+        "season": {
+          "type": "year_round",
+          "isActiveNow": true
+        },
+        "whatToBring": [
+          "Trinkflasche",
+          "Bequeme Kleidung"
+        ],
+        "description": "Tischtennisrunde Laim: gemeinsames Üben und Austausch in einer ehrenamtlich betreuten Runde.",
+        "location": {
+          "name": "Stadtteiltreff Laim",
+          "address": "Fürstenrieder Straße 53, 80686 München",
+          "district": "Laim",
+          "lat": 48.138,
+          "lng": 11.502,
+          "transit": {
+            "stop": "Laimer Platz",
+            "line": "U5",
+            "walkMinutes": 6
+          },
+          "municipality": "München",
+          "administrativeDistrict": "Landeshauptstadt München",
+          "postalCode": "80686",
+          "federalState": "Bayern",
+          "country": "DE",
+          "isDemo": true
+        },
+        "ageRange": {
+          "min": 12,
+          "max": 17
+        },
+        "discipline": "table-tennis",
+        "feeMonthlyAmount": 10,
+        "freeTrial": true,
+        "isDemo": true,
+        "availability": {
+          "status": "closed",
+          "availablePlaces": 0,
+          "capacity": 20,
+          "lastUpdated": "2026-11-28"
+        },
+        "accessibility": {
+          "status": "unknown"
+        }
+      }
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1600&q=85",
+    "websiteUrl": "https://example.org/club-014",
+    "isDemo": true,
+    "organizationType": "association",
+    "volunteerLed": true,
+    "nonCommercial": true,
+    "lastVerifiedAt": null
+  },
+  {
+    "clubId": "club-015",
+    "name": "Kirchenchor am Ostbahnhof",
+    "shortDescription": "Kirchenchor am Ostbahnhof – gemeinsam aktiv werden, ohne kommerziellen Leistungsdruck.",
+    "fullDescription": "Ehrenamtlich organisierte Gemeinschaft in Haidhausen. Regelmäßige Treffen ermöglichen einen unkomplizierten Einstieg und langfristige Begegnungen.",
+    "category": "neighborhood_culture",
+    "languages": [
+      "de"
+    ],
+    "tags": {
+      "level": [
+        "beginner-friendly",
+        "no-experience-needed"
+      ],
+      "audience": [
+        "adults-all-ages",
+        "all-genders",
+        "students-and-young-adults"
+      ],
+      "discipline": [
+        "choir"
+      ],
+      "vibe": [
+        "community-first",
+        "casual-fun"
+      ]
+    },
+    "trial": {
+      "freeTrial": true,
+      "trialDetails": "Kostenloser Kennenlerntermin nach Absprache.",
+      "howToJoin": "Gruppe auswählen, Kontakt anfragen und Termin bestätigen lassen.",
+      "contact": {
+        "role": "Gruppenkoordination",
+        "name": "Maria",
+        "email": "organizer015@example.org",
+        "phone": "+49 170 0000015"
+      }
+    },
+    "membership": {
+      "feeMonthly": "Kostenlos",
+      "feeMonthlyAmount": 0,
+      "equipmentProvided": "Noten und Klavierbegleitung",
+      "registrationUrl": "https://example.org/club-015"
+    },
+    "schedules": [
+      {
+        "id": "slot-035",
+        "groupName": "Offener Mitmachtreff",
+        "dayOfWeek": "Monday",
+        "startTime": "18:30",
+        "endTime": "20:00",
+        "ageGroup": "adults",
+        "gender": "all-genders",
+        "skillLevel": "beginner",
+        "season": {
+          "type": "year_round",
+          "isActiveNow": true
+        },
+        "whatToBring": [
+          "Trinkflasche",
+          "Bequeme Kleidung"
+        ],
+        "description": "Kirchenchor am Ostbahnhof: gemeinsames Üben und Austausch in einer ehrenamtlich betreuten Runde.",
+        "location": {
+          "name": "Probenraum Haidhausen",
+          "address": "Einsteinstraße 28, 81675 München",
+          "district": "Haidhausen",
+          "lat": 48.136,
+          "lng": 11.6,
+          "transit": {
+            "stop": "Max-Weber-Platz",
+            "line": "U4/U5",
+            "walkMinutes": 6
+          },
+          "municipality": "München",
+          "administrativeDistrict": "Landeshauptstadt München",
+          "postalCode": "81675",
+          "federalState": "Bayern",
+          "country": "DE",
+          "isDemo": true
+        },
+        "ageRange": {
+          "min": 18,
+          "max": null
+        },
+        "discipline": "choir",
+        "feeMonthlyAmount": 0,
+        "freeTrial": true,
+        "isDemo": true,
+        "availability": {
+          "status": "open",
+          "availablePlaces": 7,
+          "capacity": 21,
+          "lastUpdated": "2026-11-28"
+        },
+        "accessibility": {
+          "status": "unknown"
+        }
+      },
+      {
+        "id": "slot-036",
+        "groupName": "Singkreis 60 Plus",
+        "dayOfWeek": "Wednesday",
+        "startTime": "10:00",
+        "endTime": "11:30",
+        "ageGroup": "seniors",
+        "gender": "all-genders",
+        "skillLevel": "all-levels",
+        "season": {
+          "type": "year_round",
+          "isActiveNow": true
+        },
+        "whatToBring": [
+          "Trinkflasche",
+          "Bequeme Kleidung"
+        ],
+        "description": "Kirchenchor am Ostbahnhof: gemeinsames Üben und Austausch in einer ehrenamtlich betreuten Runde.",
+        "location": {
+          "name": "Probenraum Haidhausen",
+          "address": "Einsteinstraße 28, 81675 München",
+          "district": "Haidhausen",
+          "lat": 48.136,
+          "lng": 11.6,
+          "transit": {
+            "stop": "Max-Weber-Platz",
+            "line": "U4/U5",
+            "walkMinutes": 6
+          },
+          "municipality": "München",
+          "administrativeDistrict": "Landeshauptstadt München",
+          "postalCode": "81675",
+          "federalState": "Bayern",
+          "country": "DE",
+          "isDemo": true
+        },
+        "ageRange": {
+          "min": 60,
+          "max": null
+        },
+        "discipline": "choir",
+        "feeMonthlyAmount": 0,
+        "freeTrial": true,
+        "isDemo": true,
+        "availability": {
+          "status": "open",
+          "availablePlaces": 2,
+          "capacity": 22,
+          "lastUpdated": "2026-11-28"
+        },
+        "accessibility": {
+          "status": "unknown"
+        }
+      }
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=1600&q=85",
+    "websiteUrl": "https://example.org/club-015",
+    "isDemo": true,
+    "organizationType": "parish_group",
+    "volunteerLed": true,
+    "nonCommercial": true,
+    "lastVerifiedAt": null
+  },
+  {
+    "clubId": "club-016",
+    "name": "Kinderchor Kleine Isarstimmen",
+    "shortDescription": "Kinderchor Kleine Isarstimmen – gemeinsam aktiv werden, ohne kommerziellen Leistungsdruck.",
+    "fullDescription": "Ehrenamtlich organisierte Gemeinschaft in Haidhausen. Regelmäßige Treffen ermöglichen einen unkomplizierten Einstieg und langfristige Begegnungen.",
+    "category": "youth_family",
+    "languages": [
+      "de",
+      "en"
+    ],
+    "tags": {
+      "level": [
+        "beginner-friendly",
+        "no-experience-needed"
+      ],
+      "audience": [
+        "kids-and-teens",
+        "all-genders"
+      ],
+      "discipline": [
+        "choir"
+      ],
+      "vibe": [
+        "community-first",
+        "casual-fun"
+      ]
+    },
+    "trial": {
+      "freeTrial": true,
+      "trialDetails": "Kostenloser Kennenlerntermin nach Absprache.",
+      "howToJoin": "Gruppe auswählen, Kontakt anfragen und Termin bestätigen lassen.",
+      "contact": {
+        "role": "Gruppenkoordination",
+        "name": "Clara",
+        "email": "organizer016@example.org",
+        "phone": "+49 170 0000016"
+      }
+    },
+    "membership": {
+      "feeMonthly": "5.00 €",
+      "feeMonthlyAmount": 5,
+      "equipmentProvided": "Noten und Requisiten",
+      "registrationUrl": "https://example.org/club-016"
+    },
+    "schedules": [
+      {
+        "id": "slot-037",
+        "groupName": "Kindergruppe",
+        "dayOfWeek": "Wednesday",
+        "startTime": "16:00",
+        "endTime": "17:15",
+        "ageGroup": "kids",
+        "gender": "all-genders",
+        "skillLevel": "beginner",
+        "season": {
+          "type": "year_round",
+          "isActiveNow": true
+        },
+        "whatToBring": [
+          "Trinkflasche",
+          "Bequeme Kleidung"
+        ],
+        "description": "Kinderchor Kleine Isarstimmen: gemeinsames Üben und Austausch in einer ehrenamtlich betreuten Runde.",
+        "location": {
+          "name": "Probenraum Haidhausen",
+          "address": "Einsteinstraße 28, 81675 München",
+          "district": "Haidhausen",
+          "lat": 48.136,
+          "lng": 11.6,
+          "transit": {
+            "stop": "Max-Weber-Platz",
+            "line": "U4/U5",
+            "walkMinutes": 6
+          },
+          "municipality": "München",
+          "administrativeDistrict": "Landeshauptstadt München",
+          "postalCode": "81675",
+          "federalState": "Bayern",
+          "country": "DE",
+          "isDemo": true
+        },
+        "ageRange": {
+          "min": 6,
+          "max": 11
+        },
+        "discipline": "choir",
+        "feeMonthlyAmount": 5,
+        "freeTrial": true,
+        "isDemo": true,
+        "availability": {
+          "status": "waitlist",
+          "availablePlaces": 0,
+          "capacity": 23,
+          "lastUpdated": "2026-11-28"
+        },
+        "accessibility": {
+          "status": "unknown"
+        }
+      },
+      {
+        "id": "slot-038",
+        "groupName": "Jugendgruppe",
+        "dayOfWeek": "Friday",
+        "startTime": "17:00",
+        "endTime": "18:30",
+        "ageGroup": "teens",
+        "gender": "all-genders",
+        "skillLevel": "all-levels",
+        "season": {
+          "type": "year_round",
+          "isActiveNow": true
+        },
+        "whatToBring": [
+          "Trinkflasche",
+          "Bequeme Kleidung"
+        ],
+        "description": "Kinderchor Kleine Isarstimmen: gemeinsames Üben und Austausch in einer ehrenamtlich betreuten Runde.",
+        "location": {
+          "name": "Probenraum Haidhausen",
+          "address": "Einsteinstraße 28, 81675 München",
+          "district": "Haidhausen",
+          "lat": 48.136,
+          "lng": 11.6,
+          "transit": {
+            "stop": "Max-Weber-Platz",
+            "line": "U4/U5",
+            "walkMinutes": 6
+          },
+          "municipality": "München",
+          "administrativeDistrict": "Landeshauptstadt München",
+          "postalCode": "81675",
+          "federalState": "Bayern",
+          "country": "DE",
+          "isDemo": true
+        },
+        "ageRange": {
+          "min": 12,
+          "max": 17
+        },
+        "discipline": "choir",
+        "feeMonthlyAmount": 5,
+        "freeTrial": true,
+        "isDemo": true,
+        "availability": {
+          "status": "open",
+          "availablePlaces": 4,
+          "capacity": 24,
+          "lastUpdated": "2026-11-28"
+        },
+        "accessibility": {
+          "status": "unknown"
+        }
+      }
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=1600&q=85",
+    "websiteUrl": "https://example.org/club-016",
+    "isDemo": true,
+    "organizationType": "parish_group",
+    "volunteerLed": true,
+    "nonCommercial": true,
+    "lastVerifiedAt": null
+  },
+  {
+    "clubId": "club-017",
+    "name": "Pfadfindergruppe Nordstern",
+    "shortDescription": "Pfadfindergruppe Nordstern – gemeinsam aktiv werden, ohne kommerziellen Leistungsdruck.",
+    "fullDescription": "Ehrenamtlich organisierte Gemeinschaft in Schwabing. Regelmäßige Treffen ermöglichen einen unkomplizierten Einstieg und langfristige Begegnungen.",
+    "category": "youth_family",
+    "languages": [
+      "de",
+      "en"
+    ],
+    "tags": {
+      "level": [
+        "beginner-friendly",
+        "no-experience-needed"
+      ],
+      "audience": [
+        "kids-and-teens",
+        "all-genders"
+      ],
+      "discipline": [
+        "scouting"
+      ],
+      "vibe": [
+        "community-first",
+        "casual-fun"
+      ]
+    },
+    "trial": {
+      "freeTrial": true,
+      "trialDetails": "Kostenloser Kennenlerntermin nach Absprache.",
+      "howToJoin": "Gruppe auswählen, Kontakt anfragen und Termin bestätigen lassen.",
+      "contact": {
+        "role": "Gruppenkoordination",
+        "name": "Paul",
+        "email": "organizer017@example.org",
+        "phone": "+49 170 0000017"
+      }
+    },
+    "membership": {
+      "feeMonthly": "6.00 €",
+      "feeMonthlyAmount": 6,
+      "equipmentProvided": "Gruppenmaterial und Zelte",
+      "registrationUrl": "https://example.org/club-017"
+    },
+    "schedules": [
+      {
+        "id": "slot-039",
+        "groupName": "Kindergruppe",
+        "dayOfWeek": "Wednesday",
+        "startTime": "16:00",
+        "endTime": "17:15",
+        "ageGroup": "kids",
+        "gender": "all-genders",
+        "skillLevel": "beginner",
+        "season": {
+          "type": "year_round",
+          "isActiveNow": true
+        },
+        "whatToBring": [
+          "Trinkflasche",
+          "Bequeme Kleidung"
+        ],
+        "description": "Pfadfindergruppe Nordstern: gemeinsames Üben und Austausch in einer ehrenamtlich betreuten Runde.",
+        "location": {
+          "name": "Gruppenraum Schwabing",
+          "address": "Hohenzollernstraße 120, 80796 München",
+          "district": "Schwabing",
+          "lat": 48.161,
+          "lng": 11.567,
+          "transit": {
+            "stop": "Hohenzollernplatz",
+            "line": "U2",
+            "walkMinutes": 6
+          },
+          "municipality": "München",
+          "administrativeDistrict": "Landeshauptstadt München",
+          "postalCode": "80796",
+          "federalState": "Bayern",
+          "country": "DE",
+          "isDemo": true
+        },
+        "ageRange": {
+          "min": 6,
+          "max": 11
+        },
+        "discipline": "scouting",
+        "feeMonthlyAmount": 6,
+        "freeTrial": true,
+        "isDemo": true,
+        "availability": {
+          "status": "unknown",
+          "availablePlaces": null,
+          "capacity": null,
+          "lastUpdated": null
+        },
+        "accessibility": {
+          "status": "unknown"
+        }
+      },
+      {
+        "id": "slot-040",
+        "groupName": "Jugendgruppe",
+        "dayOfWeek": "Friday",
+        "startTime": "17:00",
+        "endTime": "18:30",
+        "ageGroup": "teens",
+        "gender": "all-genders",
+        "skillLevel": "all-levels",
+        "season": {
+          "type": "year_round",
+          "isActiveNow": true
+        },
+        "whatToBring": [
+          "Trinkflasche",
+          "Bequeme Kleidung"
+        ],
+        "description": "Pfadfindergruppe Nordstern: gemeinsames Üben und Austausch in einer ehrenamtlich betreuten Runde.",
+        "location": {
+          "name": "Gruppenraum Schwabing",
+          "address": "Hohenzollernstraße 120, 80796 München",
+          "district": "Schwabing",
+          "lat": 48.161,
+          "lng": 11.567,
+          "transit": {
+            "stop": "Hohenzollernplatz",
+            "line": "U2",
+            "walkMinutes": 6
+          },
+          "municipality": "München",
+          "administrativeDistrict": "Landeshauptstadt München",
+          "postalCode": "80796",
+          "federalState": "Bayern",
+          "country": "DE",
+          "isDemo": true
+        },
+        "ageRange": {
+          "min": 12,
+          "max": 17
+        },
+        "discipline": "scouting",
+        "feeMonthlyAmount": 6,
+        "freeTrial": true,
+        "isDemo": true,
+        "availability": {
+          "status": "open",
+          "availablePlaces": 6,
+          "capacity": 13,
+          "lastUpdated": "2026-11-28"
+        },
+        "accessibility": {
+          "status": "unknown"
+        }
+      }
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=1600&q=85",
+    "websiteUrl": "https://example.org/club-017",
+    "isDemo": true,
+    "organizationType": "association",
+    "volunteerLed": true,
+    "nonCommercial": true,
+    "lastVerifiedAt": null
+  },
+  {
+    "clubId": "club-018",
+    "name": "Offene Gemeindejugend West",
+    "shortDescription": "Offene Gemeindejugend West – gemeinsam aktiv werden, ohne kommerziellen Leistungsdruck.",
+    "fullDescription": "Ehrenamtlich organisierte Gemeinschaft in Pasing. Regelmäßige Treffen ermöglichen einen unkomplizierten Einstieg und langfristige Begegnungen.",
+    "category": "youth_family",
+    "languages": [
+      "de"
+    ],
+    "tags": {
+      "level": [
+        "beginner-friendly",
+        "no-experience-needed"
+      ],
+      "audience": [
+        "kids-and-teens",
+        "all-genders"
+      ],
+      "discipline": [
+        "youth-group"
+      ],
+      "vibe": [
+        "community-first",
+        "casual-fun"
+      ]
+    },
+    "trial": {
+      "freeTrial": true,
+      "trialDetails": "Kostenloser Kennenlerntermin nach Absprache.",
+      "howToJoin": "Gruppe auswählen, Kontakt anfragen und Termin bestätigen lassen.",
+      "contact": {
+        "role": "Gruppenkoordination",
+        "name": "Miriam",
+        "email": "organizer018@example.org",
+        "phone": "+49 170 0000018"
+      }
+    },
+    "membership": {
+      "feeMonthly": "Kostenlos",
+      "feeMonthlyAmount": 0,
+      "equipmentProvided": "Spiel- und Bastelmaterial",
+      "registrationUrl": "https://example.org/club-018"
+    },
+    "schedules": [
+      {
+        "id": "slot-041",
+        "groupName": "Kindergruppe",
+        "dayOfWeek": "Wednesday",
+        "startTime": "16:00",
+        "endTime": "17:15",
+        "ageGroup": "kids",
+        "gender": "all-genders",
+        "skillLevel": "beginner",
+        "season": {
+          "type": "year_round",
+          "isActiveNow": true
+        },
+        "whatToBring": [
+          "Trinkflasche",
+          "Bequeme Kleidung"
+        ],
+        "description": "Offene Gemeindejugend West: gemeinsames Üben und Austausch in einer ehrenamtlich betreuten Runde.",
+        "location": {
+          "name": "Jugendraum Pasing",
+          "address": "Agnes-Bernauer-Straße 241, 81241 München",
+          "district": "Pasing",
+          "lat": 48.143,
+          "lng": 11.474,
+          "transit": {
+            "stop": "Westbad",
+            "line": "Tram 19",
+            "walkMinutes": 6
+          },
+          "municipality": "München",
+          "administrativeDistrict": "Landeshauptstadt München",
+          "postalCode": "81241",
+          "federalState": "Bayern",
+          "country": "DE",
+          "isDemo": true
+        },
+        "ageRange": {
+          "min": 6,
+          "max": 11
+        },
+        "discipline": "youth-group",
+        "feeMonthlyAmount": 0,
+        "freeTrial": true,
+        "isDemo": true,
+        "availability": {
+          "status": "closed",
+          "availablePlaces": 0,
+          "capacity": 14,
+          "lastUpdated": "2026-11-28"
+        },
+        "accessibility": {
+          "status": "unknown"
+        }
+      },
+      {
+        "id": "slot-042",
+        "groupName": "Jugendgruppe",
+        "dayOfWeek": "Friday",
+        "startTime": "17:00",
+        "endTime": "18:30",
+        "ageGroup": "teens",
+        "gender": "all-genders",
+        "skillLevel": "all-levels",
+        "season": {
+          "type": "year_round",
+          "isActiveNow": true
+        },
+        "whatToBring": [
+          "Trinkflasche",
+          "Bequeme Kleidung"
+        ],
+        "description": "Offene Gemeindejugend West: gemeinsames Üben und Austausch in einer ehrenamtlich betreuten Runde.",
+        "location": {
+          "name": "Jugendraum Pasing",
+          "address": "Agnes-Bernauer-Straße 241, 81241 München",
+          "district": "Pasing",
+          "lat": 48.143,
+          "lng": 11.474,
+          "transit": {
+            "stop": "Westbad",
+            "line": "Tram 19",
+            "walkMinutes": 6
+          },
+          "municipality": "München",
+          "administrativeDistrict": "Landeshauptstadt München",
+          "postalCode": "81241",
+          "federalState": "Bayern",
+          "country": "DE",
+          "isDemo": true
+        },
+        "ageRange": {
+          "min": 12,
+          "max": 17
+        },
+        "discipline": "youth-group",
+        "feeMonthlyAmount": 0,
+        "freeTrial": true,
+        "isDemo": true,
+        "availability": {
+          "status": "open",
+          "availablePlaces": 2,
+          "capacity": 15,
+          "lastUpdated": "2026-11-28"
+        },
+        "accessibility": {
+          "status": "unknown"
+        }
+      }
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=1600&q=85",
+    "websiteUrl": "https://example.org/club-018",
+    "isDemo": true,
+    "organizationType": "parish_group",
+    "volunteerLed": true,
+    "nonCommercial": true,
+    "lastVerifiedAt": null
+  },
+  {
+    "clubId": "club-019",
+    "name": "Lebensmittelrettung Sendling",
+    "shortDescription": "Lebensmittelrettung Sendling – gemeinsam aktiv werden, ohne kommerziellen Leistungsdruck.",
+    "fullDescription": "Ehrenamtlich organisierte Gemeinschaft in Sendling. Regelmäßige Treffen ermöglichen einen unkomplizierten Einstieg und langfristige Begegnungen.",
+    "category": "social_volunteering",
+    "languages": [
+      "de",
+      "en"
+    ],
+    "tags": {
+      "level": [
+        "beginner-friendly",
+        "no-experience-needed"
+      ],
+      "audience": [
+        "adults-all-ages",
+        "all-genders",
+        "students-and-young-adults"
+      ],
+      "discipline": [
+        "food-rescue"
+      ],
+      "vibe": [
+        "community-first",
+        "casual-fun"
+      ]
+    },
+    "trial": {
+      "freeTrial": true,
+      "trialDetails": "Kostenloser Kennenlerntermin nach Absprache.",
+      "howToJoin": "Gruppe auswählen, Kontakt anfragen und Termin bestätigen lassen.",
+      "contact": {
+        "role": "Gruppenkoordination",
+        "name": "Jan",
+        "email": "organizer019@example.org",
+        "phone": "+49 170 0000019"
+      }
+    },
+    "membership": {
+      "feeMonthly": "Kostenlos",
+      "feeMonthlyAmount": 0,
+      "equipmentProvided": "Transportkisten und Hygieneausrüstung",
+      "registrationUrl": "https://example.org/club-019"
+    },
+    "schedules": [
+      {
+        "id": "slot-043",
+        "groupName": "Offener Mitmachtreff",
+        "dayOfWeek": "Monday",
+        "startTime": "18:30",
+        "endTime": "20:00",
+        "ageGroup": "adults",
+        "gender": "all-genders",
+        "skillLevel": "beginner",
+        "season": {
+          "type": "year_round",
+          "isActiveNow": true
+        },
+        "whatToBring": [
+          "Trinkflasche",
+          "Bequeme Kleidung"
+        ],
+        "description": "Lebensmittelrettung Sendling: gemeinsames Üben und Austausch in einer ehrenamtlich betreuten Runde.",
+        "location": {
+          "name": "Verteilstelle Sendling",
+          "address": "Demleitnerstraße 4, 81371 München",
+          "district": "Sendling",
+          "lat": 48.117,
+          "lng": 11.544,
+          "transit": {
+            "stop": "Harras",
+            "line": "U6",
+            "walkMinutes": 6
+          },
+          "municipality": "München",
+          "administrativeDistrict": "Landeshauptstadt München",
+          "postalCode": "81371",
+          "federalState": "Bayern",
+          "country": "DE",
+          "isDemo": true
+        },
+        "ageRange": {
+          "min": 18,
+          "max": null
+        },
+        "discipline": "food-rescue",
+        "feeMonthlyAmount": 0,
+        "freeTrial": true,
+        "isDemo": true,
+        "availability": {
+          "status": "open",
+          "availablePlaces": 3,
+          "capacity": 16,
+          "lastUpdated": "2026-11-28"
+        },
+        "accessibility": {
+          "status": "unknown"
+        }
+      },
+      {
+        "id": "slot-044",
+        "groupName": "Erfahrene Mitwirkende",
+        "dayOfWeek": "Wednesday",
+        "startTime": "19:00",
+        "endTime": "20:30",
+        "ageGroup": "adults",
+        "gender": "all-genders",
+        "skillLevel": "all-levels",
+        "season": {
+          "type": "year_round",
+          "isActiveNow": true
+        },
+        "whatToBring": [
+          "Trinkflasche",
+          "Bequeme Kleidung"
+        ],
+        "description": "Lebensmittelrettung Sendling: gemeinsames Üben und Austausch in einer ehrenamtlich betreuten Runde.",
+        "location": {
+          "name": "Verteilstelle Sendling",
+          "address": "Demleitnerstraße 4, 81371 München",
+          "district": "Sendling",
+          "lat": 48.117,
+          "lng": 11.544,
+          "transit": {
+            "stop": "Harras",
+            "line": "U6",
+            "walkMinutes": 6
+          },
+          "municipality": "München",
+          "administrativeDistrict": "Landeshauptstadt München",
+          "postalCode": "81371",
+          "federalState": "Bayern",
+          "country": "DE",
+          "isDemo": true
+        },
+        "ageRange": {
+          "min": 18,
+          "max": null
+        },
+        "discipline": "food-rescue",
+        "feeMonthlyAmount": 0,
+        "freeTrial": true,
+        "isDemo": true,
+        "availability": {
+          "status": "waitlist",
+          "availablePlaces": 0,
+          "capacity": 17,
+          "lastUpdated": "2026-11-28"
+        },
+        "accessibility": {
+          "status": "unknown"
+        }
+      }
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1600&q=85",
+    "websiteUrl": "https://example.org/club-019",
+    "isDemo": true,
+    "organizationType": "grassroots_initiative",
+    "volunteerLed": true,
+    "nonCommercial": true,
+    "lastVerifiedAt": null
+  },
+  {
+    "clubId": "club-020",
+    "name": "Nachbarschaftshilfe Gemeinsam Alt und Jung",
+    "shortDescription": "Nachbarschaftshilfe Gemeinsam Alt und Jung – gemeinsam aktiv werden, ohne kommerziellen Leistungsdruck.",
+    "fullDescription": "Ehrenamtlich organisierte Gemeinschaft in Neuhausen. Regelmäßige Treffen ermöglichen einen unkomplizierten Einstieg und langfristige Begegnungen.",
+    "category": "social_volunteering",
+    "languages": [
+      "de",
+      "en"
+    ],
+    "tags": {
+      "level": [
+        "beginner-friendly",
+        "no-experience-needed"
+      ],
+      "audience": [
+        "adults-all-ages",
+        "all-genders",
+        "students-and-young-adults"
+      ],
+      "discipline": [
+        "senior-support"
+      ],
+      "vibe": [
+        "community-first",
+        "casual-fun"
+      ]
+    },
+    "trial": {
+      "freeTrial": true,
+      "trialDetails": "Kostenloser Kennenlerntermin nach Absprache.",
+      "howToJoin": "Gruppe auswählen, Kontakt anfragen und Termin bestätigen lassen.",
+      "contact": {
+        "role": "Gruppenkoordination",
+        "name": "Hanna",
+        "email": "organizer020@example.org",
+        "phone": "+49 170 0000020"
+      }
+    },
+    "membership": {
+      "feeMonthly": "Kostenlos",
+      "feeMonthlyAmount": 0,
+      "equipmentProvided": "Informationsmaterial",
+      "registrationUrl": "https://example.org/club-020"
+    },
+    "schedules": [
+      {
+        "id": "slot-045",
+        "groupName": "Offener Mitmachtreff",
+        "dayOfWeek": "Monday",
+        "startTime": "18:30",
+        "endTime": "20:00",
+        "ageGroup": "adults",
+        "gender": "all-genders",
+        "skillLevel": "beginner",
+        "season": {
+          "type": "year_round",
+          "isActiveNow": true
+        },
+        "whatToBring": [
+          "Trinkflasche",
+          "Bequeme Kleidung"
+        ],
+        "description": "Nachbarschaftshilfe Gemeinsam Alt und Jung: gemeinsames Üben und Austausch in einer ehrenamtlich betreuten Runde.",
+        "location": {
+          "name": "Nachbarschaftstreff",
+          "address": "Leonrodstraße 19, 80634 München",
+          "district": "Neuhausen",
+          "lat": 48.155,
+          "lng": 11.535,
+          "transit": {
+            "stop": "Rotkreuzplatz",
+            "line": "U1",
+            "walkMinutes": 6
+          },
+          "municipality": "München",
+          "administrativeDistrict": "Landeshauptstadt München",
+          "postalCode": "80634",
+          "federalState": "Bayern",
+          "country": "DE",
+          "isDemo": true
+        },
+        "ageRange": {
+          "min": 18,
+          "max": null
+        },
+        "discipline": "senior-support",
+        "feeMonthlyAmount": 0,
+        "freeTrial": true,
+        "isDemo": true,
+        "availability": {
+          "status": "open",
+          "availablePlaces": 5,
+          "capacity": 18,
+          "lastUpdated": "2026-11-28"
+        },
+        "accessibility": {
+          "status": "unknown"
+        }
+      },
+      {
+        "id": "slot-046",
+        "groupName": "Erfahrene Mitwirkende",
+        "dayOfWeek": "Wednesday",
+        "startTime": "19:00",
+        "endTime": "20:30",
+        "ageGroup": "adults",
+        "gender": "all-genders",
+        "skillLevel": "all-levels",
+        "season": {
+          "type": "year_round",
+          "isActiveNow": true
+        },
+        "whatToBring": [
+          "Trinkflasche",
+          "Bequeme Kleidung"
+        ],
+        "description": "Nachbarschaftshilfe Gemeinsam Alt und Jung: gemeinsames Üben und Austausch in einer ehrenamtlich betreuten Runde.",
+        "location": {
+          "name": "Nachbarschaftstreff",
+          "address": "Leonrodstraße 19, 80634 München",
+          "district": "Neuhausen",
+          "lat": 48.155,
+          "lng": 11.535,
+          "transit": {
+            "stop": "Rotkreuzplatz",
+            "line": "U1",
+            "walkMinutes": 6
+          },
+          "municipality": "München",
+          "administrativeDistrict": "Landeshauptstadt München",
+          "postalCode": "80634",
+          "federalState": "Bayern",
+          "country": "DE",
+          "isDemo": true
+        },
+        "ageRange": {
+          "min": 18,
+          "max": null
+        },
+        "discipline": "senior-support",
+        "feeMonthlyAmount": 0,
+        "freeTrial": true,
+        "isDemo": true,
+        "availability": {
+          "status": "unknown",
+          "availablePlaces": null,
+          "capacity": null,
+          "lastUpdated": null
+        },
+        "accessibility": {
+          "status": "unknown"
+        }
+      }
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1600&q=85",
+    "websiteUrl": "https://example.org/club-020",
+    "isDemo": true,
+    "organizationType": "grassroots_initiative",
+    "volunteerLed": true,
+    "nonCommercial": true,
+    "lastVerifiedAt": null
+  },
+  {
+    "clubId": "club-021",
+    "name": "Münchner Amateurorchester West",
+    "shortDescription": "Münchner Amateurorchester West – gemeinsam aktiv werden, ohne kommerziellen Leistungsdruck.",
+    "fullDescription": "Ehrenamtlich organisierte Gemeinschaft in Pasing. Regelmäßige Treffen ermöglichen einen unkomplizierten Einstieg und langfristige Begegnungen.",
+    "category": "neighborhood_culture",
+    "languages": [
+      "de"
+    ],
+    "tags": {
+      "level": [
+        "beginner-friendly",
+        "no-experience-needed"
+      ],
+      "audience": [
+        "adults-all-ages",
+        "all-genders",
+        "students-and-young-adults"
+      ],
+      "discipline": [
+        "orchestra"
+      ],
+      "vibe": [
+        "community-first",
+        "casual-fun"
+      ]
+    },
+    "trial": {
+      "freeTrial": true,
+      "trialDetails": "Kostenloser Kennenlerntermin nach Absprache.",
+      "howToJoin": "Gruppe auswählen, Kontakt anfragen und Termin bestätigen lassen.",
+      "contact": {
+        "role": "Gruppenkoordination",
+        "name": "Tobias",
+        "email": "organizer021@example.org",
+        "phone": "+49 170 0000021"
+      }
+    },
+    "membership": {
+      "feeMonthly": "12.00 €",
+      "feeMonthlyAmount": 12,
+      "equipmentProvided": "Notenständer und Noten",
+      "registrationUrl": "https://example.org/club-021"
+    },
+    "schedules": [
+      {
+        "id": "slot-047",
+        "groupName": "Offener Mitmachtreff",
+        "dayOfWeek": "Monday",
+        "startTime": "18:30",
+        "endTime": "20:00",
+        "ageGroup": "adults",
+        "gender": "all-genders",
+        "skillLevel": "beginner",
+        "season": {
+          "type": "year_round",
+          "isActiveNow": true
+        },
+        "whatToBring": [
+          "Trinkflasche",
+          "Bequeme Kleidung"
+        ],
+        "description": "Münchner Amateurorchester West: gemeinsames Üben und Austausch in einer ehrenamtlich betreuten Runde.",
+        "location": {
+          "name": "Probenraum West",
+          "address": "Agnes-Bernauer-Straße 241, 81241 München",
+          "district": "Pasing",
+          "lat": 48.143,
+          "lng": 11.474,
+          "transit": {
+            "stop": "Westbad",
+            "line": "Tram 19",
+            "walkMinutes": 6
+          },
+          "municipality": "München",
+          "administrativeDistrict": "Landeshauptstadt München",
+          "postalCode": "81241",
+          "federalState": "Bayern",
+          "country": "DE",
+          "isDemo": true
+        },
+        "ageRange": {
+          "min": 18,
+          "max": null
+        },
+        "discipline": "orchestra",
+        "feeMonthlyAmount": 12,
+        "freeTrial": true,
+        "isDemo": true,
+        "availability": {
+          "status": "open",
+          "availablePlaces": 7,
+          "capacity": 20,
+          "lastUpdated": "2026-11-28"
+        },
+        "accessibility": {
+          "status": "unknown"
+        }
+      },
+      {
+        "id": "slot-048",
+        "groupName": "Erfahrene Mitwirkende",
+        "dayOfWeek": "Wednesday",
+        "startTime": "19:00",
+        "endTime": "20:30",
+        "ageGroup": "adults",
+        "gender": "all-genders",
+        "skillLevel": "all-levels",
+        "season": {
+          "type": "year_round",
+          "isActiveNow": true
+        },
+        "whatToBring": [
+          "Trinkflasche",
+          "Bequeme Kleidung"
+        ],
+        "description": "Münchner Amateurorchester West: gemeinsames Üben und Austausch in einer ehrenamtlich betreuten Runde.",
+        "location": {
+          "name": "Probenraum West",
+          "address": "Agnes-Bernauer-Straße 241, 81241 München",
+          "district": "Pasing",
+          "lat": 48.143,
+          "lng": 11.474,
+          "transit": {
+            "stop": "Westbad",
+            "line": "Tram 19",
+            "walkMinutes": 6
+          },
+          "municipality": "München",
+          "administrativeDistrict": "Landeshauptstadt München",
+          "postalCode": "81241",
+          "federalState": "Bayern",
+          "country": "DE",
+          "isDemo": true
+        },
+        "ageRange": {
+          "min": 18,
+          "max": null
+        },
+        "discipline": "orchestra",
+        "feeMonthlyAmount": 12,
+        "freeTrial": true,
+        "isDemo": true,
+        "availability": {
+          "status": "closed",
+          "availablePlaces": 0,
+          "capacity": 21,
+          "lastUpdated": "2026-11-28"
+        },
+        "accessibility": {
+          "status": "unknown"
+        }
+      }
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=1600&q=85",
+    "websiteUrl": "https://example.org/club-021",
+    "isDemo": true,
+    "organizationType": "grassroots_initiative",
+    "volunteerLed": true,
+    "nonCommercial": true,
+    "lastVerifiedAt": null
+  },
+  {
+    "clubId": "club-022",
+    "name": "Stadtteilbühne Giesing",
+    "shortDescription": "Stadtteilbühne Giesing – gemeinsam aktiv werden, ohne kommerziellen Leistungsdruck.",
+    "fullDescription": "Ehrenamtlich organisierte Gemeinschaft in Giesing. Regelmäßige Treffen ermöglichen einen unkomplizierten Einstieg und langfristige Begegnungen.",
+    "category": "neighborhood_culture",
+    "languages": [
+      "de",
+      "en"
+    ],
+    "tags": {
+      "level": [
+        "beginner-friendly",
+        "no-experience-needed"
+      ],
+      "audience": [
+        "adults-all-ages",
+        "all-genders",
+        "students-and-young-adults"
+      ],
+      "discipline": [
+        "theatre"
+      ],
+      "vibe": [
+        "community-first",
+        "casual-fun"
+      ]
+    },
+    "trial": {
+      "freeTrial": true,
+      "trialDetails": "Kostenloser Kennenlerntermin nach Absprache.",
+      "howToJoin": "Gruppe auswählen, Kontakt anfragen und Termin bestätigen lassen.",
+      "contact": {
+        "role": "Gruppenkoordination",
+        "name": "Laura",
+        "email": "organizer022@example.org",
+        "phone": "+49 170 0000022"
+      }
+    },
+    "membership": {
+      "feeMonthly": "8.00 €",
+      "feeMonthlyAmount": 8,
+      "equipmentProvided": "Requisiten und Textbücher",
+      "registrationUrl": "https://example.org/club-022"
+    },
+    "schedules": [
+      {
+        "id": "slot-049",
+        "groupName": "Offener Mitmachtreff",
+        "dayOfWeek": "Monday",
+        "startTime": "18:30",
+        "endTime": "20:00",
+        "ageGroup": "adults",
+        "gender": "all-genders",
+        "skillLevel": "beginner",
+        "season": {
+          "type": "year_round",
+          "isActiveNow": true
+        },
+        "whatToBring": [
+          "Trinkflasche",
+          "Bequeme Kleidung"
+        ],
+        "description": "Stadtteilbühne Giesing: gemeinsames Üben und Austausch in einer ehrenamtlich betreuten Runde.",
+        "location": {
+          "name": "Quartiersbühne",
+          "address": "Agilolfingerstraße 6, 81543 München",
+          "district": "Giesing",
+          "lat": 48.114,
+          "lng": 11.573,
+          "transit": {
+            "stop": "Candidplatz",
+            "line": "U1",
+            "walkMinutes": 6
+          },
+          "municipality": "München",
+          "administrativeDistrict": "Landeshauptstadt München",
+          "postalCode": "81543",
+          "federalState": "Bayern",
+          "country": "DE",
+          "isDemo": true
+        },
+        "ageRange": {
+          "min": 18,
+          "max": null
+        },
+        "discipline": "theatre",
+        "feeMonthlyAmount": 8,
+        "freeTrial": true,
+        "isDemo": true,
+        "availability": {
+          "status": "open",
+          "availablePlaces": 3,
+          "capacity": 22,
+          "lastUpdated": "2026-11-28"
+        },
+        "accessibility": {
+          "status": "unknown"
+        }
+      },
+      {
+        "id": "slot-050",
+        "groupName": "Erfahrene Mitwirkende",
+        "dayOfWeek": "Wednesday",
+        "startTime": "19:00",
+        "endTime": "20:30",
+        "ageGroup": "adults",
+        "gender": "all-genders",
+        "skillLevel": "all-levels",
+        "season": {
+          "type": "year_round",
+          "isActiveNow": true
+        },
+        "whatToBring": [
+          "Trinkflasche",
+          "Bequeme Kleidung"
+        ],
+        "description": "Stadtteilbühne Giesing: gemeinsames Üben und Austausch in einer ehrenamtlich betreuten Runde.",
+        "location": {
+          "name": "Quartiersbühne",
+          "address": "Agilolfingerstraße 6, 81543 München",
+          "district": "Giesing",
+          "lat": 48.114,
+          "lng": 11.573,
+          "transit": {
+            "stop": "Candidplatz",
+            "line": "U1",
+            "walkMinutes": 6
+          },
+          "municipality": "München",
+          "administrativeDistrict": "Landeshauptstadt München",
+          "postalCode": "81543",
+          "federalState": "Bayern",
+          "country": "DE",
+          "isDemo": true
+        },
+        "ageRange": {
+          "min": 18,
+          "max": null
+        },
+        "discipline": "theatre",
+        "feeMonthlyAmount": 8,
+        "freeTrial": true,
+        "isDemo": true,
+        "availability": {
+          "status": "open",
+          "availablePlaces": 4,
+          "capacity": 23,
+          "lastUpdated": "2026-11-28"
+        },
+        "accessibility": {
+          "status": "unknown"
+        }
+      }
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=1600&q=85",
+    "websiteUrl": "https://example.org/club-022",
+    "isDemo": true,
+    "organizationType": "grassroots_initiative",
+    "volunteerLed": true,
+    "nonCommercial": true,
+    "lastVerifiedAt": null
+  },
+  {
+    "clubId": "club-023",
+    "name": "Isar Uferpatenschaft",
+    "shortDescription": "Isar Uferpatenschaft – gemeinsam aktiv werden, ohne kommerziellen Leistungsdruck.",
+    "fullDescription": "Ehrenamtlich organisierte Gemeinschaft in Sendling. Regelmäßige Treffen ermöglichen einen unkomplizierten Einstieg und langfristige Begegnungen.",
+    "category": "social_volunteering",
+    "languages": [
+      "de",
+      "en"
+    ],
+    "tags": {
+      "level": [
+        "beginner-friendly",
+        "no-experience-needed"
+      ],
+      "audience": [
+        "adults-all-ages",
+        "all-genders",
+        "students-and-young-adults"
+      ],
+      "discipline": [
+        "environmental-care"
+      ],
+      "vibe": [
+        "community-first",
+        "casual-fun"
+      ]
+    },
+    "trial": {
+      "freeTrial": true,
+      "trialDetails": "Kostenloser Kennenlerntermin nach Absprache.",
+      "howToJoin": "Gruppe auswählen, Kontakt anfragen und Termin bestätigen lassen.",
+      "contact": {
+        "role": "Gruppenkoordination",
+        "name": "Simon",
+        "email": "organizer023@example.org",
+        "phone": "+49 170 0000023"
+      }
+    },
+    "membership": {
+      "feeMonthly": "Kostenlos",
+      "feeMonthlyAmount": 0,
+      "equipmentProvided": "Greifzangen und Handschuhe",
+      "registrationUrl": "https://example.org/club-023"
+    },
+    "schedules": [
+      {
+        "id": "slot-051",
+        "groupName": "Offener Mitmachtreff",
+        "dayOfWeek": "Monday",
+        "startTime": "18:30",
+        "endTime": "20:00",
+        "ageGroup": "adults",
+        "gender": "all-genders",
+        "skillLevel": "beginner",
+        "season": {
+          "type": "year_round",
+          "isActiveNow": true
+        },
+        "whatToBring": [
+          "Trinkflasche",
+          "Bequeme Kleidung"
+        ],
+        "description": "Isar Uferpatenschaft: gemeinsames Üben und Austausch in einer ehrenamtlich betreuten Runde.",
+        "location": {
+          "name": "Treffpunkt Isar",
+          "address": "Agilolfingerstraße 6, 81543 München",
+          "district": "Sendling",
+          "lat": 48.114,
+          "lng": 11.573,
+          "transit": {
+            "stop": "Candidplatz",
+            "line": "U1",
+            "walkMinutes": 6
+          },
+          "municipality": "München",
+          "administrativeDistrict": "Landeshauptstadt München",
+          "postalCode": "81543",
+          "federalState": "Bayern",
+          "country": "DE",
+          "isDemo": true
+        },
+        "ageRange": {
+          "min": 18,
+          "max": null
+        },
+        "discipline": "environmental-care",
+        "feeMonthlyAmount": 0,
+        "freeTrial": true,
+        "isDemo": true,
+        "availability": {
+          "status": "waitlist",
+          "availablePlaces": 0,
+          "capacity": 24,
+          "lastUpdated": "2026-11-28"
+        },
+        "accessibility": {
+          "status": "unknown"
+        }
+      },
+      {
+        "id": "slot-052",
+        "groupName": "Erfahrene Mitwirkende",
+        "dayOfWeek": "Wednesday",
+        "startTime": "19:00",
+        "endTime": "20:30",
+        "ageGroup": "adults",
+        "gender": "all-genders",
+        "skillLevel": "all-levels",
+        "season": {
+          "type": "year_round",
+          "isActiveNow": true
+        },
+        "whatToBring": [
+          "Trinkflasche",
+          "Bequeme Kleidung"
+        ],
+        "description": "Isar Uferpatenschaft: gemeinsames Üben und Austausch in einer ehrenamtlich betreuten Runde.",
+        "location": {
+          "name": "Treffpunkt Isar",
+          "address": "Agilolfingerstraße 6, 81543 München",
+          "district": "Sendling",
+          "lat": 48.114,
+          "lng": 11.573,
+          "transit": {
+            "stop": "Candidplatz",
+            "line": "U1",
+            "walkMinutes": 6
+          },
+          "municipality": "München",
+          "administrativeDistrict": "Landeshauptstadt München",
+          "postalCode": "81543",
+          "federalState": "Bayern",
+          "country": "DE",
+          "isDemo": true
+        },
+        "ageRange": {
+          "min": 18,
+          "max": null
+        },
+        "discipline": "environmental-care",
+        "feeMonthlyAmount": 0,
+        "freeTrial": true,
+        "isDemo": true,
+        "availability": {
+          "status": "open",
+          "availablePlaces": 6,
+          "capacity": 12,
+          "lastUpdated": "2026-11-28"
+        },
+        "accessibility": {
+          "status": "unknown"
+        }
+      }
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1600&q=85",
+    "websiteUrl": "https://example.org/club-023",
+    "isDemo": true,
+    "organizationType": "grassroots_initiative",
+    "volunteerLed": true,
+    "nonCommercial": true,
+    "lastVerifiedAt": null
+  },
+  {
+    "clubId": "club-024",
+    "name": "Badmintonrunde Garching",
+    "shortDescription": "Badmintonrunde Garching – gemeinsam aktiv werden, ohne kommerziellen Leistungsdruck.",
+    "fullDescription": "Ehrenamtlich organisierte Gemeinschaft in Garching. Regelmäßige Treffen ermöglichen einen unkomplizierten Einstieg und langfristige Begegnungen.",
+    "category": "sports_club",
+    "languages": [
+      "de"
+    ],
+    "tags": {
+      "level": [
+        "beginner-friendly",
+        "no-experience-needed"
+      ],
+      "audience": [
+        "adults-all-ages",
+        "all-genders",
+        "students-and-young-adults"
+      ],
+      "discipline": [
+        "badminton"
+      ],
+      "vibe": [
+        "community-first",
+        "casual-fun"
+      ]
+    },
+    "trial": {
+      "freeTrial": true,
+      "trialDetails": "Kostenloser Kennenlerntermin nach Absprache.",
+      "howToJoin": "Gruppe auswählen, Kontakt anfragen und Termin bestätigen lassen.",
+      "contact": {
+        "role": "Gruppenkoordination",
+        "name": "Florian",
+        "email": "organizer024@example.org",
+        "phone": "+49 170 0000024"
+      }
+    },
+    "membership": {
+      "feeMonthly": "13.00 €",
+      "feeMonthlyAmount": 13,
+      "equipmentProvided": "Schläger und Federbälle",
+      "registrationUrl": "https://example.org/club-024"
+    },
+    "schedules": [
+      {
+        "id": "slot-053",
+        "groupName": "Offene Anfängergruppe",
+        "dayOfWeek": "Monday",
+        "startTime": "18:30",
+        "endTime": "20:00",
+        "ageGroup": "adults",
+        "gender": "all-genders",
+        "skillLevel": "beginner",
+        "season": {
+          "type": "year_round",
+          "isActiveNow": true
+        },
+        "whatToBring": [
+          "Trinkflasche",
+          "Bequeme Kleidung"
+        ],
+        "description": "Badmintonrunde Garching: gemeinsames Üben und Austausch in einer ehrenamtlich betreuten Runde.",
+        "location": {
+          "name": "Sporttreff Garching",
+          "address": "Schleißheimer Straße 26, 85748 Garching bei München",
+          "district": "Garching",
+          "lat": 48.248,
+          "lng": 11.646,
+          "transit": {
+            "stop": "Garching",
+            "line": "U6",
+            "walkMinutes": 6
+          },
+          "municipality": "Garching bei München",
+          "administrativeDistrict": "Landkreis München",
+          "postalCode": "85748",
+          "federalState": "Bayern",
+          "country": "DE",
+          "isDemo": true
+        },
+        "ageRange": {
+          "min": 18,
+          "max": null
+        },
+        "discipline": "badminton",
+        "feeMonthlyAmount": 13,
+        "freeTrial": true,
+        "isDemo": true,
+        "availability": {
+          "status": "unknown",
+          "availablePlaces": null,
+          "capacity": null,
+          "lastUpdated": null
+        },
+        "accessibility": {
+          "status": "unknown"
+        }
+      },
+      {
+        "id": "slot-054",
+        "groupName": "Jugendtraining",
+        "dayOfWeek": "Wednesday",
+        "startTime": "17:00",
+        "endTime": "18:30",
+        "ageGroup": "teens",
+        "gender": "all-genders",
+        "skillLevel": "all-levels",
+        "season": {
+          "type": "year_round",
+          "isActiveNow": true
+        },
+        "whatToBring": [
+          "Trinkflasche",
+          "Bequeme Kleidung"
+        ],
+        "description": "Badmintonrunde Garching: gemeinsames Üben und Austausch in einer ehrenamtlich betreuten Runde.",
+        "location": {
+          "name": "Sporttreff Garching",
+          "address": "Schleißheimer Straße 26, 85748 Garching bei München",
+          "district": "Garching",
+          "lat": 48.248,
+          "lng": 11.646,
+          "transit": {
+            "stop": "Garching",
+            "line": "U6",
+            "walkMinutes": 6
+          },
+          "municipality": "Garching bei München",
+          "administrativeDistrict": "Landkreis München",
+          "postalCode": "85748",
+          "federalState": "Bayern",
+          "country": "DE",
+          "isDemo": true
+        },
+        "ageRange": {
+          "min": 12,
+          "max": 17
+        },
+        "discipline": "badminton",
+        "feeMonthlyAmount": 13,
+        "freeTrial": true,
+        "isDemo": true,
+        "availability": {
+          "status": "open",
+          "availablePlaces": 2,
+          "capacity": 14,
+          "lastUpdated": "2026-11-28"
+        },
+        "accessibility": {
+          "status": "unknown"
+        }
+      }
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1600&q=85",
+    "websiteUrl": "https://example.org/club-024",
+    "isDemo": true,
+    "organizationType": "association",
+    "volunteerLed": true,
+    "nonCommercial": true,
+    "lastVerifiedAt": null
+  },
+  {
+    "clubId": "club-025",
+    "name": "Pfadfindergruppe Haching",
+    "shortDescription": "Pfadfindergruppe Haching – gemeinsam aktiv werden, ohne kommerziellen Leistungsdruck.",
+    "fullDescription": "Ehrenamtlich organisierte Gemeinschaft in Unterhaching. Regelmäßige Treffen ermöglichen einen unkomplizierten Einstieg und langfristige Begegnungen.",
+    "category": "youth_family",
+    "languages": [
+      "de",
+      "en"
+    ],
+    "tags": {
+      "level": [
+        "beginner-friendly",
+        "no-experience-needed"
+      ],
+      "audience": [
+        "kids-and-teens",
+        "all-genders"
+      ],
+      "discipline": [
+        "scouting"
+      ],
+      "vibe": [
+        "community-first",
+        "casual-fun"
+      ]
+    },
+    "trial": {
+      "freeTrial": true,
+      "trialDetails": "Kostenloser Kennenlerntermin nach Absprache.",
+      "howToJoin": "Gruppe auswählen, Kontakt anfragen und Termin bestätigen lassen.",
+      "contact": {
+        "role": "Gruppenkoordination",
+        "name": "Theresa",
+        "email": "organizer025@example.org",
+        "phone": "+49 170 0000025"
+      }
+    },
+    "membership": {
+      "feeMonthly": "6.00 €",
+      "feeMonthlyAmount": 6,
+      "equipmentProvided": "Gruppenmaterial und Zelte",
+      "registrationUrl": "https://example.org/club-025"
+    },
+    "schedules": [
+      {
+        "id": "slot-055",
+        "groupName": "Kindergruppe",
+        "dayOfWeek": "Wednesday",
+        "startTime": "16:00",
+        "endTime": "17:15",
+        "ageGroup": "kids",
+        "gender": "all-genders",
+        "skillLevel": "beginner",
+        "season": {
+          "type": "year_round",
+          "isActiveNow": true
+        },
+        "whatToBring": [
+          "Trinkflasche",
+          "Bequeme Kleidung"
+        ],
+        "description": "Pfadfindergruppe Haching: gemeinsames Üben und Austausch in einer ehrenamtlich betreuten Runde.",
+        "location": {
+          "name": "Gruppenraum Haching",
+          "address": "Rathausplatz 7, 82008 Unterhaching",
+          "district": "Unterhaching",
+          "lat": 48.066,
+          "lng": 11.611,
+          "transit": {
+            "stop": "Unterhaching",
+            "line": "S3",
+            "walkMinutes": 6
+          },
+          "municipality": "Unterhaching",
+          "administrativeDistrict": "Landkreis München",
+          "postalCode": "82008",
+          "federalState": "Bayern",
+          "country": "DE",
+          "isDemo": true
+        },
+        "ageRange": {
+          "min": 6,
+          "max": 11
+        },
+        "discipline": "scouting",
+        "feeMonthlyAmount": 6,
+        "freeTrial": true,
+        "isDemo": true,
+        "availability": {
+          "status": "closed",
+          "availablePlaces": 0,
+          "capacity": 15,
+          "lastUpdated": "2026-11-28"
+        },
+        "accessibility": {
+          "status": "unknown"
+        }
+      },
+      {
+        "id": "slot-056",
+        "groupName": "Jugendgruppe",
+        "dayOfWeek": "Friday",
+        "startTime": "17:00",
+        "endTime": "18:30",
+        "ageGroup": "teens",
+        "gender": "all-genders",
+        "skillLevel": "all-levels",
+        "season": {
+          "type": "year_round",
+          "isActiveNow": true
+        },
+        "whatToBring": [
+          "Trinkflasche",
+          "Bequeme Kleidung"
+        ],
+        "description": "Pfadfindergruppe Haching: gemeinsames Üben und Austausch in einer ehrenamtlich betreuten Runde.",
+        "location": {
+          "name": "Gruppenraum Haching",
+          "address": "Rathausplatz 7, 82008 Unterhaching",
+          "district": "Unterhaching",
+          "lat": 48.066,
+          "lng": 11.611,
+          "transit": {
+            "stop": "Unterhaching",
+            "line": "S3",
+            "walkMinutes": 6
+          },
+          "municipality": "Unterhaching",
+          "administrativeDistrict": "Landkreis München",
+          "postalCode": "82008",
+          "federalState": "Bayern",
+          "country": "DE",
+          "isDemo": true
+        },
+        "ageRange": {
+          "min": 12,
+          "max": 17
+        },
+        "discipline": "scouting",
+        "feeMonthlyAmount": 6,
+        "freeTrial": true,
+        "isDemo": true,
+        "availability": {
+          "status": "open",
+          "availablePlaces": 4,
+          "capacity": 16,
+          "lastUpdated": "2026-11-28"
+        },
+        "accessibility": {
+          "status": "unknown"
+        }
+      }
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=1600&q=85",
+    "websiteUrl": "https://example.org/club-025",
+    "isDemo": true,
+    "organizationType": "association",
+    "volunteerLed": true,
+    "nonCommercial": true,
+    "lastVerifiedAt": null
+  },
+  {
+    "clubId": "club-026",
+    "name": "Erdinger Feierabendchor",
+    "shortDescription": "Erdinger Feierabendchor – gemeinsam aktiv werden, ohne kommerziellen Leistungsdruck.",
+    "fullDescription": "Ehrenamtlich organisierte Gemeinschaft in Erding. Regelmäßige Treffen ermöglichen einen unkomplizierten Einstieg und langfristige Begegnungen.",
+    "category": "neighborhood_culture",
+    "languages": [
+      "de",
+      "en"
+    ],
+    "tags": {
+      "level": [
+        "beginner-friendly",
+        "no-experience-needed"
+      ],
+      "audience": [
+        "adults-all-ages",
+        "all-genders",
+        "students-and-young-adults"
+      ],
+      "discipline": [
+        "choir"
+      ],
+      "vibe": [
+        "community-first",
+        "casual-fun"
+      ]
+    },
+    "trial": {
+      "freeTrial": true,
+      "trialDetails": "Kostenloser Kennenlerntermin nach Absprache.",
+      "howToJoin": "Gruppe auswählen, Kontakt anfragen und Termin bestätigen lassen.",
+      "contact": {
+        "role": "Gruppenkoordination",
+        "name": "Johannes",
+        "email": "organizer026@example.org",
+        "phone": "+49 170 0000026"
+      }
+    },
+    "membership": {
+      "feeMonthly": "Kostenlos",
+      "feeMonthlyAmount": 0,
+      "equipmentProvided": "Noten und Klavierbegleitung",
+      "registrationUrl": "https://example.org/club-026"
+    },
+    "schedules": [
+      {
+        "id": "slot-057",
+        "groupName": "Offener Mitmachtreff",
+        "dayOfWeek": "Monday",
+        "startTime": "18:30",
+        "endTime": "20:00",
+        "ageGroup": "adults",
+        "gender": "all-genders",
+        "skillLevel": "beginner",
+        "season": {
+          "type": "year_round",
+          "isActiveNow": true
+        },
+        "whatToBring": [
+          "Trinkflasche",
+          "Bequeme Kleidung"
+        ],
+        "description": "Erdinger Feierabendchor: gemeinsames Üben und Austausch in einer ehrenamtlich betreuten Runde.",
+        "location": {
+          "name": "Probenraum Erding",
+          "address": "Landshuter Straße 1, 85435 Erding",
+          "district": "Erding",
+          "lat": 48.307,
+          "lng": 11.906,
+          "transit": {
+            "stop": "Erding",
+            "line": "S2",
+            "walkMinutes": 6
+          },
+          "municipality": "Erding",
+          "administrativeDistrict": "Landkreis Erding",
+          "postalCode": "85435",
+          "federalState": "Bayern",
+          "country": "DE",
+          "isDemo": true
+        },
+        "ageRange": {
+          "min": 18,
+          "max": null
+        },
+        "discipline": "choir",
+        "feeMonthlyAmount": 0,
+        "freeTrial": true,
+        "isDemo": true,
+        "availability": {
+          "status": "open",
+          "availablePlaces": 5,
+          "capacity": 17,
+          "lastUpdated": "2026-11-28"
+        },
+        "accessibility": {
+          "status": "unknown"
+        }
+      },
+      {
+        "id": "slot-058",
+        "groupName": "Singkreis 60 Plus",
+        "dayOfWeek": "Wednesday",
+        "startTime": "10:00",
+        "endTime": "11:30",
+        "ageGroup": "seniors",
+        "gender": "all-genders",
+        "skillLevel": "all-levels",
+        "season": {
+          "type": "year_round",
+          "isActiveNow": true
+        },
+        "whatToBring": [
+          "Trinkflasche",
+          "Bequeme Kleidung"
+        ],
+        "description": "Erdinger Feierabendchor: gemeinsames Üben und Austausch in einer ehrenamtlich betreuten Runde.",
+        "location": {
+          "name": "Probenraum Erding",
+          "address": "Landshuter Straße 1, 85435 Erding",
+          "district": "Erding",
+          "lat": 48.307,
+          "lng": 11.906,
+          "transit": {
+            "stop": "Erding",
+            "line": "S2",
+            "walkMinutes": 6
+          },
+          "municipality": "Erding",
+          "administrativeDistrict": "Landkreis Erding",
+          "postalCode": "85435",
+          "federalState": "Bayern",
+          "country": "DE",
+          "isDemo": true
+        },
+        "ageRange": {
+          "min": 60,
+          "max": null
+        },
+        "discipline": "choir",
+        "feeMonthlyAmount": 0,
+        "freeTrial": true,
+        "isDemo": true,
+        "availability": {
+          "status": "waitlist",
+          "availablePlaces": 0,
+          "capacity": 18,
+          "lastUpdated": "2026-11-28"
+        },
+        "accessibility": {
+          "status": "unknown"
+        }
+      }
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=1600&q=85",
+    "websiteUrl": "https://example.org/club-026",
+    "isDemo": true,
+    "organizationType": "grassroots_initiative",
+    "volunteerLed": true,
+    "nonCommercial": true,
+    "lastVerifiedAt": null
+  },
+  {
+    "clubId": "club-027",
+    "name": "Freisinger Reparaturgemeinschaft",
+    "shortDescription": "Freisinger Reparaturgemeinschaft – gemeinsam aktiv werden, ohne kommerziellen Leistungsdruck.",
+    "fullDescription": "Ehrenamtlich organisierte Gemeinschaft in Freising. Regelmäßige Treffen ermöglichen einen unkomplizierten Einstieg und langfristige Begegnungen.",
+    "category": "social_volunteering",
+    "languages": [
+      "de"
+    ],
+    "tags": {
+      "level": [
+        "beginner-friendly",
+        "no-experience-needed"
+      ],
+      "audience": [
+        "adults-all-ages",
+        "all-genders",
+        "students-and-young-adults"
+      ],
+      "discipline": [
+        "repair-cafe"
+      ],
+      "vibe": [
+        "community-first",
+        "casual-fun"
+      ]
+    },
+    "trial": {
+      "freeTrial": true,
+      "trialDetails": "Kostenloser Kennenlerntermin nach Absprache.",
+      "howToJoin": "Gruppe auswählen, Kontakt anfragen und Termin bestätigen lassen.",
+      "contact": {
+        "role": "Gruppenkoordination",
+        "name": "Klara",
+        "email": "organizer027@example.org",
+        "phone": "+49 170 0000027"
+      }
+    },
+    "membership": {
+      "feeMonthly": "Kostenlos",
+      "feeMonthlyAmount": 0,
+      "equipmentProvided": "Handwerkzeuge und Schutzbrillen",
+      "registrationUrl": "https://example.org/club-027"
+    },
+    "schedules": [
+      {
+        "id": "slot-059",
+        "groupName": "Offener Mitmachtreff",
+        "dayOfWeek": "Monday",
+        "startTime": "18:30",
+        "endTime": "20:00",
+        "ageGroup": "adults",
+        "gender": "all-genders",
+        "skillLevel": "beginner",
+        "season": {
+          "type": "year_round",
+          "isActiveNow": true
+        },
+        "whatToBring": [
+          "Trinkflasche",
+          "Bequeme Kleidung"
+        ],
+        "description": "Freisinger Reparaturgemeinschaft: gemeinsames Üben und Austausch in einer ehrenamtlich betreuten Runde.",
+        "location": {
+          "name": "Werkstatttreff Freising",
+          "address": "Marienplatz 1, 85354 Freising",
+          "district": "Freising",
+          "lat": 48.401,
+          "lng": 11.745,
+          "transit": {
+            "stop": "Freising",
+            "line": "S1",
+            "walkMinutes": 6
+          },
+          "municipality": "Freising",
+          "administrativeDistrict": "Landkreis Freising",
+          "postalCode": "85354",
+          "federalState": "Bayern",
+          "country": "DE",
+          "isDemo": true
+        },
+        "ageRange": {
+          "min": 18,
+          "max": null
+        },
+        "discipline": "repair-cafe",
+        "feeMonthlyAmount": 0,
+        "freeTrial": true,
+        "isDemo": true,
+        "availability": {
+          "status": "open",
+          "availablePlaces": 7,
+          "capacity": 19,
+          "lastUpdated": "2026-11-28"
+        },
+        "accessibility": {
+          "status": "unknown"
+        }
+      },
+      {
+        "id": "slot-060",
+        "groupName": "Erfahrene Mitwirkende",
+        "dayOfWeek": "Wednesday",
+        "startTime": "19:00",
+        "endTime": "20:30",
+        "ageGroup": "adults",
+        "gender": "all-genders",
+        "skillLevel": "all-levels",
+        "season": {
+          "type": "year_round",
+          "isActiveNow": true
+        },
+        "whatToBring": [
+          "Trinkflasche",
+          "Bequeme Kleidung"
+        ],
+        "description": "Freisinger Reparaturgemeinschaft: gemeinsames Üben und Austausch in einer ehrenamtlich betreuten Runde.",
+        "location": {
+          "name": "Werkstatttreff Freising",
+          "address": "Marienplatz 1, 85354 Freising",
+          "district": "Freising",
+          "lat": 48.401,
+          "lng": 11.745,
+          "transit": {
+            "stop": "Freising",
+            "line": "S1",
+            "walkMinutes": 6
+          },
+          "municipality": "Freising",
+          "administrativeDistrict": "Landkreis Freising",
+          "postalCode": "85354",
+          "federalState": "Bayern",
+          "country": "DE",
+          "isDemo": true
+        },
+        "ageRange": {
+          "min": 18,
+          "max": null
+        },
+        "discipline": "repair-cafe",
+        "feeMonthlyAmount": 0,
+        "freeTrial": true,
+        "isDemo": true,
+        "availability": {
+          "status": "unknown",
+          "availablePlaces": null,
+          "capacity": null,
+          "lastUpdated": null
+        },
+        "accessibility": {
+          "status": "unknown"
+        }
+      }
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1600&q=85",
+    "websiteUrl": "https://example.org/club-027",
+    "isDemo": true,
+    "organizationType": "grassroots_initiative",
+    "volunteerLed": true,
+    "nonCommercial": true,
+    "lastVerifiedAt": null
+  },
+  {
+    "clubId": "club-028",
+    "name": "Blasmusik im Dachauer Land",
+    "shortDescription": "Blasmusik im Dachauer Land – gemeinsam aktiv werden, ohne kommerziellen Leistungsdruck.",
+    "fullDescription": "Ehrenamtlich organisierte Gemeinschaft in Dachau. Regelmäßige Treffen ermöglichen einen unkomplizierten Einstieg und langfristige Begegnungen.",
+    "category": "neighborhood_culture",
+    "languages": [
+      "de",
+      "en"
+    ],
+    "tags": {
+      "level": [
+        "beginner-friendly",
+        "no-experience-needed"
+      ],
+      "audience": [
+        "adults-all-ages",
+        "all-genders",
+        "students-and-young-adults"
+      ],
+      "discipline": [
+        "brass-music"
+      ],
+      "vibe": [
+        "community-first",
+        "casual-fun"
+      ]
+    },
+    "trial": {
+      "freeTrial": true,
+      "trialDetails": "Kostenloser Kennenlerntermin nach Absprache.",
+      "howToJoin": "Gruppe auswählen, Kontakt anfragen und Termin bestätigen lassen.",
+      "contact": {
+        "role": "Gruppenkoordination",
+        "name": "Matthias",
+        "email": "organizer028@example.org",
+        "phone": "+49 170 0000028"
+      }
+    },
+    "membership": {
+      "feeMonthly": "10.00 €",
+      "feeMonthlyAmount": 10,
+      "equipmentProvided": "Noten und Notenständer",
+      "registrationUrl": "https://example.org/club-028"
+    },
+    "schedules": [
+      {
+        "id": "slot-061",
+        "groupName": "Offener Mitmachtreff",
+        "dayOfWeek": "Monday",
+        "startTime": "18:30",
+        "endTime": "20:00",
+        "ageGroup": "adults",
+        "gender": "all-genders",
+        "skillLevel": "beginner",
+        "season": {
+          "type": "year_round",
+          "isActiveNow": true
+        },
+        "whatToBring": [
+          "Trinkflasche",
+          "Bequeme Kleidung"
+        ],
+        "description": "Blasmusik im Dachauer Land: gemeinsames Üben und Austausch in einer ehrenamtlich betreuten Runde.",
+        "location": {
+          "name": "Musiktreff Dachau",
+          "address": "Konrad-Adenauer-Straße 2, 85221 Dachau",
+          "district": "Dachau",
+          "lat": 48.26,
+          "lng": 11.434,
+          "transit": {
+            "stop": "Dachau Stadt",
+            "line": "S2",
+            "walkMinutes": 6
+          },
+          "municipality": "Dachau",
+          "administrativeDistrict": "Landkreis Dachau",
+          "postalCode": "85221",
+          "federalState": "Bayern",
+          "country": "DE",
+          "isDemo": true
+        },
+        "ageRange": {
+          "min": 18,
+          "max": null
+        },
+        "discipline": "brass-music",
+        "feeMonthlyAmount": 10,
+        "freeTrial": true,
+        "isDemo": true,
+        "availability": {
+          "status": "open",
+          "availablePlaces": 3,
+          "capacity": 21,
+          "lastUpdated": "2026-11-28"
+        },
+        "accessibility": {
+          "status": "unknown"
+        }
+      },
+      {
+        "id": "slot-062",
+        "groupName": "Erfahrene Mitwirkende",
+        "dayOfWeek": "Wednesday",
+        "startTime": "19:00",
+        "endTime": "20:30",
+        "ageGroup": "adults",
+        "gender": "all-genders",
+        "skillLevel": "all-levels",
+        "season": {
+          "type": "year_round",
+          "isActiveNow": true
+        },
+        "whatToBring": [
+          "Trinkflasche",
+          "Bequeme Kleidung"
+        ],
+        "description": "Blasmusik im Dachauer Land: gemeinsames Üben und Austausch in einer ehrenamtlich betreuten Runde.",
+        "location": {
+          "name": "Musiktreff Dachau",
+          "address": "Konrad-Adenauer-Straße 2, 85221 Dachau",
+          "district": "Dachau",
+          "lat": 48.26,
+          "lng": 11.434,
+          "transit": {
+            "stop": "Dachau Stadt",
+            "line": "S2",
+            "walkMinutes": 6
+          },
+          "municipality": "Dachau",
+          "administrativeDistrict": "Landkreis Dachau",
+          "postalCode": "85221",
+          "federalState": "Bayern",
+          "country": "DE",
+          "isDemo": true
+        },
+        "ageRange": {
+          "min": 18,
+          "max": null
+        },
+        "discipline": "brass-music",
+        "feeMonthlyAmount": 10,
+        "freeTrial": true,
+        "isDemo": true,
+        "availability": {
+          "status": "closed",
+          "availablePlaces": 0,
+          "capacity": 22,
+          "lastUpdated": "2026-11-28"
+        },
+        "accessibility": {
+          "status": "unknown"
+        }
+      }
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=1600&q=85",
+    "websiteUrl": "https://example.org/club-028",
+    "isDemo": true,
+    "organizationType": "grassroots_initiative",
+    "volunteerLed": true,
+    "nonCommercial": true,
+    "lastVerifiedAt": null
+  },
+  {
+    "clubId": "club-029",
+    "name": "Basketball im Münchner Osten",
+    "shortDescription": "Basketball im Münchner Osten – gemeinsam aktiv werden, ohne kommerziellen Leistungsdruck.",
+    "fullDescription": "Ehrenamtlich organisierte Gemeinschaft in Trudering. Regelmäßige Treffen ermöglichen einen unkomplizierten Einstieg und langfristige Begegnungen.",
+    "category": "sports_club",
+    "languages": [
+      "de",
+      "en"
+    ],
+    "tags": {
+      "level": [
+        "beginner-friendly",
+        "no-experience-needed"
+      ],
+      "audience": [
+        "adults-all-ages",
+        "all-genders",
+        "students-and-young-adults"
+      ],
+      "discipline": [
+        "basketball"
+      ],
+      "vibe": [
+        "community-first",
+        "casual-fun"
+      ]
+    },
+    "trial": {
+      "freeTrial": true,
+      "trialDetails": "Kostenloser Kennenlerntermin nach Absprache.",
+      "howToJoin": "Gruppe auswählen, Kontakt anfragen und Termin bestätigen lassen.",
+      "contact": {
+        "role": "Gruppenkoordination",
+        "name": "David",
+        "email": "organizer029@example.org",
+        "phone": "+49 170 0000029"
+      }
+    },
+    "membership": {
+      "feeMonthly": "15.00 €",
+      "feeMonthlyAmount": 15,
+      "equipmentProvided": "Basketbälle und Leibchen",
+      "registrationUrl": "https://example.org/club-029"
+    },
+    "schedules": [
+      {
+        "id": "slot-063",
+        "groupName": "Offene Anfängergruppe",
+        "dayOfWeek": "Monday",
+        "startTime": "18:30",
+        "endTime": "20:00",
+        "ageGroup": "adults",
+        "gender": "all-genders",
+        "skillLevel": "beginner",
+        "season": {
+          "type": "year_round",
+          "isActiveNow": true
+        },
+        "whatToBring": [
+          "Trinkflasche",
+          "Bequeme Kleidung"
+        ],
+        "description": "Basketball im Münchner Osten: gemeinsames Üben und Austausch in einer ehrenamtlich betreuten Runde.",
+        "location": {
+          "name": "Sporthalle Ost",
+          "address": "Feldbergstraße 85, 81825 München",
+          "district": "Trudering",
+          "lat": 48.116,
+          "lng": 11.675,
+          "transit": {
+            "stop": "Feldbergstraße",
+            "line": "Bus 139",
+            "walkMinutes": 6
+          },
+          "municipality": "München",
+          "administrativeDistrict": "Landeshauptstadt München",
+          "postalCode": "81825",
+          "federalState": "Bayern",
+          "country": "DE",
+          "isDemo": true
+        },
+        "ageRange": {
+          "min": 18,
+          "max": null
+        },
+        "discipline": "basketball",
+        "feeMonthlyAmount": 15,
+        "freeTrial": true,
+        "isDemo": true,
+        "availability": {
+          "status": "open",
+          "availablePlaces": 5,
+          "capacity": 23,
+          "lastUpdated": "2026-11-28"
+        },
+        "accessibility": {
+          "status": "unknown"
+        }
+      },
+      {
+        "id": "slot-064",
+        "groupName": "Jugendtraining",
+        "dayOfWeek": "Wednesday",
+        "startTime": "17:00",
+        "endTime": "18:30",
+        "ageGroup": "teens",
+        "gender": "all-genders",
+        "skillLevel": "all-levels",
+        "season": {
+          "type": "year_round",
+          "isActiveNow": true
+        },
+        "whatToBring": [
+          "Trinkflasche",
+          "Bequeme Kleidung"
+        ],
+        "description": "Basketball im Münchner Osten: gemeinsames Üben und Austausch in einer ehrenamtlich betreuten Runde.",
+        "location": {
+          "name": "Sporthalle Ost",
+          "address": "Feldbergstraße 85, 81825 München",
+          "district": "Trudering",
+          "lat": 48.116,
+          "lng": 11.675,
+          "transit": {
+            "stop": "Feldbergstraße",
+            "line": "Bus 139",
+            "walkMinutes": 6
+          },
+          "municipality": "München",
+          "administrativeDistrict": "Landeshauptstadt München",
+          "postalCode": "81825",
+          "federalState": "Bayern",
+          "country": "DE",
+          "isDemo": true
+        },
+        "ageRange": {
+          "min": 12,
+          "max": 17
+        },
+        "discipline": "basketball",
+        "feeMonthlyAmount": 15,
+        "freeTrial": true,
+        "isDemo": true,
+        "availability": {
+          "status": "open",
+          "availablePlaces": 6,
+          "capacity": 24,
+          "lastUpdated": "2026-11-28"
+        },
+        "accessibility": {
+          "status": "unknown"
+        }
+      }
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1600&q=85",
+    "websiteUrl": "https://example.org/club-029",
+    "isDemo": true,
+    "organizationType": "association",
+    "volunteerLed": true,
+    "nonCommercial": true,
+    "lastVerifiedAt": null
+  },
+  {
+    "clubId": "club-030",
+    "name": "Besuchsdienst im Viertel",
+    "shortDescription": "Besuchsdienst im Viertel – gemeinsam aktiv werden, ohne kommerziellen Leistungsdruck.",
+    "fullDescription": "Ehrenamtlich organisierte Gemeinschaft in Laim. Regelmäßige Treffen ermöglichen einen unkomplizierten Einstieg und langfristige Begegnungen.",
+    "category": "social_volunteering",
+    "languages": [
+      "de"
+    ],
+    "tags": {
+      "level": [
+        "beginner-friendly",
+        "no-experience-needed"
+      ],
+      "audience": [
+        "adults-all-ages",
+        "all-genders",
+        "students-and-young-adults"
+      ],
+      "discipline": [
+        "senior-support"
+      ],
+      "vibe": [
+        "community-first",
+        "casual-fun"
+      ]
+    },
+    "trial": {
+      "freeTrial": true,
+      "trialDetails": "Kostenloser Kennenlerntermin nach Absprache.",
+      "howToJoin": "Gruppe auswählen, Kontakt anfragen und Termin bestätigen lassen.",
+      "contact": {
+        "role": "Gruppenkoordination",
+        "name": "Elisabeth",
+        "email": "organizer030@example.org",
+        "phone": "+49 170 0000030"
+      }
+    },
+    "membership": {
+      "feeMonthly": "Kostenlos",
+      "feeMonthlyAmount": 0,
+      "equipmentProvided": "Einführungsunterlagen",
+      "registrationUrl": "https://example.org/club-030"
+    },
+    "schedules": [
+      {
+        "id": "slot-065",
+        "groupName": "Offener Mitmachtreff",
+        "dayOfWeek": "Monday",
+        "startTime": "18:30",
+        "endTime": "20:00",
+        "ageGroup": "adults",
+        "gender": "all-genders",
+        "skillLevel": "beginner",
+        "season": {
+          "type": "year_round",
+          "isActiveNow": true
+        },
+        "whatToBring": [
+          "Trinkflasche",
+          "Bequeme Kleidung"
+        ],
+        "description": "Besuchsdienst im Viertel: gemeinsames Üben und Austausch in einer ehrenamtlich betreuten Runde.",
+        "location": {
+          "name": "Nachbarschaftstreff Laim",
+          "address": "Fürstenrieder Straße 53, 80686 München",
+          "district": "Laim",
+          "lat": 48.138,
+          "lng": 11.502,
+          "transit": {
+            "stop": "Laimer Platz",
+            "line": "U5",
+            "walkMinutes": 6
+          },
+          "municipality": "München",
+          "administrativeDistrict": "Landeshauptstadt München",
+          "postalCode": "80686",
+          "federalState": "Bayern",
+          "country": "DE",
+          "isDemo": true
+        },
+        "ageRange": {
+          "min": 18,
+          "max": null
+        },
+        "discipline": "senior-support",
+        "feeMonthlyAmount": 0,
+        "freeTrial": true,
+        "isDemo": true,
+        "availability": {
+          "status": "waitlist",
+          "availablePlaces": 0,
+          "capacity": 12,
+          "lastUpdated": "2026-11-28"
+        },
+        "accessibility": {
+          "status": "unknown"
+        }
+      },
+      {
+        "id": "slot-066",
+        "groupName": "Erfahrene Mitwirkende",
+        "dayOfWeek": "Wednesday",
+        "startTime": "19:00",
+        "endTime": "20:30",
+        "ageGroup": "adults",
+        "gender": "all-genders",
+        "skillLevel": "all-levels",
+        "season": {
+          "type": "year_round",
+          "isActiveNow": true
+        },
+        "whatToBring": [
+          "Trinkflasche",
+          "Bequeme Kleidung"
+        ],
+        "description": "Besuchsdienst im Viertel: gemeinsames Üben und Austausch in einer ehrenamtlich betreuten Runde.",
+        "location": {
+          "name": "Nachbarschaftstreff Laim",
+          "address": "Fürstenrieder Straße 53, 80686 München",
+          "district": "Laim",
+          "lat": 48.138,
+          "lng": 11.502,
+          "transit": {
+            "stop": "Laimer Platz",
+            "line": "U5",
+            "walkMinutes": 6
+          },
+          "municipality": "München",
+          "administrativeDistrict": "Landeshauptstadt München",
+          "postalCode": "80686",
+          "federalState": "Bayern",
+          "country": "DE",
+          "isDemo": true
+        },
+        "ageRange": {
+          "min": 18,
+          "max": null
+        },
+        "discipline": "senior-support",
+        "feeMonthlyAmount": 0,
+        "freeTrial": true,
+        "isDemo": true,
+        "availability": {
+          "status": "open",
+          "availablePlaces": 2,
+          "capacity": 13,
+          "lastUpdated": "2026-11-28"
+        },
+        "accessibility": {
+          "status": "unknown"
+        }
+      }
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1600&q=85",
+    "websiteUrl": "https://example.org/club-030",
+    "isDemo": true,
+    "organizationType": "grassroots_initiative",
+    "volunteerLed": true,
+    "nonCommercial": true,
+    "lastVerifiedAt": null
+  },
+  {
+    "clubId": "club-031",
+    "name": "Münchner Karate-Dojo Schwabing e.V.",
+    "shortDescription": "Traditionelles Shotokan-Karate für Einsteiger, Erwachsene und Kinder in freundlicher Atmosphäre.",
+    "fullDescription": "Unser gemeinnütziges Dojo verbindet Technik, Fitness und respektvolles Miteinander. Neueinsteiger ohne Vorkenntnisse sind jederzeit zum kostenlosen Probetraining willkommen.",
+    "category": "sports_club",
+    "languages": [
+      "de",
+      "en"
+    ],
+    "tags": {
+      "level": [
+        "no-experience-needed",
+        "beginner-friendly",
+        "intermediate"
+      ],
+      "audience": [
+        "students-and-young-adults",
+        "adults-all-ages",
+        "families",
+        "all-genders"
+      ],
+      "discipline": [
+        "karate"
+      ],
+      "vibe": [
+        "community-first",
+        "casual-fun"
+      ]
+    },
+    "trial": {
+      "freeTrial": true,
+      "trialDetails": "Zwei kostenlose Probetrainings in normaler Sportkleidung nach kurzer Anmeldung.",
+      "howToJoin": "1. Per E-Mail oder Telefon kurz anmelden. 2. Bequeme Sportkleidung mitbringen. 3. Zweimal kostenlos mittrainieren.",
+      "contact": {
+        "role": "Abteilungsleitung Karate",
+        "name": "Kenji",
+        "email": "karate@example.org",
+        "phone": "+49 151 00000031"
+      }
+    },
+    "membership": {
+      "feeMonthly": "18.00 €",
+      "feeMonthlyAmount": 18,
+      "equipmentProvided": "Für die ersten Wochen genügt normale Sportkleidung (barfuß).",
+      "registrationUrl": "https://example.org/karate-schwabing"
+    },
+    "schedules": [
+      {
+        "id": "slot-067",
+        "groupName": "Karate für Erwachsene & Einsteiger",
+        "dayOfWeek": "Tuesday",
+        "startTime": "19:00",
+        "endTime": "20:30",
+        "ageGroup": "adults",
+        "ageRange": {
+          "min": 16,
+          "max": null
+        },
+        "gender": "all-genders",
+        "skillLevel": "beginner",
+        "discipline": "karate",
+        "feeMonthlyAmount": 18,
+        "freeTrial": true,
+        "isDemo": true,
+        "season": {
+          "type": "year_round",
+          "isActiveNow": true
+        },
+        "availability": {
+          "status": "open",
+          "availablePlaces": 6,
+          "capacity": 20,
+          "lastUpdated": "2026-11-24"
+        },
+        "accessibility": {
+          "barrierFree": true,
+          "notes": "Ebenerdiger Zugang zur Sporthalle."
+        },
+        "whatToBring": [
+          "Bequeme Sportkleidung",
+          "Trinkflasche",
+          "Handtuch"
+        ],
+        "description": "Grundlagen, Koordination und gemeinsame Übungen - ideal für einen aktiven Dienstagabend ohne Vorkenntnisse.",
+        "location": {
+          "name": "Sporthalle Hohenzollernplatz",
+          "address": "Hohenzollernstraße 84, 80796 München",
+          "district": "Schwabing-West",
+          "municipality": "München",
+          "administrativeDistrict": "Stadt München",
+          "postalCode": "80796",
+          "federalState": "Bayern",
+          "country": "DE",
+          "lat": 48.1612,
+          "lng": 11.5684,
+          "transit": {
+            "stop": "Hohenzollernplatz",
+            "line": "U2 / Tram 12",
+            "walkMinutes": 3
+          }
+        }
+      },
+      {
+        "id": "slot-068",
+        "groupName": "Kinder-Karate (8–12 Jahre)",
+        "dayOfWeek": "Thursday",
+        "startTime": "17:00",
+        "endTime": "18:15",
+        "ageGroup": "kids",
+        "ageRange": {
+          "min": 8,
+          "max": 12
+        },
+        "gender": "all-genders",
+        "skillLevel": "beginner",
+        "discipline": "karate",
+        "feeMonthlyAmount": 12,
+        "freeTrial": true,
+        "isDemo": true,
+        "season": {
+          "type": "school_term",
+          "isActiveNow": true
+        },
+        "availability": {
+          "status": "waitlist",
+          "availablePlaces": 0,
+          "capacity": 16,
+          "lastUpdated": "2026-11-24"
+        },
+        "accessibility": {
+          "barrierFree": true,
+          "notes": "Ebenerdiger Zugang zur Sporthalle."
+        },
+        "whatToBring": [
+          "Sportkleidung",
+          "Trinkflasche"
+        ],
+        "description": "Spielerische Bewegungsschule, Konzentration und Fairness für Kinder.",
+        "location": {
+          "name": "Sporthalle Hohenzollernplatz",
+          "address": "Hohenzollernstraße 84, 80796 München",
+          "district": "Schwabing-West",
+          "municipality": "München",
+          "administrativeDistrict": "Stadt München",
+          "postalCode": "80796",
+          "federalState": "Bayern",
+          "country": "DE",
+          "lat": 48.1612,
+          "lng": 11.5684,
+          "transit": {
+            "stop": "Hohenzollernplatz",
+            "line": "U2 / Tram 12",
+            "walkMinutes": 3
+          }
+        }
+      }
+    ],
+    "imageUrl": "/assets/img/club-climbing.svg",
+    "websiteUrl": "https://example.org/karate-schwabing",
+    "isDemo": true,
+    "organizationType": "association",
+    "volunteerLed": true,
+    "nonCommercial": true,
+    "lastVerifiedAt": "2026-11-24"
   }
 ]

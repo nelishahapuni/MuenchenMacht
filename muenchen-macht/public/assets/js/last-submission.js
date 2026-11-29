@@ -7,7 +7,7 @@ const KEY = 'muenchenmacht.lastSubmission';
 export function remember(kind, item, storage) {
   try {
     sessionStorage.setItem(KEY, JSON.stringify({ kind, item, storage }));
-  } catch { /* storage blocked — the confirmation page falls back to a generic message */ }
+  } catch { /* storage blocked - the confirmation page falls back to a generic message */ }
 }
 
 export function recall() {

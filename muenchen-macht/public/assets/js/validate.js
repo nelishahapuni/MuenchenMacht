@@ -13,7 +13,7 @@ export function clearErrors(form) {
 
 /**
  * Clears a field's red outline the moment it becomes valid again, but never
- * flags an untouched field — it only acts on controls already marked invalid.
+ * flags an untouched field - it only acts on controls already marked invalid.
  * So outlines appear on a submit attempt and melt away as each one is fixed.
  */
 export function wireLiveClear(form, rules) {

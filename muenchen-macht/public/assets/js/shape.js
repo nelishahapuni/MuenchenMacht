@@ -1,7 +1,7 @@
 // Turns the flat values a form produces into the record shapes used by
 // data/events.json and data/clubs.json.
 //
-// server.js does the same job independently — a browser can send anything, so
+// server.js does the same job independently - a browser can send anything, so
 // the server never trusts the shape it is handed. This copy is what the
 // offline fallback in offline-store.js uses when no server is listening.
 const text = (v) => String(v ?? '').trim();

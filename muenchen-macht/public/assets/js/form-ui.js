@@ -59,7 +59,7 @@ export function liveValidity(form, isValidFn) {
   const btn = form.querySelector('button[type="submit"]');
   const refresh = () => {
     if (!btn) return;
-    // Only a greyed *look* — the button stays fully clickable so that clicking
+    // Only a greyed *look* - the button stays fully clickable so that clicking
     // an incomplete form runs the submit handler, which marks the missing
     // fields red and scrolls to the first one. A real `disabled` (or even
     // aria-disabled) would swallow the click and leave the organizer with no
@@ -92,5 +92,5 @@ export async function storageNote(target) {
   const mode = await storageMode();
   target.textContent = mode === 'server'
     ? 'Saved to the site data files on this machine.'
-    : 'No server running — submissions are saved in this browser only.';
+    : 'No server running - submissions are saved in this browser only.';
 }

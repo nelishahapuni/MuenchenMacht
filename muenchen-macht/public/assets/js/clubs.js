@@ -7,11 +7,11 @@ let clubs = [], events = [];
 function detail(club) {
   const slots = (club.schedules || []).map(s => `
     <li>
-      <strong>${escapeHtml(s.groupName)}</strong> —
+      <strong>${escapeHtml(s.groupName)}</strong> -
       ${DAY[s.dayOfWeek] || s.dayOfWeek} ${escapeHtml(s.startTime)}–${escapeHtml(s.endTime)}
       · ${escapeHtml(s.skillLevel)} · ${escapeHtml(s.ageGroup)}
       <br><span class="muted"><small>${escapeHtml(s.location.name)}, ${escapeHtml(s.location.district)}
-      — ${escapeHtml(s.location.transit.line)} ${escapeHtml(s.location.transit.stop)}
+      - ${escapeHtml(s.location.transit.line)} ${escapeHtml(s.location.transit.stop)}
       (${s.location.transit.walkMinutes} min walk)</small></span>
     </li>`).join('');
   return slots ? `<details><summary>${club.schedules.length} session${club.schedules.length === 1 ? '' : 's'}</summary><ul class="schedule-list">${slots}</ul></details>` : '';

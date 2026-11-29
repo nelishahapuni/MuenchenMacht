@@ -102,7 +102,7 @@ export const offlineStore = {
     const addr = email(payload.email);
     const record = store.credentials[addr];
 
-    /* Only accounts registered in this browser can sign in offline — the
+    /* Only accounts registered in this browser can sign in offline - the
        shipped organizers' credentials live on the server, out of reach here. */
     if (!record || record.hash !== await hash(payload.password, record.salt)) {
       throw new Error('Incorrect email or password.');
@@ -147,7 +147,7 @@ export const offlineStore = {
 
 /**
  * The image fields for a record, built from the uploaded data URLs. With no
- * server to write files, the data URLs are the storage — they render straight
+ * server to write files, the data URLs are the storage - they render straight
  * from an <img src>. `image` is kept as the first one so the existing cards
  * work unchanged; `images` carries the full set, named image-1, image-2, …
  * to mirror what the server writes to disk.

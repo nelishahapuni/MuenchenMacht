@@ -1,37 +1,101 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="de">
 <head>
   <meta charset="utf-8">
-  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Clubs · Muenchen Macht</title>
-  <meta name="description" content="Citizen clubs and societies.">
+  <title>Mitmachen · München Macht</title>
+  <meta name="description" content="Entdecke regelmäßige Angebote, Gruppen und Treffen in München und Umgebung – nach Alter, Aktivitäten, Ort und Zeit.">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pangolin&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
   <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="/assets/css/activity-filters.css">
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script type="module" src="/assets/js/layout.js"></script>
-  <script type="module" src="/assets/js/clubs.js"></script>
+  <script type="module" src="/assets/js/activity-filters.js"></script>
+  <script type="module" src="/assets/js/activity-map.js"></script>
 </head>
-<body>
+<body class="mm-discovery">
   <div data-layout="header"></div>
-  <main>
-    <div class="container">
-      <h1>Clubs</h1>
-      <p class="lead">Six active societies, each with its own organizer and event calendar.</p>
+  <main class="mm-main">
+    <div class="mm-page-hero">
+      <div class="mm-page-hero__text">
+        <div class="mm-eyebrow" data-i18n="eyebrow">München Macht · Mit</div>
+        <h1 data-i18n="title">Was passt in deinen Alltag?</h1>
+        <p class="mm-intro" data-i18n="intro">Entdecke regelmäßige Gruppen, Trainings und Treffen in München und Umgebung - nach Zeit, Alter, Ort und Verfügbarkeit, auch ohne festes Hobby.</p>
+      </div>
+      <div class="mm-page-hero__art" aria-hidden="true">
+        <img class="mm-illus" src="/assets/img/illus-friends.png" alt="">
+      </div>
+    </div>
+    <div id="mm-filters" class="mm-filters" aria-label="Aktivitätsfilter"></div>
+    <div id="mm-chips" class="mm-chips" aria-label="Aktive Filter"></div>
 
-      <div class="toolbar">
-        <label class="visually-hidden" for="q">Search clubs</label>
-        <input type="search" id="q" placeholder="Search clubs…">
-        <label class="visually-hidden" for="category">Category</label>
-        <select id="category"><option value="">All categories</option></select>
-        <label class="visually-hidden" for="discipline">Discipline</label>
-        <select id="discipline"><option value="">All disciplines</option></select>
-        <label class="visually-hidden" for="district">District</label>
-        <select id="district"><option value="">All districts</option></select>
-        <button class="btn btn-ghost btn-sm" id="reset" type="button">Reset</button>
+    <!-- Folder-style view switcher (List default / Map view) -->
+    <section class="mm-folder" aria-label="Ansicht wechseln">
+      <div class="mm-folder-tabs" role="tablist" id="mm-view-tabs">
+        <button
+          type="button"
+          role="tab"
+          id="mm-tab-list"
+          class="mm-folder-tab is-active"
+          aria-selected="true"
+          aria-controls="mm-view-list"
+          data-view="list"
+        >
+          <svg class="mm-folder-tab__icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <line x1="6.5" y1="5.5" x2="17" y2="5.5"></line>
+            <line x1="6.5" y1="10" x2="17" y2="10"></line>
+            <line x1="6.5" y1="14.5" x2="17" y2="14.5"></line>
+            <circle cx="3.2" cy="5.5" r="1.1" fill="currentColor" stroke="none"></circle>
+            <circle cx="3.2" cy="10" r="1.1" fill="currentColor" stroke="none"></circle>
+            <circle cx="3.2" cy="14.5" r="1.1" fill="currentColor" stroke="none"></circle>
+          </svg>
+          <span class="mm-folder-tab__label" id="mm-tab-list-label">Liste</span>
+          <span class="mm-folder-tab__count" id="mm-tab-list-count">–</span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="mm-tab-map"
+          class="mm-folder-tab"
+          aria-selected="false"
+          aria-controls="mm-view-map"
+          data-view="map"
+        >
+          <svg class="mm-folder-tab__icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M2.5 5.2L7.5 3.2L12.5 5.2L17.5 3.2V14.8L12.5 16.8L7.5 14.8L2.5 16.8V5.2Z"></path>
+            <line x1="7.5" y1="3.2" x2="7.5" y2="14.8"></line>
+            <line x1="12.5" y1="5.2" x2="12.5" y2="16.8"></line>
+          </svg>
+          <span class="mm-folder-tab__label" id="mm-tab-map-label">Karte</span>
+          <span class="mm-folder-tab__count" id="mm-tab-map-count">–</span>
+        </button>
       </div>
 
-      <p class="muted" id="count" aria-live="polite"></p>
-      <div class="grid" id="club-list"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
-    </div>
+      <div class="mm-folder-body">
+        <div class="mm-results-head">
+          <h2 id="mm-count" aria-live="polite">Angebote werden geladen …</h2>
+          <span class="mm-demo-pill" data-i18n="demoBadge">Demo-Daten</span>
+          <label><input type="checkbox" id="mm-open"> <span data-i18n="openOnly">Nur freie Plätze</span></label>
+          <button type="button" id="mm-reset" class="mm-link" data-i18n="resetAll">Alle Filter zurücksetzen</button>
+        </div>
+
+        <div id="mm-view-list" role="tabpanel" aria-labelledby="mm-tab-list">
+          <div id="mm-results" class="mm-results"></div>
+        </div>
+
+        <div id="mm-view-map" role="tabpanel" aria-labelledby="mm-tab-map" hidden>
+          <div class="mm-map-stage">
+            <div id="mm-map-canvas" class="mm-map-canvas" aria-label="Karte der Angebote"></div>
+            <div class="mm-map-legend" id="mm-map-legend"></div>
+          </div>
+          <div id="mm-map-detail" class="mm-map-detail" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
   </main>
   <div data-layout="footer"></div>
 </body>

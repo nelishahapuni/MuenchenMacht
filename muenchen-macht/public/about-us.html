@@ -1,42 +1,90 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="de">
 <head>
   <meta charset="utf-8">
-  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>About us · Muenchen Macht</title>
-  <meta name="description" content="Who runs Muenchen Macht and why it exists.">
+  <title>Über uns · München Macht</title>
+  <meta name="description" content="Warum München Macht entsteht: die HackaTUM-Challenge der Stadt München, Bens Geschichte und wie wir lokale Gemeinschaft für alle zugänglicher machen.">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pangolin&display=swap">
   <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="/assets/css/about-page.css">
   <script type="module" src="/assets/js/layout.js"></script>
   <script type="module" src="/assets/js/about.js"></script>
 </head>
-<body>
+<body class="mm-about">
   <div data-layout="header"></div>
-  <main>
-    <div class="container">
-      <h1>About us</h1>
-      <div class="split">
-        <div>
-          <p class="lead">Muenchen Macht started as a shared spreadsheet. It is now a single place where every club can publish what it is doing, and every student can find it.</p>
-          <h2>What we do</h2>
-          <p class="muted">We collect event listings from student organisations, keep them current, and make them searchable. Clubs keep full control of their own listings; we only provide the shelf.</p>
-          <h2>How it is built</h2>
-          <p class="muted">The site is a static front end with a thin data layer. Right now it reads mock JSON from <code>/data</code>; pointing it at a live API is a one-line change in <code>assets/js/config.js</code>.</p>
-          <h2>Get involved</h2>
-          <p class="muted">Clubs can request a listing through the <a href="/contact.html">contact form</a>. Students can <a href="/register.html">register</a> to save events.</p>
+  <main class="about-main">
+    <!-- 1. Mission Hero -->
+    <section class="about-hero">
+      <div class="about-hero__text">
+        <div class="about-eyebrow" data-i18n="eyebrow">HackaTUM · Challenge der Stadt München</div>
+        <h1 data-i18n="title">München fehlt keine Gemeinschaft - nur ein zentraler Zugang.</h1>
+        <p class="about-hero__lead" data-i18n="lead">Jede Woche schaffen Ehrenamtliche bezahlbare Angebote für Sport, Musik, Jugendarbeit und Nachbarschaft. München Macht bringt sie an einen Ort, damit man ohne langes Suchen mitmachen kann.</p>
+        <div class="about-hero__actions">
+          <a class="btn" href="/clubs.html" data-i18n="ctaActivities">Angebote entdecken</a>
+          <a class="btn btn-ghost" href="/events.html" data-i18n="ctaEvents">Veranstaltungen ansehen</a>
+          <a class="btn btn-ghost" href="/news.html" data-i18n="ctaNews">Gute Nachrichten</a>
         </div>
-        <aside class="panel">
-          <h3>By the numbers</h3>
-          <div class="stats" id="about-stats"></div>
-        </aside>
+      </div>
+      <div class="about-hero__art" aria-hidden="true">
+        <img src="/assets/img/illus-balloons-munich.png" alt="">
+      </div>
+    </section>
+
+    <!-- 2. Interactive "Meet Ben" Storyboard -->
+    <section class="about-section" aria-label="Bens Geschichte">
+      <div class="about-section__head">
+        <div>
+          <div class="about-eyebrow" data-i18n="benKicker">Warum wir das bauen</div>
+          <h2 data-i18n="benHeading">Die Geschichte von Ben - und tausenden Münchner*innen</h2>
+          <p data-i18n="benSub">Klicke durch die drei Schritte und sieh, warum übergreifende Suche nach Zeit den Unterschied macht.</p>
+        </div>
       </div>
 
-      <section class="section" style="margin-top:56px">
-        <h2>The team</h2>
-        <p class="lead">Organizers come from the clubs themselves.</p>
-        <div class="grid" id="organizers"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
-      </section>
-    </div>
+      <div class="ben-story">
+        <div class="ben-steps" id="ben-steps" role="tablist"></div>
+        <div class="ben-stage" id="ben-stage"></div>
+      </div>
+    </section>
+
+    <!-- 3. "More than just a hobby" Impact Mosaic -->
+    <section class="about-section">
+      <div class="about-section__head">
+        <div>
+          <div class="about-eyebrow" data-i18n="impactKicker">Gesellschaftlicher Mehrwert</div>
+          <h2 data-i18n="impactHeading">Mehr als nur ein Hobby</h2>
+          <p data-i18n="impactSub">Wenn bestehende gemeinnützige Angebote leichter gefunden werden, gewinnt die ganze Stadt.</p>
+        </div>
+      </div>
+      <div class="impact-grid" id="impact-grid"></div>
+    </section>
+
+    <!-- 4. Value for Citizens, Organizations & City of Munich -->
+    <section class="about-section">
+      <div class="about-section__head">
+        <div>
+          <div class="about-eyebrow" data-i18n="stakeKicker">Gemeinsam für München &amp; Region</div>
+          <h2 data-i18n="stakeHeading">Was München Macht für alle Beteiligten bringt</h2>
+          <p data-i18n="stakeSub">Alltag endet nicht an Stadtgrenzen - deshalb denken wir München und das Umland von Anfang an zusammen.</p>
+        </div>
+      </div>
+      <div class="stake-grid" id="stake-grid"></div>
+    </section>
+
+    <!-- 5. Live Demo Platform Snapshot -->
+    <section class="about-section">
+      <div class="snapshot-panel">
+        <div class="snapshot-top">
+          <h2 data-i18n="statsHeading">Aktueller Prototyp in Zahlen</h2>
+          <span class="about-demo-pill" data-i18n="demoBadge">Synthetische Demo-Daten</span>
+        </div>
+        <div class="snapshot-grid" id="about-stats"></div>
+        <p class="snapshot-note" id="about-stats-note"></p>
+      </div>
+    </section>
   </main>
   <div data-layout="footer"></div>
 </body>

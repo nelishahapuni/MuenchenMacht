@@ -2,13 +2,13 @@
 //
 // Each tile starts as a placeholder; clicking it opens the device file picker,
 // and the chosen image replaces the placeholder in place. There is no URL
-// option — images come from the organizer's device only. The files are held in
+// option - images come from the organizer's device only. The files are held in
 // memory as data URLs until the form is submitted; api.js decides what happens
 // to them then (written to disk by the server, or kept in the browser).
 import { escapeHtml } from './utils.js';
 import { PLACEHOLDERS } from './labels.js';
 
-const MAX_BYTES = 4 * 1024 * 1024;        // 4 MB per image — plenty for a card
+const MAX_BYTES = 4 * 1024 * 1024;        // 4 MB per image - plenty for a card
 const ACCEPT = 'image/*';
 
 const readAsDataUrl = (file) => new Promise((resolve, reject) => {
@@ -24,7 +24,7 @@ const readAsDataUrl = (file) => new Promise((resolve, reject) => {
  * @param container  the element to fill with tiles
  * @param onChange   called whenever the set of uploaded images changes
  * @param slots      how many tiles to show (default 6)
- * @returns { count, getImages } — getImages() is the dense list of data URLs,
+ * @returns { count, getImages } - getImages() is the dense list of data URLs,
  *          in tile order, of the tiles that hold an image.
  */
 export function createImageUploader(container, { onChange = () => {}, slots = 6 } = {}) {

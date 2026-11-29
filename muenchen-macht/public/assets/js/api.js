@@ -3,8 +3,8 @@
 //
 // Reads come from the JSON files in /data (or a real API once CONFIG.MODE is
 // flipped). Writes go to the POST endpoints in server.js, which append to
-// those same JSON files. If no write endpoint answers — the folder published
-// to a static host, say — writes fall back to offline-store.js and its records
+// those same JSON files. If no write endpoint answers - the folder published
+// to a static host, say - writes fall back to offline-store.js and its records
 // are layered on top of the reads, so the organizer flow still completes.
 import { CONFIG } from './config.js';
 import { offlineStore, overlay } from './offline-store.js';
@@ -104,21 +104,6 @@ export const api = {
 
   async getOrganizer(id) {
     return (await this.getOrganizers()).find(o => o.organizerId === id) || null;
-  },
-
-  async submitContact(payload) {
-    if (CONFIG.MODE === 'mock') {
-      console.info('[mock] contact submission', payload);
-      await new Promise(r => setTimeout(r, 400));
-      return { ok: true, id: `msg_${Date.now()}` };
-    }
-    const res = await fetch(`${CONFIG.API_BASE}/contact`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    });
-    if (!res.ok) throw new Error('Could not send message');
-    return res.json();
   },
 
   /* ---------------------------------------------------------------- auth -- */

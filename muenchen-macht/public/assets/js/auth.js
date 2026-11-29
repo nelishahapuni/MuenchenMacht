@@ -15,7 +15,7 @@ const registerForm = el('#register-form');
    ?next=/create-event.html so logging in resumes what they were doing. */
 function destination() {
   const next = new URLSearchParams(location.search).get('next') || '/create.html';
-  /* Only ever continue to a path on this site — never to another origin. */
+  /* Only ever continue to a path on this site - never to another origin. */
   return /^\/[\w./?=&-]*$/.test(next) ? next : '/create.html';
 }
 

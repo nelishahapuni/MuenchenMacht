@@ -10,7 +10,7 @@ export function currentUser() {
     try {
       const raw = store.getItem(KEY);
       if (raw) return JSON.parse(raw);
-    } catch { /* storage blocked or value corrupted — treat as signed out */ }
+    } catch { /* storage blocked or value corrupted - treat as signed out */ }
   }
   return null;
 }

@@ -1,4 +1,4 @@
-// The club form. clubs.json is a deep record — grouped sections here keep that
+// The club form. clubs.json is a deep record - grouped sections here keep that
 // manageable, and the sessions block repeats for each regular group.
 import { api, storageMode } from './api.js';
 import { el, els, escapeHtml } from './utils.js';
